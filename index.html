@@ -53,6 +53,9 @@ ul{list-style:none;margin:0;padding:0}
 .add{margin-top:16px;width:100%;border-style:dashed;color:var(--accent);font-weight:600}
 .cols{display:block}
 .side{display:none}
+.choice{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:16px}
+.choice button{padding:8px 14px}
+.choice [aria-pressed=true]{background:var(--tint);border-color:var(--accent);color:var(--accent);font-weight:600}
 .empty{padding:28px 0}
 .empty .btn{margin-top:14px}
 #player{margin-bottom:24px}
@@ -1919,20 +1922,26 @@ function viewComposer(c){
     tools(c.works,i,w.title,()=>editWork(c,w),removeAt(c.works,i,w.title))))),
     c.works.length?"":h("p",{class:"empty soft"},"아직 곡이 없어요. ‘고치기’를 눌러 추가해 주세요."),addBtn("곡 추가",()=>editWork(c))||"");
 }
+/* 재생 방법은 기기마다 따로 기억한다. 처음에는 유튜브에서 바로 연다 */
+const inPage=()=>LS.get("play")==="page";
+function playChoice(){
+  const b=(page,text)=>h("button",{type:"button","aria-pressed":String(inPage()===page),onclick(){LS.set("play",page?"page":"youtube");stop();render();document.querySelector('.choice [aria-pressed="true"]').focus()}},text);
+  return h("div",{class:"choice",role:"group","aria-label":"재생 방법"},h("span",{class:"soft small"},"누르면"),b(false,"유튜브에서 열기"),b(true,"이 페이지에서 재생"));
+}
 const isBlocked=v=>v.embed===false||(LS.get("blocked")||[]).includes(v.id);
 function viewWork(c,w){
   $("head").replaceChildren(h("div",{class:"top"},h("a",{class:"back",href:url(c)},"← "+c.name+"의 곡"),h("h1",{},w.title),h("p",{class:"soft"},w.subtitle)));
   const row=(v,i)=>{
-    const out=isBlocked(v),name=v.part||v.performer||v.title||"연주자 미상";
+    const blocked=isBlocked(v),out=blocked||!inPage(),name=v.part||v.performer||v.title||"연주자 미상";
     const inner=[h("img",{class:"thumb",alt:"",loading:"lazy",src:`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`,onerror(e){e.target.style.visibility="hidden"}}),
       h("span",{class:"txt"},h("strong",{},name),v.part&&v.performer&&h("span",{class:"soft small",style:"display:block"},v.performer),v.start>0&&h("span",{class:"soft small",style:"display:block"},clock(v.start)+"부터"),v.performer&&v.title&&h("span",{class:"soft small t"},v.title),v.note&&h("span",{class:"soft small"},v.note),
-        out?h("span",{class:"tag"},"유튜브에서 열려요 ↗"):same(playing&&playing.video,v)&&h("span",{class:"tag"},"듣는 중"))];
+        blocked&&inPage()?h("span",{class:"tag"},"유튜브에서 열려요 ↗"):same(playing&&playing.video,v)&&h("span",{class:"tag"},"듣는 중"))];
     return h("li",{class:"row vid"+(same(playing&&playing.video,v)?" on":"")},
       out?h("a",{class:"go",href:watch(v),target:"_blank",rel:"noopener"},inner):h("button",{type:"button",class:"go",onclick:()=>play(w,v)},inner),
       tools(w.videos,i,name,()=>editVideo(w,v),removeAt(w.videos,i,name)));
   };
   $("list").replaceChildren(
-    w.videos.length?h("ul",{class:"list"},w.videos.map(row)):h("div",{class:"empty"},h("p",{},"아직 확인된 영상이 없어요."),
+    w.videos.length?h("div",{},playChoice(),h("ul",{class:"list"},w.videos.map(row))):h("div",{class:"empty"},h("p",{},"아직 확인된 영상이 없어요."),
       h("a",{class:"btn",target:"_blank",rel:"noopener",href:"https://www.youtube.com/results?search_query="+encodeURIComponent(c.name+" "+w.title)},"유튜브에서 찾아보기 ↗")),
     addBtn("영상 추가",()=>editVideo(w))||"");
 }
