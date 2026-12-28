@@ -53,6 +53,16 @@ ul{list-style:none;margin:0;padding:0}
 .add{margin-top:16px;width:100%;border-style:dashed;color:var(--accent);font-weight:600}
 .cols{display:block}
 .side{display:none}
+.tabs{display:flex;gap:8px;margin-bottom:20px}
+.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:22px;border:1px solid var(--line);color:var(--soft);text-decoration:none;font-weight:600}
+.tabs a:hover{border-color:var(--accent)}
+.tabs a[aria-current]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.star{flex:0 0 48px;min-height:48px;padding:0;border:0;background:none;font-size:26px;line-height:1;color:var(--soft)}
+.star[aria-pressed=true]{color:var(--accent)}
+.star:hover{background:var(--tint)}
+.group+.group{margin-top:32px}
+.group h2{font-size:23px;margin-bottom:10px}
+.group h2 a{color:inherit;text-decoration:none}
 .choice{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:16px}
 .choice button{padding:8px 14px}
 .choice [aria-pressed=true]{background:var(--tint);border-color:var(--accent);color:var(--accent);font-weight:600}
@@ -88,7 +98,7 @@ details li{margin-bottom:8px}
 #toast button{background:none;border:1px solid currentColor;color:inherit;min-height:40px}
 #toast span{padding:6px 8px 6px 0}
 @media(max-width:599px){.home .life{flex-basis:34%}.home .count{display:none}.wrap{padding-left:16px;padding-right:16px}header button{padding:8px 12px}.go{gap:12px;padding-left:4px;padding-right:4px}}
-@media(max-width:899px){.row{gap:0}.row .go{flex-basis:100%}}
+@media(max-width:899px){.row{gap:0}.tools{flex-basis:100%}}
 @media(min-width:900px){.home .count{min-width:36px;text-align:right}.cols.two{display:grid;grid-template-columns:210px minmax(0,1fr);gap:48px}.cols.two .side{display:block;padding-top:32px}.side a{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:6px;color:var(--soft);text-decoration:none}.side a:hover{background:var(--tint)}.side a[aria-current]{background:var(--tint);color:var(--ink);font-weight:700}.tools{padding:0 8px 0 0}}
 </style>
 </head>
@@ -2741,7 +2751,7 @@ function clean(d){
   const s=v=>v==null?"":String(v),used=new Set();
   const uid=(v,p)=>{let i=s(v).replace(/[^\w-]/g,"");if(!i||used.has(i))i=newId(p);used.add(i);return i};
   const arr=v=>Array.isArray(v)?v.filter(x=>x&&typeof x==="object"):[];
-  return{version:1,updatedAt:s(d.updatedAt),composers:arr(d.composers).map(c=>({
+  return{version:1,updatedAt:s(d.updatedAt),...(Array.isArray(d.favorites)?{favorites:d.favorites.map(s)}:{}),composers:arr(d.composers).map(c=>({
     id:uid(c.id,"c"),name:s(c.name)||"이름 없음",fullName:s(c.fullName),years:s(c.years),country:s(c.country),
     works:arr(c.works).map(w=>({id:uid(w.id,"w"),title:s(w.title)||"제목 없음",subtitle:s(w.subtitle),
       videos:arr(w.videos).filter(v=>VID.test(v.id)).map(v=>({id:v.id,start:Math.max(0,Math.floor(+v.start)||0),part:s(v.part),performer:s(v.performer),title:s(v.title),note:s(v.note),embed:typeof v.embed==="boolean"?v.embed:null}))}))}))};
@@ -2763,16 +2773,33 @@ async function start(){
   if(location.protocol.startsWith("http"))try{
     const r=await fetch("music.json?t="+Date.now(),{cache:"no-store"});
     const d=r.ok&&clean(await r.json());
+    if(d){takeFavs(d);render()}
     if(d&&d.updatedAt>published.updatedAt){published=d;if(!state.dirty||!$("dlg").open){choose();render()}else conflict=published.updatedAt>state.base}
   }catch{}
 }
+/* 즐겨찾기는 목록과 따로 둔다. 그래야 별표만 눌러도 목록을 고친 것으로 치지 않는다.
+   dirty: 이 기기에서 바꾼 뒤 아직 올리지 않음, at: 마지막으로 주고받은 공개 목록의 시각 */
+let favs=LS.get("favs")||{keys:[],dirty:false};
+const favKey=(w,v)=>w.id+"/"+v.id+"@"+v.start;
+const isFav=(w,v)=>favs.keys.includes(favKey(w,v));
+const saveFavs=(keys,dirty,at=favs.at||"")=>{favs={keys:[...new Set(keys)],dirty,at};storageOk=LS.set("favs",favs)};
+/* 다른 기기에서 올린 별표를 받는다. 이 기기에서도 바꿨으면 둘을 합친다 */
+const takeFavs=d=>{if(d.favorites&&d.updatedAt>(favs.at||""))favs.dirty?saveFavs([...favs.keys,...d.favorites],true,d.updatedAt):saveFavs(d.favorites,false,d.updatedAt)};
+const favCount=c=>c.works.reduce((n,w)=>n+w.videos.filter(v=>isFav(w,v)).length,0);
+function toggleFav(w,v){
+  const old=favs,on=isFav(w,v),k=favKey(w,v);
+  saveFavs(on?favs.keys.filter(x=>x!==k):[...favs.keys,k],true);render();
+  if(on)toast("즐겨찾기에서 뺐어요.",()=>{saveFavs(old.keys,old.dirty,old.at);render()});
+  const b=document.querySelector(`[data-fav="${k}"]`);if(b)b.focus({preventScroll:true});
+}
 /* 새 목록에만 있는 작곡가, 곡, 영상을 지금 목록에 더한다. 지금 목록의 내용과 순서는 그대로 둔다 */
 function mergeIn(d){
-  const old=structuredClone(state),add=(mine,theirs,eq,deep)=>{for(const t of theirs){const m=mine.find(x=>eq(x,t));if(!m)mine.push(structuredClone(t));else if(deep)deep(m,t)}};
+  const old=structuredClone(state),oldFavs=favs,add=(mine,theirs,eq,deep)=>{for(const t of theirs){const m=mine.find(x=>eq(x,t));if(!m)mine.push(structuredClone(t));else if(deep)deep(m,t)}};
   const id=(a,b)=>a.id===b.id;
   add(state.data.composers,d.composers,id,(c,t)=>add(c.works,t.works,id,(w,u)=>add(w.videos,u.videos,same)));
+  takeFavs(d);
   state.base=d.updatedAt;state.dirty=true;conflict=false;persist();render();
-  toast("새 곡을 더했어요.",()=>{state=old;persist();conflict=published.updatedAt>state.base;render()});
+  toast("새 곡을 더했어요.",()=>{state=old;saveFavs(oldFavs.keys,oldFavs.dirty,oldFavs.at);persist();conflict=published.updatedAt>state.base;render()});
 }
 let undoData=null,toastTimer;
 function change(fn,message){
@@ -2790,7 +2817,7 @@ function toast(msg,undo){
 function route(){
   const[c,w]=location.hash.replace(/^#\/?/,"").split("/").map(x=>{try{return decodeURIComponent(x)}catch{return ""}});
   const composer=state.data.composers.find(x=>x.id===c);
-  return{composer,work:composer&&composer.works.find(x=>x.id===w)};
+  return{fav:c==="favorites"||!!composer&&w==="favorites",composer,work:composer&&composer.works.find(x=>x.id===w)};
 }
 const url=(c,w)=>"#/"+c.id+(w?"/"+w.id:"");
 function tools(arr,i,name,edit,remove){
@@ -2813,14 +2840,14 @@ function life(years){
   return h("span",{class:"life"},years,h("i",{"aria-hidden":"true"},h("b",{style:`left:${p(+m[1])}%;width:${Math.max(1,p(e)-p(+m[1]))}%`})));
 }
 function render(){
-  const{composer:c,work:w}=route(),cs=state.data.composers;
-  document.title=(w?w.title+" · "+c.name+" | ":c?c.name+" | ":"")+"클래식 음악 듣기";
+  const{composer:c,work:w,fav}=route(),cs=state.data.composers;
+  document.title=(fav?"즐겨찾기 | ":"")+(w?w.title+" · "+c.name+" | ":c?c.name+" | ":"")+"클래식 음악 듣기";
   $("bEdit").textContent=editing?"고치기 끝":"고치기";$("bEdit").setAttribute("aria-pressed",editing);$("bEdit").className=editing?"main":"";
   $("cols").className="cols"+(c?" two":" home");
   $("side").replaceChildren(...(c?cs.map(x=>h("a",{href:url(x),"aria-current":x===c?"page":null},x.name)):[]));
-  if(!w||playing&&playing.work!==w.id)stop();
+  if(!w&&!fav||playing&&playing.at!==location.hash)stop();
   renderNotice();
-  if(!c)viewHome(cs);else if(!w)viewComposer(c);else viewWork(c,w);
+  if(fav)viewFavorites(c,cs);else if(!c)viewHome(cs);else if(!w)viewComposer(c);else viewWork(c,w);
 }
 function renderNotice(){
   const n=$("notice");n.replaceChildren();
@@ -2832,18 +2859,31 @@ function renderNotice(){
     h("button",{type:"button",onclick(){state.base=published.updatedAt;conflict=false;persist();render()}},"그냥 두기"));
   else if(state.dirty&&editing)box("","고친 내용은 이 기기에 자동으로 저장됐어요. 다른 기기에서도 보려면 올려 주세요.",h("button",{type:"button",onclick:openSave},"다른 기기에도 올리기"));
 }
+const homeHead=()=>h("div",{class:"top"},h("h1",{},"누구의 음악을 들을까요?"),h("p",{class:"soft"},"작곡가를 고르면 곡이 나와요."));
+const composerHead=c=>h("div",{class:"top"},h("a",{class:"back",href:"#/"},"← 작곡가 목록"),h("h1",{},c.name),h("p",{class:"soft"},[c.fullName,c.years,c.country].filter(Boolean).join(", ")));
+function tabs(c,fav){
+  const n=c?favCount(c):state.data.composers.reduce((a,x)=>a+favCount(x),0),base=c?url(c):"#";
+  const t=(on,href,text)=>h("a",{href,"aria-current":on?"page":null},text);
+  return h("nav",{class:"tabs","aria-label":"보기"},t(!fav,c?base:"#/",c?"모든 곡":"작곡가"),t(fav,base+"/favorites","★ 즐겨찾기"+(n?" "+n:"")));
+}
+function viewFavorites(c,cs){
+  $("head").replaceChildren(c?composerHead(c):homeHead(),tabs(c,true));
+  const groups=(c?[c]:cs).map(x=>[x,x.works.flatMap(w=>w.videos.filter(v=>isFav(w,v)).map(v=>videoRow(w,v,w.title)))]).filter(g=>g[1].length);
+  $("list").replaceChildren(...(groups.length?[playChoice(),...groups.map(([x,rows])=>h("section",{class:"group"},c?"":h("h2",{},h("a",{href:url(x)+"/favorites"},x.name)),h("ul",{class:"list"},rows)))]:
+    [h("div",{class:"empty"},h("p",{},c?"아직 "+c.name+"의 즐겨찾기가 없어요.":"아직 즐겨찾기가 없어요."),h("p",{class:"soft"},"곡에 들어가 연주 옆의 별표(☆)를 누르면 여기에 모여요."))]));
+}
 function viewHome(cs){
-  $("head").replaceChildren(h("div",{class:"top"},h("h1",{},"누구의 음악을 들을까요?"),h("p",{class:"soft"},"작곡가를 고르면 곡이 나와요.")));
+  $("head").replaceChildren(homeHead(),tabs(null,false));
   $("list").replaceChildren(h("ul",{class:"list"},cs.map((c,i)=>h("li",{class:"row"},
     h("a",{class:"go",href:url(c)},h("span",{class:"txt"},h("span",{class:"nm"},c.name),h("span",{class:"soft small"},c.country||c.fullName)),life(c.years),h("span",{class:"count"},c.works.length+"곡")),
     tools(cs,i,c.name,()=>editComposer(c),removeAt(cs,i,c.name))))),
     cs.length?"":h("p",{class:"empty soft"},"작곡가가 없어요. ‘고치기’를 눌러 추가해 주세요."),addBtn("작곡가 추가",()=>editComposer())||"");
 }
 function viewComposer(c){
-  $("head").replaceChildren(h("div",{class:"top"},h("a",{class:"back",href:"#/"},"← 작곡가 목록"),h("h1",{},c.name),h("p",{class:"soft"},[c.fullName,c.years,c.country].filter(Boolean).join(", "))));
+  $("head").replaceChildren(composerHead(c),tabs(c,false));
   $("list").replaceChildren(h("ul",{class:"list"},c.works.map((w,i)=>h("li",{class:"row"},
     h("a",{class:"go",href:url(c,w)},h("span",{class:"txt"},h("span",{class:"nm"},w.title),h("span",{class:"soft small"},w.subtitle)),
-      h("span",{class:"count"+(editing&&w.videos.length<2?" tag w":"")},w.videos.length?"영상 "+w.videos.length+"개":"영상 없음")),
+      h("span",{class:"count"+(editing&&w.videos.length<2?" tag w":"")},w.videos.some(v=>isFav(w,v))&&h("span",{class:"tag","aria-label":"즐겨찾기 있음"},"★ "),w.videos.length?"영상 "+w.videos.length+"개":"영상 없음")),
     tools(c.works,i,w.title,()=>editWork(c,w),removeAt(c.works,i,w.title))))),
     c.works.length?"":h("p",{class:"empty soft"},"아직 곡이 없어요. ‘고치기’를 눌러 추가해 주세요."),addBtn("곡 추가",()=>editWork(c))||"");
 }
@@ -2854,17 +2894,19 @@ function playChoice(){
   return h("div",{class:"choice",role:"group","aria-label":"재생 방법"},h("span",{class:"soft small"},"누르면"),b(false,"유튜브에서 열기"),b(true,"이 페이지에서 재생"));
 }
 const isBlocked=v=>v.embed===false||(LS.get("blocked")||[]).includes(v.id);
+/* 연주 한 줄. 즐겨찾기에서는 곡 이름(work)을 앞에 붙인다 */
+function videoRow(w,v,work,edit){
+  const blocked=isBlocked(v),out=blocked||!inPage(),name=work?[work,v.part].filter(Boolean).join(", "):v.part||v.performer||v.title||"연주자 미상",on=!!playing&&playing.work===w.id&&same(playing.video,v),fav=isFav(w,v),k=favKey(w,v);
+  const inner=[h("img",{class:"thumb",alt:"",loading:"lazy",src:`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`,onerror(e){e.target.style.visibility="hidden"}}),
+    h("span",{class:"txt"},h("strong",{},name),(work||v.part)&&v.performer&&h("span",{class:"soft small",style:"display:block"},v.performer),v.start>0&&h("span",{class:"soft small",style:"display:block"},clock(v.start)+"부터"),v.performer&&v.title&&h("span",{class:"soft small t"},v.title),v.note&&h("span",{class:"soft small"},v.note),
+      blocked&&inPage()?h("span",{class:"tag"},"유튜브에서 열려요 ↗"):on&&h("span",{class:"tag"},"듣는 중"))];
+  return h("li",{class:"row vid"+(on?" on":"")},
+    out?h("a",{class:"go",href:watch(v),target:"_blank",rel:"noopener"},inner):h("button",{type:"button",class:"go",onclick:()=>play(w,v)},inner),
+    h("button",{type:"button",class:"star","data-fav":k,"aria-pressed":String(fav),"aria-label":name+" 즐겨찾기",onclick:()=>toggleFav(w,v)},fav?"★":"☆"),edit);
+}
 function viewWork(c,w){
   $("head").replaceChildren(h("div",{class:"top"},h("a",{class:"back",href:url(c)},"← "+c.name+"의 곡"),h("h1",{},w.title),h("p",{class:"soft"},w.subtitle)));
-  const row=(v,i)=>{
-    const blocked=isBlocked(v),out=blocked||!inPage(),name=v.part||v.performer||v.title||"연주자 미상";
-    const inner=[h("img",{class:"thumb",alt:"",loading:"lazy",src:`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`,onerror(e){e.target.style.visibility="hidden"}}),
-      h("span",{class:"txt"},h("strong",{},name),v.part&&v.performer&&h("span",{class:"soft small",style:"display:block"},v.performer),v.start>0&&h("span",{class:"soft small",style:"display:block"},clock(v.start)+"부터"),v.performer&&v.title&&h("span",{class:"soft small t"},v.title),v.note&&h("span",{class:"soft small"},v.note),
-        blocked&&inPage()?h("span",{class:"tag"},"유튜브에서 열려요 ↗"):same(playing&&playing.video,v)&&h("span",{class:"tag"},"듣는 중"))];
-    return h("li",{class:"row vid"+(same(playing&&playing.video,v)?" on":"")},
-      out?h("a",{class:"go",href:watch(v),target:"_blank",rel:"noopener"},inner):h("button",{type:"button",class:"go",onclick:()=>play(w,v)},inner),
-      tools(w.videos,i,name,()=>editVideo(w,v),removeAt(w.videos,i,name)));
-  };
+  const row=(v,i)=>videoRow(w,v,"",tools(w.videos,i,v.part||v.performer||v.title||"연주자 미상",()=>editVideo(w,v),removeAt(w.videos,i,v.part||v.performer||v.title||"연주자 미상")));
   $("list").replaceChildren(
     w.videos.length?h("div",{},playChoice(),h("ul",{class:"list"},w.videos.map(row))):h("div",{class:"empty"},h("p",{},"아직 확인된 영상이 없어요."),
       h("a",{class:"btn",target:"_blank",rel:"noopener",href:"https://www.youtube.com/results?search_query="+encodeURIComponent(c.name+" "+w.title)},"유튜브에서 찾아보기 ↗")),
@@ -2887,7 +2929,7 @@ function stop(){
 }
 async function play(w,v){
   stop();
-  const me=playing={work:w.id,video:{id:v.id,start:v.start}},slot=h("div",{}),frame=h("div",{class:"frame"},slot);
+  const me=playing={at:location.hash,work:w.id,video:{id:v.id,start:v.start}},slot=h("div",{}),frame=h("div",{class:"frame"},slot);
   $("player").replaceChildren(frame,h("div",{class:"now"},h("p",{},h("strong",{},[v.part,v.performer||v.title].filter(Boolean).join(", "))),
     h("a",{class:"btn",href:watch(v),target:"_blank",rel:"noopener"},"유튜브에서 열기 ↗"),h("button",{type:"button",onclick(){stop();render()}},"닫기")));
   $("player").hidden=false;render();
@@ -2956,6 +2998,7 @@ function editVideo(w,v){
     if(w.videos.some(o=>o!==v&&same(o,{id,start})))return "이 곡에 이미 있는 영상이에요.";
     const nv={id,start,part:x.part,performer:x.performer,title:x.title,note:x.note,embed:v&&v.id===id?v.embed:null};
     if(v&&same(playing&&playing.video,v)&&!same(v,nv))stop();
+    if(v&&isFav(w,v)&&!same(v,nv)){const k=favKey(w,v);saveFavs(favs.keys.map(x=>x===k?favKey(w,nv):x),true)}
     change(()=>v?Object.assign(v,nv):w.videos.push(nv));
   });
   f.querySelector("label").after(pic,msg);pic.hidden=true;
@@ -2987,12 +3030,13 @@ async function upload(cfg,force){
   if(file&&!force){
     let there=null;try{there=clean(JSON.parse(dec(file.content)))}catch{}
     if(there&&there.updatedAt>state.base)return there;
+    if(there)takeFavs(there);
   }
   /* 올리는 동안 또 고쳐도 잃지 않도록 지금 모습을 떠서 올린다 */
-  const before=JSON.stringify(state.data),out=structuredClone(state.data);out.updatedAt=new Date().toISOString();
+  const before=JSON.stringify(state.data),out=structuredClone(state.data);out.updatedAt=new Date().toISOString();out.favorites=[...favs.keys];
   await gh(cfg,"/contents/music.json",{method:"PUT",body:JSON.stringify({message:"음악 목록 고침",content:enc(JSON.stringify(out,null,1)),branch:info.default_branch,...(file?{sha:file.sha}:{})})});
   const same=JSON.stringify(state.data)===before;
-  state.data.updatedAt=state.base=out.updatedAt;state.dirty=!same;published=out;conflict=false;persist();render();
+  state.data.updatedAt=state.base=out.updatedAt;state.dirty=!same;published=out;conflict=false;if(JSON.stringify(favs.keys)===JSON.stringify(out.favorites))saveFavs(favs.keys,false,out.updatedAt);else saveFavs(favs.keys,true,out.updatedAt);persist();render();
   return null;
 }
 function openSave(){
@@ -3008,7 +3052,7 @@ function openSave(){
       const newer=await upload(c,force);LS.set("github",c);
       if(newer)dialog(h("h2",{},"다른 기기에서 올린 목록이 있어요"),h("p",{},"그대로 올리면 다른 기기에서 고친 내용이 이 기기의 목록으로 바뀌어요. 합친 뒤에 다시 올려도 돼요."),h("div",{class:"acts"},
         h("button",{type:"button",class:"main",onclick(){closeDlg();mergeIn(newer)}},"둘을 합치기"),
-        h("button",{type:"button",onclick(){const old=structuredClone(state);published=newer;state={data:structuredClone(newer),dirty:false,base:newer.updatedAt};conflict=false;persist();closeDlg();render();toast("다른 기기의 목록을 가져왔어요.",()=>{state=old;persist();render()})}},"다른 기기 목록 가져오기"),
+        h("button",{type:"button",onclick(){const old=structuredClone(state),oldFavs=favs;published=newer;if(newer.favorites)saveFavs(newer.favorites,false,newer.updatedAt);state={data:structuredClone(newer),dirty:false,base:newer.updatedAt};conflict=false;persist();closeDlg();render();toast("다른 기기의 목록을 가져왔어요.",()=>{state=old;saveFavs(oldFavs.keys,oldFavs.dirty,oldFavs.at);persist();render()})}},"다른 기기 목록 가져오기"),
         h("button",{type:"button",onclick(){openSave();$("dlg").querySelector("[data-up]").dispatchEvent(new CustomEvent("force"))}},"이 기기 목록으로 올리기")));
       else{closeDlg();toast("올렸어요. 1~2분 뒤 다른 기기에서도 보여요.")}
     }catch(e){say(e.message);up.disabled=false;up.textContent="올리기"}
@@ -3018,10 +3062,10 @@ function openSave(){
     let d=null;try{d=clean(JSON.parse(await file.files[0].text()))}catch{}
     file.value="";
     if(!d)return say("이 파일은 음악 목록 파일이 아니에요.");
-    closeDlg();change(()=>{state.data=d},"파일의 목록을 불러왔어요.");
+    const oldFavs=favs;closeDlg();if(d.favorites)saveFavs(d.favorites,true);change(()=>{state.data=d});toast("파일의 목록을 불러왔어요.",()=>{state=undoData;saveFavs(oldFavs.keys,oldFavs.dirty,oldFavs.at);persist();render()});
   }});
   dialog(h("h2",{},"저장"),
-    h("p",{},storageOk?"고친 내용은 이 기기에 자동으로 저장돼요. 새로고침해도 남아 있어요.":"이 브라우저가 저장을 막고 있어요. 파일로 받아 두세요."),
+    h("p",{},storageOk?"고친 내용과 즐겨찾기는 이 기기에 자동으로 저장돼요. 새로고침해도 남아 있어요.":"이 브라우저가 저장을 막고 있어요. 파일로 받아 두세요."),
     h("h3",{},"다른 기기에서도 보기"),h("p",{},"GitHub에 올리면 같은 웹 주소를 여는 모든 기기에서 보여요. 보기만 할 기기에는 열쇠가 필요 없어요."),
     h("label",{},"저장소",repo),h("label",{},"열쇠(토큰)",token),
     h("details",{},h("summary",{},"열쇠는 어떻게 만드나요?"),h("ol",{},
@@ -3033,7 +3077,7 @@ function openSave(){
     h("div",{class:"acts"},up,cfg.token&&h("button",{type:"button",onclick(){LS.del("github");token.value="";toast("이 기기에서 열쇠를 지웠어요.")}},"열쇠 지우기")),
     h("h3",{},"파일로 보관하기"),h("p",{},"파일로 받아 두었다가 다른 기기에서 불러올 수도 있어요."),
     h("div",{class:"acts"},h("button",{type:"button",onclick(){
-      const a=h("a",{href:URL.createObjectURL(new Blob([JSON.stringify(state.data,null,1)],{type:"application/json"})),download:"클래식음악목록-"+new Date().toLocaleDateString("sv")+".json"});
+      const a=h("a",{href:URL.createObjectURL(new Blob([JSON.stringify({...state.data,favorites:favs.keys},null,1)],{type:"application/json"})),download:"클래식음악목록-"+new Date().toLocaleDateString("sv")+".json"});
       a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}},"파일로 받기"),h("button",{type:"button",onclick:()=>file.click()},"파일 불러오기"),file),
     h("div",{class:"acts end"},h("button",{type:"button",onclick:closeDlg},"닫기")));
 }
@@ -3045,7 +3089,8 @@ $("bSave").onclick=openSave;
 const seen={};let here=location.hash;
 addEventListener("scroll",()=>{if(location.hash===here)seen[here]=scrollY},{passive:true});
 addEventListener("hashchange",e=>{here=location.hash;const back=(new URL(e.oldURL).hash||"#/").startsWith((here||"#/").replace(/\/?$/,"/"));const y=back&&seen[here]||0;render();scrollTo(0,y)});
-addEventListener("storage",e=>{if(e.key==="classical.doc"&&e.newValue&&!$("dlg").open){choose();render()}});
+addEventListener("storage",e=>{if(e.key==="classical.favs"&&e.newValue){favs=JSON.parse(e.newValue);render()}
+  if(e.key==="classical.doc"&&e.newValue&&!$("dlg").open){choose();render()}});
 start();
 </script>
 </body>
