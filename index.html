@@ -6403,7 +6403,9 @@ function openAds(){
   dialog(h("h2",{},"광고 없이 듣기"),h("p",{},"이 브라우저의 유튜브에 프리미엄 계정으로 로그인되어 있어야 해요. 유튜브 앱의 로그인은 여기로 이어지지 않아요."),
     h("h3",{},"1. 유튜브 계정 고르기"),h("p",{},"단추를 눌러 프리미엄 계정을 고른 뒤, 이 페이지로 돌아와 새로고침하고 곡을 틀어 보세요."),
     h("div",{class:"acts"},h("a",{class:"btn main",href:ACCOUNTS,target:"_blank",rel:"noopener"},"유튜브 계정 고르기 ↗")),
-    h("h3",{},"2. 그래도 광고가 나오면"),h("p",{},"엣지나 삼성 인터넷처럼 다른 브라우저를 음악 전용으로 쓰고, 거기에는 프리미엄 계정만 로그인하세요. 아래 주소를 그 브라우저에서 열면 "+(n?"즐겨찾기 "+n+"개도 함께 옮겨져요.":"이 페이지가 나와요.")),
+    playing&&ytOk&&h("p",{},"지금 재생기: ",h("strong",{},alt?"로그인 없는 재생기 (프리미엄 안 됨)":"보통 재생기 (이 브라우저의 유튜브 로그인을 따름)")),
+    h("h3",{},"2. 로그인했는데도 광고가 나오면"),h("p",{},"브라우저가 다른 사이트 안에 있는 유튜브의 쿠키(로그인 기억)를 막고 있을 수 있어요. 브라우저 설정의 개인정보 보호에서 추적 방지와 타사(서드 파티) 쿠키 차단을 끄거나, 예외에 youtube.com을 넣은 뒤 새로고침하세요. 시크릿 창에서는 안 될 수 있어요."),
+    h("h3",{},"3. 그래도 안 되면"),h("p",{},"엣지나 삼성 인터넷처럼 다른 브라우저를 음악 전용으로 쓰고, 거기에는 프리미엄 계정만 로그인하세요. 아래 주소를 그 브라우저에서 열면 "+(n?"즐겨찾기 "+n+"개도 함께 옮겨져요.":"이 페이지가 나와요.")),
     h("div",{class:"acts"},h("button",{type:"button",onclick:copyLink},n?"즐겨찾기까지 담긴 주소 복사":"주소 복사")),
     h("div",{class:"acts end"},h("button",{type:"button",onclick:closeDlg},"닫기")));
 }
@@ -6469,7 +6471,8 @@ function step(d,auto){
   return true;
 }
 async function play(w,v,opt={}){
-  if(dead)stop();
+  /* 로그인 없는 재생기로 넘어갔어도, 직접 곡을 고르면 프리미엄이 되는 보통 재생기부터 다시 시도한다 */
+  if(dead||alt&&!opt.auto){alt=altOk=false;stop()}
   if(!opt.auto)failed.delete(v.id);
   const queue=opt.queue||songs();
   playing={at:location.hash,work:w.id,w,v,video:{id:v.id,start:v.start},queue,i:opt.queue?opt.i:queue.findIndex(x=>x.w.id===w.id&&same(x.v,v)),auto:!!opt.auto,ready:false,done:false};
@@ -6483,7 +6486,7 @@ async function play(w,v,opt={}){
   mount(slot);
 }
 /* alt: 유튜브 로그인을 쓰지 않는 재생기(youtube-nocookie.com). 보통 재생기가 막히면 한 번 더 이것으로 시도한다.
-   altOk: 이 재생기로 실제로 소리가 난 적이 있는지. 그러면 페이지를 닫을 때까지 계속 쓴다 */
+   altOk: 이 재생기로 실제로 소리가 난 적이 있는지. 그러면 직접 다른 곡을 고를 때까지 계속 쓴다 */
 let alt=false,altOk=false;
 async function mount(slot){
   try{
@@ -6538,6 +6541,7 @@ function tick(){
     for(const x of songs())if(x.v.id===me.video.id)for(const e of document.querySelectorAll(".vid"))if(e.dataset.key===favKey(x.w,x.v))e.querySelector(".len").textContent=lenText(x.v);
   }
   if(me.ready&&!me.done&&end&&st===1&&t>=end-.3)finish();
+  if(playing===me)ui.note.hidden=!(alt&&me.ready);
   if(playing===me)show(me.done?songLen(me.v):me.ready?t-from:0,st);
 }
 setInterval(tick,250);
@@ -6562,10 +6566,12 @@ function panel(){
     playB=b("▶ 듣기",()=>{if(!ytOk)return;if(playing.done)again();else if([1,3].includes(yt.getPlayerState()))yt.pauseVideo();else yt.playVideo()},{class:"main"}),
     cont=b("",()=>{setGoesOn(!goesOn());label()}),
     label=()=>{cont.textContent=goesOn()?"이어 듣기 켜짐":"이어 듣기 꺼짐";cont.setAttribute("aria-pressed",goesOn())};
-  label();ui={now,total,seek,play:playB,held:false};
+  const note=h("p",{class:"soft small",hidden:true},"유튜브가 보통 재생을 막아서 로그인 없는 재생기로 틀고 있어요. 프리미엄이 적용되지 않아 광고가 나올 수 있어요. ",
+    b("보통 재생기로 다시",()=>play(playing.w,playing.v,{queue:playing.queue,i:playing.i,still:true})));
+  label();ui={now,total,seek,play:playB,note,held:false};
   $("panel").replaceChildren(
     h("div",{class:"now"},h("p",{},h("strong",{},[w.title,v.part].filter(Boolean).join(", ")),v.performer&&h("span",{class:"soft small",style:"display:block"},v.performer)),b("닫기",()=>{stop();render()})),
-    h("div",{class:"seek"},now,seek,total),
+    note,h("div",{class:"seek"},now,seek,total),
     h("div",{class:"ctl"},playB,b("이전 곡",()=>step(-1),{disabled:near(-1)<0}),b("다음 곡",()=>step(1),{disabled:near(1)<0}),cont,
       h("a",{class:"btn",href:watch(v),target:"_blank",rel:"noopener",onclick:hush},"유튜브에서 열기 ↗")));
 }
