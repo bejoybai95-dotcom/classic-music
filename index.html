@@ -31,6 +31,7 @@ p{margin:0}
 .small{font-size:14px}
 .notice{background:var(--tint);border-radius:8px;padding:12px 16px;margin-top:16px;display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
 .notice p{flex:1 1 260px}
+.keep{margin-top:16px}
 .notice.warn{background:var(--warnbg);color:var(--warn)}
 .top{padding:32px 0 20px}
 .top p{margin-top:6px}
@@ -6263,28 +6264,82 @@ function keepEnds(fn){
   for(const v of allVideos())if(old.get(v)&&cut(v)!==old.get(v))v.end=old.get(v);
 }
 /* 즐겨찾기는 목록과 따로 둔다. 그래야 별표만 눌러도 목록을 고친 것으로 치지 않는다.
-   dirty: 이 기기에서 바꾼 뒤 아직 올리지 않음, at: 마지막으로 주고받은 공개 목록의 시각 */
-let favs=LS.get("favs")||{keys:[],dirty:false};
+   t: 별표마다 마지막으로 누른 시각. 켰으면 +, 껐으면 -. 합칠 때 별표마다 더 나중 것을 따르므로,
+   즐겨찾기가 비어 있는 기기와 합쳐도 지워지지 않는다. keys: 지금 켜진 별표 */
+const FAVKEY=/^[\w-]+\/[\w-]{11}@\d+$/;
+const favMap=t=>Object.fromEntries(Object.entries(t&&typeof t==="object"?t:{}).filter(([k,n])=>FAVKEY.test(k)&&Number.isFinite(n)&&n));
+const asMap=(keys,n)=>favMap(Object.fromEntries((Array.isArray(keys)?keys:[]).map(k=>[k,n])));
+const readFavs=f=>f&&f.t?favMap(f.t):asMap(f&&f.keys,1);
+const packFavs=t=>({t,keys:Object.keys(t).filter(k=>t[k]>0)});
+function joinFavs(a,b){
+  const t={...a};
+  for(const[k,n]of Object.entries(b)){const m=t[k]||0;if(Math.abs(n)>Math.abs(m)||Math.abs(n)===Math.abs(m)&&n>m)t[k]=n}
+  return t;
+}
+let favs=packFavs(readFavs(LS.get("favs")));
 const favKey=(w,v)=>w.id+"/"+v.id+"@"+v.start;
-const isFav=(w,v)=>favs.keys.includes(favKey(w,v));
-const saveFavs=(keys,dirty,at=favs.at||"")=>{favs={keys:[...new Set(keys)],dirty,at};storageOk=LS.set("favs",favs)};
-/* 다른 기기에서 올린 별표를 받는다. 이 기기에서도 바꿨으면 둘을 합친다 */
-const takeFavs=d=>{if(d.favorites&&d.updatedAt>(favs.at||""))favs.dirty?saveFavs([...favs.keys,...d.favorites],true,d.updatedAt):saveFavs(d.favorites,false,d.updatedAt)};
+const isFav=(w,v)=>favs.t[favKey(w,v)]>0;
+/* 다른 곳의 별표를 이 기기의 것과 합친다. 바뀐 것이 있으면 true */
+function mergeFavs(t){
+  const was=JSON.stringify(favs.t),now=joinFavs(joinFavs(favs.t,readFavs(LS.get("favs"))),t);
+  if(JSON.stringify(now)===was)return false;
+  favs=packFavs(now);storageOk=LS.set("favs",favs);return true;
+}
+function setFavs(keys,on){
+  mergeFavs(Object.fromEntries(keys.map(k=>[k,(on?1:-1)*Math.max(Date.now(),Math.abs(favs.t[k]||0)+1)])));
+  if(on&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+  syncSoon();
+}
+const takeFavs=d=>{if(d.favorites)mergeFavs(asMap(d.favorites,1))};
 const favCount=c=>c.works.reduce((n,w)=>n+w.videos.filter(v=>isFav(w,v)).length,0);
 function toggleFav(w,v){
-  const old=favs,on=isFav(w,v),k=favKey(w,v);
-  saveFavs(on?favs.keys.filter(x=>x!==k):[...favs.keys,k],true);render();
-  if(on)toast("즐겨찾기에서 뺐어요.",()=>{saveFavs(old.keys,old.dirty,old.at);render()});
+  const on=isFav(w,v),k=favKey(w,v);
+  setFavs([k],!on);render();
+  if(on)toast("즐겨찾기에서 뺐어요.",()=>{setFavs([k],true);render()});
   const b=document.querySelector(`[data-fav="${k}"]`);if(b)b.focus({preventScroll:true});
 }
+/* 즐겨찾기 자동 보관. 페이지를 고쳐 올려도 건드리지 않도록 저장소의 data 가지에 따로 둔다.
+   열쇠가 있으면 읽고 쓰고, 없으면 읽기만 한다 */
+const KEEP={branch:"data",path:"favorites.json"};
+const readKept=text=>{const d=JSON.parse(text);if(!d||typeof d.favorites!=="object"||!d.favorites||Array.isArray(d.favorites))throw Error("보관된 즐겨찾기를 읽지 못했어요.");return favMap(d.favorites)};
+let syncing=null,syncAgain=false,syncTimer=0,syncState="",syncError="";
+async function pullFavs(repo){
+  const r=await fetch(`https://raw.githubusercontent.com/${repo}/${KEEP.branch}/${KEEP.path}?t=${Date.now()}`,{cache:"no-store"});
+  if(r.ok)mergeFavs(readKept(await r.text()));
+}
+async function pushFavs(cfg){
+  for(let left=3;;){
+    const file=await gh(cfg,`/contents/${KEEP.path}?ref=${KEEP.branch}&t=${Date.now()}`),there=file?readKept(dec(file.content)):{};
+    mergeFavs(there);
+    const mine=favs.t;
+    if(file&&Object.keys(mine).every(k=>mine[k]===there[k]))return;
+    try{return await gh(cfg,"/contents/"+KEEP.path,{method:"PUT",body:JSON.stringify({message:"즐겨찾기 보관",content:enc(JSON.stringify({version:1,favorites:mine},null,1)),branch:KEEP.branch,...(file?{sha:file.sha}:{})})})}
+    catch(e){if(!e.busy||!--left)throw e}
+  }
+}
+function syncFavs(){
+  clearTimeout(syncTimer);syncTimer=0;
+  if(syncing){syncAgain=true;return syncing}
+  return syncing=(async()=>{
+    const cfg=LS.get("github"),repo=cfg&&cfg.repo||guessRepo(),was=JSON.stringify(favs.t),old=syncState+syncError;
+    do{
+      syncAgain=false;
+      try{if(cfg&&cfg.token){await pushFavs(cfg);syncState="kept"}else{syncState="";if(repo)await pullFavs(repo)}syncError=""}
+      catch(e){if(cfg&&cfg.token){syncState="failed";syncError=e.message;if(repo)await pullFavs(repo).catch(()=>{})}}
+    }while(syncAgain);
+    syncing=null;
+    if(state&&!$("dlg").open&&(JSON.stringify(favs.t)!==was||syncState+syncError!==old))render();
+  })();
+}
+const syncSoon=()=>{clearTimeout(syncTimer);syncTimer=setTimeout(syncFavs,1500)};
 /* 새 목록에만 있는 작곡가, 곡, 영상을 지금 목록에 더한다. 지금 목록의 내용과 순서는 그대로 둔다 */
 function mergeIn(d){
-  const old=structuredClone(state),oldFavs=favs,add=(mine,theirs,eq,deep)=>{for(const t of theirs){const m=mine.find(x=>eq(x,t));if(!m)mine.push(structuredClone(t));else if(deep)deep(m,t)}};
+  const old=structuredClone(state),add=(mine,theirs,eq,deep)=>{for(const t of theirs){const m=mine.find(x=>eq(x,t));if(!m)mine.push(structuredClone(t));else if(deep)deep(m,t)}};
   const id=(a,b)=>a.id===b.id;
   add(state.data.composers,d.composers,id,(c,t)=>add(c.works,t.works,id,(w,u)=>add(w.videos,u.videos,same)));
   takeFavs(d);
   state.base=d.updatedAt;state.dirty=true;conflict=false;persist();render();
-  toast("새 곡을 더했어요.",()=>{state=old;saveFavs(oldFavs.keys,oldFavs.dirty,oldFavs.at);persist();conflict=published.updatedAt>state.base;render()});
+  toast("새 곡을 더했어요.",()=>{state=old;persist();conflict=published.updatedAt>state.base;render()});
 }
 let undoData=null,toastTimer;
 function change(fn,message){
@@ -6351,11 +6406,19 @@ function tabs(c,fav){
   const t=(on,href,text)=>h("a",{href,"aria-current":on?"page":null},text);
   return h("nav",{class:"tabs","aria-label":"보기"},t(!fav,c?base:"#/",c?"모든 곡":"작곡가"),t(fav,base+"/favorites","★ 즐겨찾기"+(n?" "+n:"")));
 }
+function keepNote(){
+  const n=favs.keys.length,move=n>0&&h("button",{type:"button",onclick:copyLink},"옮길 주소 복사");
+  if(syncState==="kept")return h("p",{class:"small soft keep"},"✓ 즐겨찾기가 인터넷에도 보관돼 있어요. 별표를 누르면 저절로 보관돼요.");
+  if(syncState==="failed")return h("div",{class:"notice warn"},h("p",{},"즐겨찾기를 인터넷에 보관하지 못했어요. "+syncError+" 이 브라우저에는 남아 있어요."),h("button",{type:"button",onclick(){syncFavs()}},"다시 시도"),h("button",{type:"button",onclick:openKeep},"열쇠 다시 넣기"));
+  return h("div",{class:"notice"},h("p",{},n?"새로 누른 별표는 이 브라우저에만 저장돼요. 다른 앱(크롬, 삼성 인터넷, 카톡, Claude)에서 이 페이지를 열면 보이지 않아요.":"전에 모은 즐겨찾기가 안 보이나요? 별표는 누른 앱에만 저장돼요. 전에 쓰던 앱이나 바로가기로 이 페이지를 열어 보세요."),
+    h("button",{type:"button",class:"main",onclick:openKeep},"자동 보관 켜기"),move);
+}
 function viewFavorites(c,cs){
   $("head").replaceChildren(c?composerHead(c):homeHead(),tabs(c,true));
   const groups=(c?[c]:cs).map(x=>[x,x.works.flatMap(w=>w.videos.filter(v=>isFav(w,v)).map(v=>videoRow(w,v,w.title)))]).filter(g=>g[1].length);
   $("list").replaceChildren(...(groups.length?[playChoice(),h("button",{type:"button",class:"main allplay",onclick:playAll},"▶ 처음부터 이어 듣기"),...groups.map(([x,rows])=>h("section",{class:"group"},c?"":h("h2",{},h("a",{href:url(x)+"/favorites"},x.name)),h("ul",{class:"list"},rows)))]:
     [h("div",{class:"empty"},h("p",{},c?"아직 "+c.name+"의 즐겨찾기가 없어요.":"아직 즐겨찾기가 없어요."),h("p",{class:"soft"},"곡에 들어가 연주 옆의 별표(☆)를 누르면 여기에 모여요."))]));
+  $("list")[syncState==="failed"?"prepend":"append"](keepNote());
 }
 function viewHome(cs){
   $("head").replaceChildren(homeHead(),tabs(null,false));
@@ -6433,10 +6496,10 @@ function takeLink(){
   if(!m)return;
   history.replaceState(null,"","#/favorites");
   let text="";try{text=decodeURIComponent(m[1])}catch{}
-  const old=favs,add=text.split(",").filter(k=>/^[\w-]+\/[\w-]{11}@\d+$/.test(k)&&!favs.keys.includes(k));
+  const add=text.split(",").filter(k=>FAVKEY.test(k)&&!favs.keys.includes(k));
   if(!add.length)return toast("새로 더할 즐겨찾기가 없어요.");
-  saveFavs([...favs.keys,...add],true);
-  toast("즐겨찾기 "+add.length+"개를 가져왔어요.",()=>{saveFavs(old.keys,old.dirty,old.at);render()});
+  setFavs(add,true);
+  toast("즐겨찾기 "+add.length+"개를 가져왔어요.",()=>{setFavs(add,false);render()});
 }
 
 /* ---------- 재생 ---------- */
@@ -6669,7 +6732,7 @@ function editVideo(w,v){
     const nv={id,start,end,part:x.part,performer:x.performer,title:x.title,note:x.note,embed:v&&v.id===id?v.embed:null};
     if(v&&same(playing&&playing.video,v)&&!same(v,nv))stop();
     if(v&&!same(v,nv)&&lastKey()===favKey(w,v))LS.set("last",favKey(w,nv));
-    if(v&&isFav(w,v)&&!same(v,nv)){const k=favKey(w,v);saveFavs(favs.keys.map(x=>x===k?favKey(w,nv):x),true)}
+    if(v&&isFav(w,v)&&!same(v,nv)){setFavs([favKey(w,v)],false);setFavs([favKey(w,nv)],true)}
     if(!end)delete nv.end;
     change(()=>{if(v){delete v.end;Object.assign(v,nv)}else w.videos.push(nv)});
   });
@@ -6691,7 +6754,7 @@ async function gh(cfg,path,opt){
   if(r.status===404&&!(opt&&opt.method))return null;
   if(r.status===401)throw Error("열쇠(토큰)가 맞지 않거나 기간이 끝났어요. 새로 만들어 넣어 주세요.");
   if(r.status===403||r.status===404)throw Error("이 열쇠로는 저장소에 쓸 수 없어요. 저장소 이름과 Contents 권한을 확인해 주세요.");
-  if(r.status===409||r.status===422)throw Error("방금 다른 기기에서도 올렸어요. 잠시 뒤 다시 눌러 주세요.");
+  if(r.status===409||r.status===422)throw Object.assign(Error("방금 다른 기기에서도 올렸어요. 잠시 뒤 다시 눌러 주세요."),{busy:true});
   if(!r.ok)throw Error("GitHub이 응답하지 않아요 ("+r.status+"). 잠시 뒤 다시 해 주세요.");
   return r.json();
 }
@@ -6705,11 +6768,34 @@ async function upload(cfg,force){
     if(there)takeFavs(there);
   }
   /* 올리는 동안 또 고쳐도 잃지 않도록 지금 모습을 떠서 올린다 */
-  const before=JSON.stringify(state.data),out=structuredClone(state.data);out.updatedAt=new Date().toISOString();out.favorites=[...favs.keys];
+  const before=JSON.stringify(state.data),out=structuredClone(state.data);out.updatedAt=new Date().toISOString();delete out.favorites;
   await gh(cfg,"/contents/music.json",{method:"PUT",body:JSON.stringify({message:"음악 목록 고침",content:enc(JSON.stringify(out,null,1)),branch:info.default_branch,...(file?{sha:file.sha}:{})})});
   const same=JSON.stringify(state.data)===before;
-  state.data.updatedAt=state.base=out.updatedAt;state.dirty=!same;published=out;conflict=false;if(JSON.stringify(favs.keys)===JSON.stringify(out.favorites))saveFavs(favs.keys,false,out.updatedAt);else saveFavs(favs.keys,true,out.updatedAt);persist();render();
+  state.data.updatedAt=state.base=out.updatedAt;state.dirty=!same;published=out;conflict=false;persist();render();
   return null;
+}
+const keyHelp=repo=>h("ol",{},
+  h("li",{},h("a",{href:"https://github.com/settings/personal-access-tokens/new?name=classic-music&description=Classic+music+page&expires_in=366&contents=write",target:"_blank",rel:"noopener",style:"color:var(--accent)"},"GitHub 열쇠 만들기"),"를 열어요. 이름과 권한은 미리 채워져 있어요."),
+  h("li",{},"Repository access에서 Only select repositories를 누르고 "+(repo?"‘"+repo.split("/")[1]+"’":"이 사이트의 저장소")+"만 골라요."),
+  h("li",{},"Permissions의 Contents가 Read and write인지 봐요. 아니면 바꿔요."),
+  h("li",{},"맨 아래 Generate token을 누르고, 나온 열쇠를 복사해 이 페이지에 붙여넣어요."));
+function openKeep(){
+  const cfg=LS.get("github")||{},repo=cfg.repo||guessRepo(),msg=h("p",{class:"err",role:"alert",hidden:true});
+  const token=h("input",{type:"password",value:cfg.token||"",placeholder:"github_pat_…",autocomplete:"off"}),say=t=>{msg.textContent=t;msg.hidden=!t};
+  const go=h("button",{type:"button",class:"main",async onclick(){
+    const c={repo,token:token.value.trim()};
+    if(!repo)return say("웹 주소로 연 페이지에서만 켤 수 있어요.");
+    if(!/^[\x21-\x7e]+$/.test(c.token))return say("열쇠를 넣어 주세요.");
+    say("");go.disabled=true;go.textContent="보관하는 중…";
+    try{await pushFavs(c);LS.set("github",c);syncState="kept";syncError="";closeDlg();render();toast("자동 보관을 켰어요. 즐겨찾기 "+favs.keys.length+"개가 보관돼 있어요.")}
+    catch(e){say(e.message);go.disabled=false;go.textContent="켜기"}
+  }},"켜기");
+  dialog(h("h2",{},"즐겨찾기 자동 보관"),
+    h("p",{},"켜 두면 별표를 누를 때마다 인터넷(GitHub)에도 저절로 보관돼요. 브라우저를 바꾸거나 기록을 지워도 이 페이지를 열면 다시 나와요."),
+    h("p",{},"별표를 누르는 앱마다 한 번씩 열쇠를 넣으면 돼요. 보기만 할 기기에는 필요 없어요."),
+    h("h3",{},"열쇠 만들기"),keyHelp(repo),h("label",{},"열쇠",token),
+    h("p",{class:"small soft",style:"margin-top:10px"},"열쇠는 이 브라우저에만 저장되고 1년 뒤에 끝나요. 여럿이 쓰는 컴퓨터에서는 넣지 마세요. 공개 저장소라 어떤 곡을 즐겨찾기했는지는 누구나 볼 수 있어요."),msg,
+    h("div",{class:"acts end"},h("button",{type:"button",onclick:closeDlg},"닫기"),go));
 }
 function openSave(){
   const cfg=LS.get("github")||{repo:guessRepo(),token:""},msg=h("p",{class:"err",role:"alert",hidden:true});
@@ -6721,10 +6807,10 @@ function openSave(){
     if(!/^[\x21-\x7e]+$/.test(c.token))return say("열쇠(토큰)를 넣어 주세요.");
     say("");up.disabled=true;up.textContent="올리는 중…";
     try{
-      const newer=await upload(c,force);LS.set("github",c);
+      const newer=await upload(c,force);LS.set("github",c);syncFavs();
       if(newer)dialog(h("h2",{},"다른 기기에서 올린 목록이 있어요"),h("p",{},"그대로 올리면 다른 기기에서 고친 내용이 이 기기의 목록으로 바뀌어요. 합친 뒤에 다시 올려도 돼요."),h("div",{class:"acts"},
         h("button",{type:"button",class:"main",onclick(){closeDlg();mergeIn(newer)}},"둘을 합치기"),
-        h("button",{type:"button",onclick(){const old=structuredClone(state),oldFavs=favs;published=newer;if(newer.favorites)saveFavs(newer.favorites,false,newer.updatedAt);state={data:structuredClone(newer),dirty:false,base:newer.updatedAt};conflict=false;persist();closeDlg();render();toast("다른 기기의 목록을 가져왔어요.",()=>{state=old;saveFavs(oldFavs.keys,oldFavs.dirty,oldFavs.at);persist();render()})}},"다른 기기 목록 가져오기"),
+        h("button",{type:"button",onclick(){const old=structuredClone(state);published=newer;takeFavs(newer);state={data:structuredClone(newer),dirty:false,base:newer.updatedAt};conflict=false;persist();closeDlg();render();toast("다른 기기의 목록을 가져왔어요.",()=>{state=old;persist();render()})}},"다른 기기 목록 가져오기"),
         h("button",{type:"button",onclick(){openSave();$("dlg").querySelector("[data-up]").dispatchEvent(new CustomEvent("force"))}},"이 기기 목록으로 올리기")));
       else{closeDlg();toast("올렸어요. 1~2분 뒤 다른 기기에서도 보여요.")}
     }catch(e){say(e.message);up.disabled=false;up.textContent="올리기"}
@@ -6734,19 +6820,16 @@ function openSave(){
     let d=null;try{d=clean(JSON.parse(await file.files[0].text()))}catch{}
     file.value="";
     if(!d)return say("이 파일은 음악 목록 파일이 아니에요.");
-    const oldFavs=favs;closeDlg();if(d.favorites)saveFavs(d.favorites,true);change(()=>{state.data=d});toast("파일의 목록을 불러왔어요.",()=>{state=undoData;saveFavs(oldFavs.keys,oldFavs.dirty,oldFavs.at);persist();render()});
+    const add=Object.keys(asMap(d.favorites,1)).filter(k=>!favs.keys.includes(k));closeDlg();if(add.length)setFavs(add,true);change(()=>{state.data=d});toast("파일의 목록을 불러왔어요.",()=>{state=undoData;if(add.length)setFavs(add,false);persist();render()});
   }});
   dialog(h("h2",{},"저장"),
     h("p",{},storageOk?"고친 내용과 즐겨찾기는 이 기기에 자동으로 저장돼요. 새로고침해도 남아 있어요.":"이 브라우저가 저장을 막고 있어요. 파일로 받아 두세요."),
-    h("h3",{},"다른 기기에서도 보기"),h("p",{},"GitHub에 올리면 같은 웹 주소를 여는 모든 기기에서 보여요. 보기만 할 기기에는 열쇠가 필요 없어요."),
+    h("div",{class:"acts"},h("button",{type:"button",onclick:openKeep},"즐겨찾기 자동 보관")),
+    h("h3",{},"고친 목록을 다른 기기에서도 보기"),h("p",{},"GitHub에 올리면 같은 웹 주소를 여는 모든 기기에서 보여요. 보기만 할 기기에는 열쇠가 필요 없어요."),
     h("label",{},"저장소",repo),h("label",{},"열쇠(토큰)",token),
-    h("details",{},h("summary",{},"열쇠는 어떻게 만드나요?"),h("ol",{},
-      h("li",{},h("a",{href:"https://github.com/settings/personal-access-tokens/new",target:"_blank",rel:"noopener",style:"color:var(--accent)"},"GitHub 열쇠 만들기"),"를 열고 이름을 적어요."),
-      h("li",{},"Repository access에서 Only select repositories를 누르고 이 사이트의 저장소만 골라요."),
-      h("li",{},"Permissions에서 Contents를 Read and write로 바꿔요."),
-      h("li",{},"만든 열쇠를 복사해 위 칸에 붙여넣어요. 처음 한 번만 하면 돼요."))),
+    h("details",{},h("summary",{},"열쇠는 어떻게 만드나요?"),keyHelp(cfg.repo)),
     h("p",{class:"small soft",style:"margin-top:10px"},"열쇠는 이 기기의 브라우저에만 저장돼요. 여럿이 쓰는 컴퓨터에서는 넣지 마세요."),msg,
-    h("div",{class:"acts"},up,cfg.token&&h("button",{type:"button",onclick(){LS.del("github");token.value="";toast("이 기기에서 열쇠를 지웠어요.")}},"열쇠 지우기")),
+    h("div",{class:"acts"},up,cfg.token&&h("button",{type:"button",onclick(){LS.del("github");token.value="";syncState=syncError="";render();toast("이 기기에서 열쇠를 지웠어요.")}},"열쇠 지우기")),
     h("h3",{},"파일로 보관하기"),h("p",{},"파일로 받아 두었다가 다른 기기에서 불러올 수도 있어요."),
     h("div",{class:"acts"},h("button",{type:"button",onclick(){
       const a=h("a",{href:URL.createObjectURL(new Blob([JSON.stringify({...state.data,favorites:favs.keys},null,1)],{type:"application/json"})),download:"클래식음악목록-"+new Date().toLocaleDateString("sv")+".json"});
@@ -6763,9 +6846,11 @@ $("bSave").onclick=openSave;
 const seen={};takeLink();let here=location.hash;
 addEventListener("scroll",()=>{if(location.hash===here)seen[here]=scrollY},{passive:true});
 addEventListener("hashchange",e=>{takeLink();here=location.hash;const back=(new URL(e.oldURL).hash||"#/").startsWith((here||"#/").replace(/\/?$/,"/"));const y=back&&seen[here]||0;render();scrollTo(0,y)});
-addEventListener("storage",e=>{if(e.key==="classical.favs"&&e.newValue){favs=JSON.parse(e.newValue);render()}
+addEventListener("storage",e=>{if(e.key==="classical.favs"&&e.newValue){if(mergeFavs({}))render()}
   if(e.key==="classical.doc"&&e.newValue&&!$("dlg").open){choose();render()}});
-start();
+/* 화면으로 돌아오면 다른 기기의 별표를 받고, 화면을 떠날 때 아직 보관하지 않은 별표가 있으면 바로 보관한다 */
+addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"||syncTimer)syncFavs()});
+start();syncFavs();
 </script>
 </body>
 </html>
