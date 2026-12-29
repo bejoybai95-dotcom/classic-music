@@ -66,17 +66,26 @@ ul{list-style:none;margin:0;padding:0}
 .choice{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:16px}
 .choice button{padding:8px 14px}
 .choice [aria-pressed=true]{background:var(--tint);border-color:var(--accent);color:var(--accent);font-weight:600}
+.allplay{margin-bottom:20px}
 .empty{padding:28px 0}
 .empty .btn{margin-top:14px}
 #player{margin-bottom:24px}
-.frame{position:relative;width:100%;aspect-ratio:16/9;background:#0a0f0d;border-radius:10px;overflow:hidden}
+.frame{position:relative;width:min(100%,max(320px,92vh));aspect-ratio:16/9;background:#0a0f0d;border-radius:10px;overflow:hidden}
 .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .block{position:absolute;inset:0;background:#0a0f0d;color:#eef4f1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center;overflow:auto}
 .block div{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .now{display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap}
-.now p{flex:1 1 220px}
+.now p{flex:1 1 0;min-width:0}
 .thumb{flex:0 0 112px;width:112px;min-width:0;aspect-ratio:16/9;border-radius:6px;object-fit:cover;background:var(--tint)}
 .vid.on .go{background:var(--tint)}
+.prog{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:14px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.prog i{flex:1 1 0;min-width:0;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.prog b{display:block;height:100%;width:0;background:var(--accent)}
+.seek{display:flex;align-items:center;gap:12px;margin-top:8px;font-variant-numeric:tabular-nums}
+.seek input{flex:1 1 0;min-width:0;height:44px;margin:0;accent-color:var(--accent);cursor:pointer}
+.ctl{display:flex;flex-wrap:wrap;gap:8px}
+.ctl [aria-pressed=true]{background:var(--tint);border-color:var(--accent);color:var(--accent);font-weight:600}
+.ctl button:disabled{opacity:.35;cursor:default}
 .row.last{outline:3px solid var(--accent);outline-offset:-2px;border-radius:10px}
 .now-tag{display:none}
 .vid.last .now-tag{display:block}
@@ -100,7 +109,7 @@ details li{margin-bottom:8px}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 10px 8px 18px;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 24px);z-index:5}
 #toast button{background:none;border:1px solid currentColor;color:inherit;min-height:40px}
 #toast span{padding:6px 8px 6px 0}
-@media(max-width:599px){.home .life{flex-basis:34%}.home .count{display:none}.wrap{padding-left:16px;padding-right:16px}header button{padding:8px 12px}.go{gap:12px;padding-left:4px;padding-right:4px}}
+@media(max-width:599px){.ctl button,.ctl .btn{padding:8px 12px}.home .life{flex-basis:34%}.home .count{display:none}.wrap{padding-left:16px;padding-right:16px}header button{padding:8px 12px}.go{gap:12px;padding-left:4px;padding-right:4px}}
 @media(max-width:899px){.row{gap:0}.tools{flex-basis:100%}}
 @media(min-width:900px){.home .count{min-width:36px;text-align:right}.cols.two{display:grid;grid-template-columns:210px minmax(0,1fr);gap:48px}.cols.two .side{display:block;padding-top:32px}.side a{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:6px;color:var(--soft);text-decoration:none}.side a:hover{background:var(--tint)}.side a[aria-current]{background:var(--tint);color:var(--ink);font-weight:700}.tools{padding:0 8px 0 0}}
 </style>
@@ -2757,7 +2766,7 @@ function clean(d){
   return{version:1,updatedAt:s(d.updatedAt),...(Array.isArray(d.favorites)?{favorites:d.favorites.map(s)}:{}),composers:arr(d.composers).map(c=>({
     id:uid(c.id,"c"),name:s(c.name)||"이름 없음",fullName:s(c.fullName),years:s(c.years),country:s(c.country),
     works:arr(c.works).map(w=>({id:uid(w.id,"w"),title:s(w.title)||"제목 없음",subtitle:s(w.subtitle),
-      videos:arr(w.videos).filter(v=>VID.test(v.id)).map(v=>({id:v.id,start:Math.max(0,Math.floor(+v.start)||0),part:s(v.part),performer:s(v.performer),title:s(v.title),note:s(v.note),embed:typeof v.embed==="boolean"?v.embed:null}))}))}))};
+      videos:arr(w.videos).filter(v=>VID.test(v.id)).map(v=>({id:v.id,start:Math.max(0,Math.floor(+v.start)||0),...(Math.floor(+v.end)>(Math.floor(+v.start)||0)?{end:Math.floor(+v.end)}:{}),part:s(v.part),performer:s(v.performer),title:s(v.title),note:s(v.note),embed:typeof v.embed==="boolean"?v.embed:null}))}))}))};
 }
 /* data: 지금 보는 목록, dirty: 아직 올리지 않은 고침이 있음, base: 마지막으로 받은 공개 목록의 시각 */
 let state,published,conflict=false,storageOk=true,editing=false;
@@ -2779,6 +2788,25 @@ async function start(){
     if(d){takeFavs(d);render()}
     if(d&&d.updatedAt>published.updatedAt){published=d;if(!state.dirty||!$("dlg").open){choose();render()}else conflict=published.updatedAt>state.base}
   }catch{}
+}
+/* 긴 영상 속 한 곡은 같은 영상의 다음 곡이 시작하기 직전에 끝난다. 직접 적은 끝(end)이 있으면 그것을 따른다.
+   cut: 이 곡에서 끊을 지점(없으면 0), whole: 재생해 보고 알게 된 영상 전체 길이 */
+let starts=null;
+const allVideos=()=>state.data.composers.flatMap(c=>c.works.flatMap(w=>w.videos));
+function cut(v){
+  if(v.end>v.start)return v.end;
+  if(!starts){starts=new Map();for(const x of allVideos())starts.set(x.id,[...(starts.get(x.id)||[]),x.start])}
+  const later=(starts.get(v.id)||[]).filter(n=>n>v.start);
+  return later.length?Math.min(...later):0;
+}
+const whole=v=>(LS.get("dur")||{})[v.id]||0;
+const songLen=v=>Math.max(0,(cut(v)||whole(v))-v.start);
+const lenText=v=>[v.start>0&&clock(v.start)+"부터",songLen(v)&&"길이 "+clock(songLen(v))].filter(Boolean).join(", ");
+/* 곡을 지워도 앞 곡이 지운 곡까지 이어지지 않게, 원래 끝나던 곳을 적어 둔다 */
+function keepEnds(fn){
+  starts=null;const old=new Map(allVideos().map(v=>[v,cut(v)]));
+  fn();starts=null;
+  for(const v of allVideos())if(old.get(v)&&cut(v)!==old.get(v))v.end=old.get(v);
 }
 /* 즐겨찾기는 목록과 따로 둔다. 그래야 별표만 눌러도 목록을 고친 것으로 치지 않는다.
    dirty: 이 기기에서 바꾼 뒤 아직 올리지 않음, at: 마지막으로 주고받은 공개 목록의 시각 */
@@ -2834,7 +2862,7 @@ function tools(arr,i,name,edit,remove){
     h("button",{type:"button","aria-label":name+" 수정",onclick:edit},"수정"),
     h("button",{type:"button",class:"del","aria-label":name+" 삭제",onclick:remove},"삭제"));
 }
-const removeAt=(arr,i,name)=>()=>change(()=>arr.splice(i,1),`‘${name}’ 삭제했어요.`);
+const removeAt=(arr,i,name)=>()=>change(()=>keepEnds(()=>arr.splice(i,1)),`‘${name}’ 삭제했어요.`);
 const addBtn=(t,f)=>editing&&h("button",{type:"button",class:"add",onclick:f},"+ "+t);
 function life(years){
   const m=years.match(/(\d{4})\D+(\d{4})?/);
@@ -2843,6 +2871,7 @@ function life(years){
   return h("span",{class:"life"},years,h("i",{"aria-hidden":"true"},h("b",{style:`left:${p(+m[1])}%;width:${Math.max(1,p(e)-p(+m[1]))}%`})));
 }
 function render(){
+  starts=null;
   const{composer:c,work:w,fav}=route(),cs=state.data.composers;
   document.title=(fav?"즐겨찾기 | ":"")+(w?w.title+" · "+c.name+" | ":c?c.name+" | ":"")+"클래식 음악 듣기";
   $("bEdit").textContent=editing?"고치기 끝":"고치기";$("bEdit").setAttribute("aria-pressed",editing);$("bEdit").className=editing?"main":"";
@@ -2872,7 +2901,7 @@ function tabs(c,fav){
 function viewFavorites(c,cs){
   $("head").replaceChildren(c?composerHead(c):homeHead(),tabs(c,true));
   const groups=(c?[c]:cs).map(x=>[x,x.works.flatMap(w=>w.videos.filter(v=>isFav(w,v)).map(v=>videoRow(w,v,w.title)))]).filter(g=>g[1].length);
-  $("list").replaceChildren(...(groups.length?[playChoice(),...groups.map(([x,rows])=>h("section",{class:"group"},c?"":h("h2",{},h("a",{href:url(x)+"/favorites"},x.name)),h("ul",{class:"list"},rows)))]:
+  $("list").replaceChildren(...(groups.length?[playChoice(),h("button",{type:"button",class:"main allplay",onclick:playAll},"▶ 처음부터 이어 듣기"),...groups.map(([x,rows])=>h("section",{class:"group"},c?"":h("h2",{},h("a",{href:url(x)+"/favorites"},x.name)),h("ul",{class:"list"},rows)))]:
     [h("div",{class:"empty"},h("p",{},c?"아직 "+c.name+"의 즐겨찾기가 없어요.":"아직 즐겨찾기가 없어요."),h("p",{class:"soft"},"곡에 들어가 연주 옆의 별표(☆)를 누르면 여기에 모여요."))]));
 }
 function viewHome(cs){
@@ -2890,11 +2919,11 @@ function viewComposer(c){
     tools(c.works,i,w.title,()=>editWork(c,w),removeAt(c.works,i,w.title))))),
     c.works.length?"":h("p",{class:"empty soft"},"아직 곡이 없어요. ‘고치기’를 눌러 추가해 주세요."),addBtn("곡 추가",()=>editWork(c))||"");
 }
-/* 재생 방법은 기기마다 따로 기억한다. 처음에는 유튜브에서 바로 연다 */
-const inPage=()=>LS.get("play")==="page";
+/* 재생 방법은 기기마다 따로 기억한다. 곡 끝에서 멈추고 이어 듣는 것은 페이지 안에서만 되므로 그것이 처음 값이다 */
+const inPage=()=>LS.get("play")!=="youtube";
 function playChoice(){
   const b=(page,text)=>h("button",{type:"button","aria-pressed":String(inPage()===page),onclick(){LS.set("play",page?"page":"youtube");stop();render();document.querySelector('.choice [aria-pressed="true"]').focus()}},text);
-  return h("div",{class:"choice",role:"group","aria-label":"재생 방법"},h("span",{class:"soft small"},"누르면"),b(false,"유튜브에서 열기"),b(true,"이 페이지에서 재생"));
+  return h("div",{class:"choice",role:"group","aria-label":"재생 방법"},h("span",{class:"soft small"},"누르면"),b(true,"이 페이지에서 재생"),b(false,"유튜브에서 열기"),!inPage()&&h("span",{class:"soft small",style:"flex:1 1 100%"},"유튜브에서 열면 곡이 끝나도 멈추지 않고, 어디쯤인지도 여기에 안 나와요."));
 }
 const isBlocked=v=>v.embed===false||(LS.get("blocked")||[]).includes(v.id);
 /* 마지막에 누른 곡 하나만 테두리로 표시한다. 누르는 순간 줄을 새로 그리면 링크가 안 열릴 수 있어 표시만 옮긴다 */
@@ -2907,10 +2936,10 @@ function markLast(w,v){
 function videoRow(w,v,work,edit){
   const blocked=isBlocked(v),out=blocked||!inPage(),name=work?[work,v.part].filter(Boolean).join(", "):v.part||v.performer||v.title||"연주자 미상",on=!!playing&&playing.work===w.id&&same(playing.video,v),fav=isFav(w,v),k=favKey(w,v);
   const inner=[h("img",{class:"thumb",alt:"",loading:"lazy",src:`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`,onerror(e){e.target.style.visibility="hidden"}}),
-    h("span",{class:"txt"},h("strong",{},name),(work||v.part)&&v.performer&&h("span",{class:"soft small",style:"display:block"},v.performer),v.start>0&&h("span",{class:"soft small",style:"display:block"},clock(v.start)+"부터"),v.performer&&v.title&&h("span",{class:"soft small t"},v.title),v.note&&h("span",{class:"soft small"},v.note),
-      blocked&&inPage()?h("span",{class:"tag"},"유튜브에서 열려요 ↗"):on?h("span",{class:"tag"},"듣는 중"):h("span",{class:"tag now-tag"},"최근에 누른 곡"))];
+    h("span",{class:"txt"},h("strong",{},name),(work||v.part)&&v.performer&&h("span",{class:"soft small",style:"display:block"},v.performer),h("span",{class:"soft small len",style:"display:block"},lenText(v)),v.performer&&v.title&&h("span",{class:"soft small t"},v.title),v.note&&h("span",{class:"soft small",style:"display:block"},v.note),
+      blocked&&inPage()?h("span",{class:"tag"},"유튜브에서 열려요 ↗"):on?[h("span",{class:"tag"},"듣는 중"),h("span",{class:"prog"},h("i",{"aria-hidden":"true"},h("b",{})),h("span",{},""))]:h("span",{class:"tag now-tag"},"최근에 누른 곡"))];
   return h("li",{class:"row vid"+(on?" on":"")+(lastKey()===k?" last":""),"data-key":k},
-    out?h("a",{class:"go",href:watch(v),target:"_blank",rel:"noopener",onclick:()=>markLast(w,v)},inner):h("button",{type:"button",class:"go",onclick:()=>play(w,v)},inner),
+    out?h("a",{class:"go",href:watch(v),target:"_blank",rel:"noopener",onclick(){markLast(w,v);hush()}},inner):h("button",{type:"button",class:"go",onclick:()=>play(w,v)},inner),
     h("button",{type:"button",class:"star","data-fav":k,"aria-pressed":String(fav),"aria-label":name+" 즐겨찾기",onclick:()=>toggleFav(w,v)},fav?"★":"☆"),edit);
 }
 function viewWork(c,w){
@@ -2923,7 +2952,8 @@ function viewWork(c,w){
 }
 
 /* ---------- 재생 ---------- */
-let playing=null,yt=null,apiReady=null;
+/* playing: 지금 곡과 이어 들을 차례(queue). ready: 이 곡의 구간에 실제로 들어왔는지, done: 끝까지 들었는지 */
+let playing=null,yt=null,ytOk=false,ytId="",dead=false,apiReady=null,ui=null;
 function loadApi(){
   return apiReady||(apiReady=new Promise((ok,no)=>{
     window.onYouTubeIframeAPIReady=()=>ok(window.YT);
@@ -2932,38 +2962,147 @@ function loadApi(){
   }).catch(()=>{apiReady=null;throw 0}));
 }
 function stop(){
-  playing=null;
+  playing=ui=null;ytOk=dead=false;ytId="";
   if(yt){try{yt.destroy()}catch{}yt=null}
   $("player").replaceChildren();$("player").hidden=true;
 }
-async function play(w,v){
-  stop();markLast(w,v);
-  const me=playing={at:location.hash,work:w.id,video:{id:v.id,start:v.start}},slot=h("div",{}),frame=h("div",{class:"frame"},slot);
-  $("player").replaceChildren(frame,h("div",{class:"now"},h("p",{},h("strong",{},[v.part,v.performer||v.title].filter(Boolean).join(", "))),
-    h("a",{class:"btn",href:watch(v),target:"_blank",rel:"noopener"},"유튜브에서 열기 ↗"),h("button",{type:"button",onclick(){stop();render()}},"닫기")));
-  $("player").hidden=false;render();
-  $("player").scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
-  const fail=text=>{
-    if(playing!==me)return;
-    const at=w.videos.findIndex(x=>same(x,v)),next=[...w.videos.slice(at+1),...w.videos.slice(0,Math.max(at,0))].find(x=>x.id!==v.id&&!isBlocked(x));
-    frame.append(h("div",{class:"block",role:"alert"},h("p",{},text),h("div",{},h("a",{class:"btn main",href:watch(v),target:"_blank",rel:"noopener"},"유튜브에서 열기 ↗"),
-      next&&h("button",{type:"button",onclick:()=>play(w,next)},"다음 연주 듣기"))));
-  };
+/* 유튜브를 새 창으로 열 때 두 소리가 겹치지 않게 멈춘다 */
+const hush=()=>{if(yt&&ytOk)yt.pauseVideo()};
+/* 지금 화면에 보이는 곡들을 보이는 차례대로 */
+function songs(){
+  const{composer:c,work:w,fav}=route();
+  if(!fav)return w?w.videos.map(v=>({w,v})):[];
+  return(c?[c]:state.data.composers).flatMap(x=>x.works.flatMap(w=>w.videos.filter(v=>isFav(w,v)).map(v=>({w,v}))));
+}
+/* 이어 듣기: 즐겨찾기에서는 처음부터 켜져 있고, 곡 화면에서는 꺼져 있다 */
+const place=()=>route().fav?"fav":"work";
+const goesOn=()=>{const o=LS.get("cont")||{},p=place();return typeof o[p]==="boolean"?o[p]:p==="fav"};
+const setGoesOn=on=>LS.set("cont",{...(LS.get("cont")||{}),[place()]:on});
+const alive=q=>state.data.composers.some(c=>c.works.some(w=>w.id===q.w.id&&w.videos.some(v=>same(v,q.v))));
+function near(d){
+  for(let i=playing.i+d;playing.queue[i];i+=d)if(!isBlocked(playing.queue[i].v)&&alive(playing.queue[i]))return i;
+  return -1;
+}
+function playAll(){
+  const q=songs(),i=q.findIndex(x=>!isBlocked(x.v));
+  if(i<0)return toast("여기 있는 곡은 모두 유튜브에서만 들을 수 있어요. 곡을 하나씩 눌러 주세요.");
+  setGoesOn(true);play(q[i].w,q[i].v,{queue:q,i,auto:true});
+}
+function step(d,auto){
+  const i=near(d);
+  if(i<0)return false;
+  const{w,v}=playing.queue[i];play(w,v,{queue:playing.queue,i,auto,still:true});
+  return true;
+}
+async function play(w,v,opt={}){
+  if(dead)stop();
+  const queue=opt.queue||songs();
+  playing={at:location.hash,work:w.id,w,v,video:{id:v.id,start:v.start},queue,i:opt.queue?opt.i:queue.findIndex(x=>x.w.id===w.id&&same(x.v,v)),auto:!!opt.auto,ready:false,done:false};
+  markLast(w,v);
+  let frame=$("player").querySelector(".frame"),slot=null;
+  if(frame)frame.querySelectorAll(".block").forEach(e=>e.remove());
+  else{slot=h("div",{});frame=h("div",{class:"frame"},slot);$("player").replaceChildren(frame,h("div",{id:"panel"}))}
+  panel();$("player").hidden=false;render();show(0);
+  if(!opt.still)$("player").scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+  if(!slot){if(ytOk)load(opt.auto);return}
   try{
     const YT=await loadApi();
-    if(playing!==me)return;
-    yt=new YT.Player(slot,{videoId:v.id,playerVars:{autoplay:1,playsinline:1,rel:0,...(v.start?{start:v.start}:{})},events:{onError(e){
-      if(playing!==me)return;
-      if(e.data===101||e.data===150){
-        /* 주인이 바깥 재생을 막은 영상: 기억해 두고 유튜브로 연다 */
-        LS.set("blocked",[...new Set([...(LS.get("blocked")||[]),v.id])]);
-        const win=window.open(watch(v),"_blank");if(win)win.opener=null;
-        fail(win?"이 영상은 유튜브에서만 볼 수 있어서 새 창으로 열었어요.":"이 영상은 유튜브에서만 볼 수 있어요. 아래 단추를 눌러 주세요.");render();
-      }else if(e.data===100)fail("영상이 지워졌거나 비공개예요. 다른 연주를 들어 보세요.");
-      else if(e.data===153)fail(location.protocol==="file:"?"파일로 열면 페이지 안에서 재생되지 않아요. 웹 주소로 열면 재생돼요.":"이 브라우저에서는 페이지 안 재생이 안 돼요.");
-      else fail("영상을 재생하지 못했어요.");
-    }}});
-  }catch{fail("유튜브 재생기를 불러오지 못했어요.")}
+    if(!playing||!slot.isConnected)return;
+    const x=playing.video;ytId=x.id;
+    const mine=f=>e=>{if(playing&&frame.isConnected)f(e)};
+    yt=new YT.Player(slot,{videoId:x.id,playerVars:{autoplay:1,playsinline:1,rel:0,...(x.start?{start:x.start}:{})},events:{
+      onReady:mine(()=>{ytOk=true;if(playing.video!==x)load()}),
+      onStateChange:mine(e=>changed(e.data)),
+      onError:mine(e=>broken(e.data)),
+      onAutoplayBlocked:mine(()=>toast("브라우저가 자동 재생을 막았어요. ‘듣기’를 눌러 주세요."))}});
+  }catch{if(playing&&slot.isConnected){dead=true;fail("유튜브 재생기를 불러오지 못했어요.")}}
+}
+/* 이미 떠 있는 재생기에서 곡만 바꾼다. 새로 만들면 휴대폰에서 다음 곡이 저절로 시작되지 않는다 */
+function load(auto){
+  const{id,start}=playing.video;
+  if(ytId!==id){ytId=id;playing.wait=true;yt.loadVideoById({videoId:id,startSeconds:start});return}
+  if(!(auto&&Math.abs(yt.getCurrentTime()-start)<1))yt.seekTo(start,true);
+  yt.playVideo();
+}
+function again(){playing.ready=playing.done=playing.rested=false;load()}
+function changed(st){
+  const me=playing;
+  if(st!==1)me.wait=false;
+  if(st===0){if(me.ready)finish()}
+  else if(me.done&&st===2)me.rested=true;
+  /* 끝나서 멈춘 뒤 유튜브 화면의 재생 단추를 누르면 다음 곡이 아니라 이 곡을 다시 튼다 */
+  else if(me.done&&st===1&&me.rested)again();
+  tick();
+}
+function finish(){
+  const me=playing;
+  if(me.done)return;
+  me.done=true;
+  if(goesOn()&&step(1,true))return;
+  const st=yt.getPlayerState();me.rested=st!==1;if(st!==0)yt.pauseVideo();
+}
+function tick(){
+  const me=playing;
+  if(!me||!ytOk||!ui)return;
+  const st=yt.getPlayerState(),t=yt.getCurrentTime()||0,d=Math.floor(yt.getDuration()||0),end=cut(me.v),from=me.video.start;
+  /* 영상을 바꾼 직후에는 앞 영상의 시간이 잠깐 남아 있어 새 영상이 뜰 때까지 기다린다 */
+  if(st===1&&!me.wait&&!me.ready&&!me.done&&(!yt.getVideoData||(yt.getVideoData()||{}).video_id===me.video.id)&&t>=from-1.5&&(!end||t<end-.3))me.ready=true;
+  if(me.ready&&st===1&&t>0&&d>from&&whole(me.v)!==d){
+    LS.set("dur",{...(LS.get("dur")||{}),[me.video.id]:d});
+    for(const x of songs())if(x.v.id===me.video.id)for(const e of document.querySelectorAll(".vid"))if(e.dataset.key===favKey(x.w,x.v))e.querySelector(".len").textContent=lenText(x.v);
+  }
+  if(me.ready&&!me.done&&end&&st===1&&t>=end-.3)finish();
+  if(playing===me)show(me.done?songLen(me.v):me.ready?t-from:0,st);
+}
+setInterval(tick,250);
+/* 곡 안에서의 위치를 재생기 아래와 목록의 줄에 함께 보여 준다 */
+function show(at,st){
+  const len=songLen(playing.v),now=Math.floor(Math.max(0,len?Math.min(at,len):at)),row=document.querySelector(".vid.on .prog");
+  if(row){row.querySelector("b").style.width=(len?now/len*100:0)+"%";row.lastChild.textContent=clock(now)+(len?" / "+clock(len):"")}
+  if(!ui)return;
+  ui.total.textContent=len?clock(len):"";
+  ui.seek.disabled=!len||!ytOk;ui.seek.max=len||1;
+  if(!ui.held){ui.seek.value=now;ui.now.textContent=clock(now);ui.seek.setAttribute("aria-valuetext",clock(now))}
+  const text=playing.done?"↻ 다시 듣기":st===1||st===3?"❚❚ 멈춤":"▶ 듣기";
+  if(ui.play.textContent!==text)ui.play.textContent=text;
+}
+function panel(){
+  const{w,v}=playing,b=(text,onclick,o)=>h("button",{type:"button",onclick,...o},text);
+  const now=h("span",{},"0:00"),total=h("span",{class:"soft"},""),
+    seek=h("input",{type:"range",min:0,max:1,step:1,value:0,"aria-label":"곡 안에서 위치 옮기기",
+      oninput(){ui.held=true;now.textContent=clock(+seek.value)},
+      onchange(){ui.held=false;const len=songLen(playing.v),to=playing.video.start+Math.min(+seek.value,Math.max(0,len-1)),was=playing.done;
+        playing.done=playing.rested=false;yt.seekTo(to,true);if(was)yt.playVideo();}}),
+    playB=b("▶ 듣기",()=>{if(!ytOk)return;if(playing.done)again();else if([1,3].includes(yt.getPlayerState()))yt.pauseVideo();else yt.playVideo()},{class:"main"}),
+    cont=b("",()=>{setGoesOn(!goesOn());label()}),
+    label=()=>{cont.textContent=goesOn()?"이어 듣기 켜짐":"이어 듣기 꺼짐";cont.setAttribute("aria-pressed",goesOn())};
+  label();ui={now,total,seek,play:playB,held:false};
+  $("panel").replaceChildren(
+    h("div",{class:"now"},h("p",{},h("strong",{},[w.title,v.part].filter(Boolean).join(", ")),v.performer&&h("span",{class:"soft small",style:"display:block"},v.performer)),b("닫기",()=>{stop();render()})),
+    h("div",{class:"seek"},now,seek,total),
+    h("div",{class:"ctl"},playB,b("이전 곡",()=>step(-1),{disabled:near(-1)<0}),b("다음 곡",()=>step(1),{disabled:near(1)<0}),cont,
+      h("a",{class:"btn",href:watch(v),target:"_blank",rel:"noopener",onclick:hush},"유튜브에서 열기 ↗")));
+}
+function fail(text){
+  const{v,queue,i}=playing,frame=$("player").querySelector(".frame");
+  const next=[...queue.slice(i+1),...queue.slice(0,Math.max(i,0))].find(x=>x.v.id!==v.id&&!isBlocked(x.v)&&alive(x));
+  frame.querySelectorAll(".block").forEach(e=>e.remove());
+  frame.append(h("div",{class:"block",role:"alert"},h("p",{},text),h("div",{},h("a",{class:"btn main",href:watch(v),target:"_blank",rel:"noopener"},"유튜브에서 열기 ↗"),
+    next&&h("button",{type:"button",onclick:()=>play(next.w,next.v,{queue,i:queue.indexOf(next),still:true})},"다음 연주 듣기"))));
+}
+function broken(code){
+  const v=playing.v,only=code===101||code===150;
+  /* 주인이 바깥 재생을 막은 영상은 기억해 둔다 */
+  if(only)LS.set("blocked",[...new Set([...(LS.get("blocked")||[]),v.id])]);
+  /* 다음에 같은 영상을 고르면 처음부터 다시 부르게 한다 */
+  ytId="";
+  if(playing.auto&&code!==153&&step(1,true))return toast(only?"유튜브에서만 볼 수 있는 곡은 건너뛰었어요.":"재생되지 않는 곡은 건너뛰었어요.");
+  if(only){
+    const win=playing.auto?null:window.open(watch(v),"_blank");if(win)win.opener=null;
+    fail(win?"이 영상은 유튜브에서만 볼 수 있어서 새 창으로 열었어요.":"이 영상은 유튜브에서만 볼 수 있어요. 아래 단추를 눌러 주세요.");render();
+  }else if(code===100)fail("영상이 지워졌거나 비공개예요. 다른 연주를 들어 보세요.");
+  else if(code===153)fail(location.protocol==="file:"?"파일로 열면 페이지 안에서 재생되지 않아요. 웹 주소로 열면 재생돼요.":"이 브라우저에서는 페이지 안 재생이 안 돼요.");
+  else fail("영상을 재생하지 못했어요.");
 }
 
 /* ---------- 고치기 창 ---------- */
@@ -2998,18 +3137,22 @@ function editVideo(w,v){
   /* 없는 영상은 유튜브가 작은 회색 그림(120px)을 준다 */
   pic.onload=()=>msg.textContent=pic.naturalWidth<=120?"이 주소의 영상을 찾지 못했어요. 주소를 다시 확인해 주세요.":"이 영상이 맞는지 그림으로 확인해 주세요.";
   pic.onerror=()=>msg.textContent="영상 그림을 불러오지 못했어요. 주소를 다시 확인해 주세요.";
-  const f=form(v?"영상 수정":"영상 추가",[["link","유튜브 주소",v&&watch({id:v.id}),"유튜브에서 복사한 주소를 붙여넣으세요",look],["performer","연주자 (지휘자, 악단)",v&&v.performer,"예: 카라얀, 베를린 필하모닉"],["start","시작 시간 (없어도 돼요)",v&&v.start?clock(v.start):"","예: 4:17"],["part","악장이나 부분 (없어도 돼요)",v&&v.part,"예: 1악장"],["title","영상 제목 (없어도 돼요)",v&&v.title],["note","메모 (없어도 돼요)",v&&v.note,"예: 1985년 실황"]],x=>{
+  const f=form(v?"영상 수정":"영상 추가",[["link","유튜브 주소",v&&watch({id:v.id}),"유튜브에서 복사한 주소를 붙여넣으세요",look],["performer","연주자 (지휘자, 악단)",v&&v.performer,"예: 카라얀, 베를린 필하모닉"],["start","시작 시간 (없어도 돼요)",v&&v.start?clock(v.start):"","예: 4:17"],["end","끝나는 시간 (없어도 돼요)",v&&v.end?clock(v.end):"","비워 두면 같은 영상의 다음 곡이 시작하기 직전까지"],["part","악장이나 부분 (없어도 돼요)",v&&v.part,"예: 1악장"],["title","영상 제목 (없어도 돼요)",v&&v.title],["note","메모 (없어도 돼요)",v&&v.note,"예: 1985년 실황"]],x=>{
     const id=videoId(x.link);
     if(!id)return "유튜브 영상 주소가 아니에요. 유튜브의 ‘공유’ 단추로 복사한 주소를 넣어 주세요.";
     if(!x.performer)return "연주자를 적어 주세요.";
     const start=x.start?seconds(x.start):linkStart(x.link);
     if(start<0)return "시작 시간은 4:17이나 1:02:03처럼 적어 주세요.";
+    const end=seconds(x.end);
+    if(end<0)return "끝나는 시간은 4:17이나 1:02:03처럼 적어 주세요.";
+    if(end&&end<=start)return "끝나는 시간은 시작 시간보다 뒤여야 해요.";
     if(w.videos.some(o=>o!==v&&same(o,{id,start})))return "이 곡에 이미 있는 영상이에요.";
-    const nv={id,start,part:x.part,performer:x.performer,title:x.title,note:x.note,embed:v&&v.id===id?v.embed:null};
+    const nv={id,start,end,part:x.part,performer:x.performer,title:x.title,note:x.note,embed:v&&v.id===id?v.embed:null};
     if(v&&same(playing&&playing.video,v)&&!same(v,nv))stop();
     if(v&&!same(v,nv)&&lastKey()===favKey(w,v))LS.set("last",favKey(w,nv));
     if(v&&isFav(w,v)&&!same(v,nv)){const k=favKey(w,v);saveFavs(favs.keys.map(x=>x===k?favKey(w,nv):x),true)}
-    change(()=>v?Object.assign(v,nv):w.videos.push(nv));
+    if(!end)delete nv.end;
+    change(()=>{if(v){delete v.end;Object.assign(v,nv)}else w.videos.push(nv)});
   });
   f.querySelector("label").after(pic,msg);pic.hidden=true;
   if(v)look({target:f.querySelector("input")});
