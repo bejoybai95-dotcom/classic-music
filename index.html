@@ -6365,7 +6365,12 @@ function playChoice(){
   const b=(page,text)=>h("button",{type:"button","aria-pressed":String(inPage()===page),onclick(){LS.set("play",page?"page":"youtube");stop();render();document.querySelector('.choice [aria-pressed="true"]').focus()}},text);
   return h("div",{class:"choice",role:"group","aria-label":"재생 방법"},h("span",{class:"soft small"},"누르면"),b(true,"이 페이지에서 재생"),b(false,"유튜브에서 열기"),!inPage()&&h("span",{class:"soft small",style:"flex:1 1 100%"},"유튜브에서 열면 곡이 끝나도 멈추지 않고, 어디쯤인지도 여기에 안 나와요."),inPage()&&h("button",{type:"button",onclick:openAds},"광고가 나오면"));
 }
-const isBlocked=v=>v.embed===false||(LS.get("blocked")||[]).includes(v.id);
+/* 목록에 ‘막힘’으로 확인해 둔 영상만 유튜브로 보낸다. 재생 오류는 계정이나 브라우저 때문에 잠깐 날 수도 있고,
+   긴 영상 하나에 수십 곡이 들어 있으므로 기기에 막힘으로 기억하지 않는다 */
+const isBlocked=v=>v.embed===false;
+/* 이번에 재생하지 못한 영상. 이어 듣기에서만 건너뛰고, 직접 누르면 다시 시도한다 */
+const failed=new Set();LS.del("blocked");
+const skips=v=>isBlocked(v)||failed.has(v.id);
 /* 마지막에 누른 곡 하나만 테두리로 표시한다. 누르는 순간 줄을 새로 그리면 링크가 안 열릴 수 있어 표시만 옮긴다 */
 const lastKey=()=>LS.get("last")||"";
 function markLast(w,v){
@@ -6448,10 +6453,11 @@ const goesOn=()=>{const o=LS.get("cont")||{},p=place();return typeof o[p]==="boo
 const setGoesOn=on=>LS.set("cont",{...(LS.get("cont")||{}),[place()]:on});
 const alive=q=>state.data.composers.some(c=>c.works.some(w=>w.id===q.w.id&&w.videos.some(v=>same(v,q.v))));
 function near(d){
-  for(let i=playing.i+d;playing.queue[i];i+=d)if(!isBlocked(playing.queue[i].v)&&alive(playing.queue[i]))return i;
+  for(let i=playing.i+d;playing.queue[i];i+=d)if(!skips(playing.queue[i].v)&&alive(playing.queue[i]))return i;
   return -1;
 }
 function playAll(){
+  failed.clear();
   const q=songs(),i=q.findIndex(x=>!isBlocked(x.v));
   if(i<0)return toast("여기 있는 곡은 모두 유튜브에서만 들을 수 있어요. 곡을 하나씩 눌러 주세요.");
   setGoesOn(true);play(q[i].w,q[i].v,{queue:q,i,auto:true});
@@ -6464,6 +6470,7 @@ function step(d,auto){
 }
 async function play(w,v,opt={}){
   if(dead)stop();
+  if(!opt.auto)failed.delete(v.id);
   const queue=opt.queue||songs();
   playing={at:location.hash,work:w.id,w,v,video:{id:v.id,start:v.start},queue,i:opt.queue?opt.i:queue.findIndex(x=>x.w.id===w.id&&same(x.v,v)),auto:!!opt.auto,ready:false,done:false};
   markLast(w,v);
@@ -6473,17 +6480,28 @@ async function play(w,v,opt={}){
   panel();$("player").hidden=false;render();show(0);
   if(!opt.still)$("player").scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
   if(!slot){if(ytOk)load(opt.auto);return}
+  mount(slot);
+}
+/* alt: 유튜브 로그인을 쓰지 않는 재생기(youtube-nocookie.com). 보통 재생기가 막히면 한 번 더 이것으로 시도한다.
+   altOk: 이 재생기로 실제로 소리가 난 적이 있는지. 그러면 페이지를 닫을 때까지 계속 쓴다 */
+let alt=false,altOk=false;
+async function mount(slot){
   try{
     const YT=await loadApi();
     if(!playing||!slot.isConnected)return;
     const x=playing.video;ytId=x.id;
-    const mine=f=>e=>{if(playing&&frame.isConnected)f(e)};
-    yt=new YT.Player(slot,{videoId:x.id,playerVars:{autoplay:1,playsinline:1,rel:0,...(x.start?{start:x.start}:{})},events:{
+    let me;
+    const mine=f=>e=>{if(playing&&yt===me)f(e)};
+    me=yt=new YT.Player(slot,{...(alt?{host:"https://www.youtube-nocookie.com"}:{}),videoId:x.id,playerVars:{autoplay:1,playsinline:1,rel:0,...(x.start?{start:x.start}:{})},events:{
       onReady:mine(()=>{ytOk=true;if(playing.video!==x)load()}),
       onStateChange:mine(e=>changed(e.data)),
       onError:mine(e=>broken(e.data)),
       onAutoplayBlocked:mine(()=>toast("브라우저가 자동 재생을 막았어요. ‘듣기’를 눌러 주세요."))}});
   }catch{if(playing&&slot.isConnected){dead=true;fail("유튜브 재생기를 불러오지 못했어요.")}}
+}
+function unmount(){
+  if(yt){try{yt.destroy()}catch{}yt=null}
+  ytOk=false;ytId="";
 }
 /* 이미 떠 있는 재생기에서 곡만 바꾼다. 새로 만들면 휴대폰에서 다음 곡이 저절로 시작되지 않는다 */
 function load(auto){
@@ -6514,7 +6532,7 @@ function tick(){
   if(!me||!ytOk||!ui)return;
   const st=yt.getPlayerState(),t=yt.getCurrentTime()||0,d=Math.floor(yt.getDuration()||0),end=cut(me.v),from=me.video.start;
   /* 영상을 바꾼 직후에는 앞 영상의 시간이 잠깐 남아 있어 새 영상이 뜰 때까지 기다린다 */
-  if(st===1&&!me.wait&&!me.ready&&!me.done&&(!yt.getVideoData||(yt.getVideoData()||{}).video_id===me.video.id)&&t>=from-1.5&&(!end||t<end-.3))me.ready=true;
+  if(st===1&&!me.wait&&!me.ready&&!me.done&&(!yt.getVideoData||(yt.getVideoData()||{}).video_id===me.video.id)&&t>=from-1.5&&(!end||t<end-.3)){me.ready=true;if(alt)altOk=true}
   if(me.ready&&st===1&&t>0&&d>from&&whole(me.v)!==d){
     LS.set("dur",{...(LS.get("dur")||{}),[me.video.id]:d});
     for(const x of songs())if(x.v.id===me.video.id)for(const e of document.querySelectorAll(".vid"))if(e.dataset.key===favKey(x.w,x.v))e.querySelector(".len").textContent=lenText(x.v);
@@ -6556,21 +6574,24 @@ function fail(text){
   const next=[...queue.slice(i+1),...queue.slice(0,Math.max(i,0))].find(x=>x.v.id!==v.id&&!isBlocked(x.v)&&alive(x));
   frame.querySelectorAll(".block").forEach(e=>e.remove());
   frame.append(h("div",{class:"block",role:"alert"},h("p",{},text),h("div",{},h("a",{class:"btn main",href:watch(v),target:"_blank",rel:"noopener"},"유튜브에서 열기 ↗"),
+    h("button",{type:"button",onclick:()=>play(playing.w,v,{queue,i,still:true})},"다시 시도"),
     next&&h("button",{type:"button",onclick:()=>play(next.w,next.v,{queue,i:queue.indexOf(next),still:true})},"다음 연주 듣기"))));
 }
 function broken(code){
-  const v=playing.v,only=code===101||code===150;
-  /* 주인이 바깥 재생을 막은 영상은 기억해 둔다 */
-  if(only)LS.set("blocked",[...new Set([...(LS.get("blocked")||[]),v.id])]);
-  /* 다음에 같은 영상을 고르면 처음부터 다시 부르게 한다 */
-  ytId="";
-  if(playing.auto&&code!==153&&step(1,true))return toast(only?"유튜브에서만 볼 수 있는 곡은 건너뛰었어요.":"재생되지 않는 곡은 건너뛰었어요.");
-  if(only){
-    const win=playing.auto?null:window.open(watch(v),"_blank");if(win)win.opener=null;
-    fail(win?"이 영상은 유튜브에서만 볼 수 있어서 새 창으로 열었어요.":"이 영상은 유튜브에서만 볼 수 있어요. 아래 단추를 눌러 주세요.");render();
-  }else if(code===100)fail("영상이 지워졌거나 비공개예요. 다른 연주를 들어 보세요.");
-  else if(code===153)fail(location.protocol==="file:"?"파일로 열면 페이지 안에서 재생되지 않아요. 웹 주소로 열면 재생돼요.":"이 브라우저에서는 페이지 안 재생이 안 돼요.");
-  else fail("영상을 재생하지 못했어요.");
+  const v=playing.v;
+  if(!alt&&code!==100&&location.protocol!=="file:"){
+    alt=true;unmount();
+    const slot=h("div",{});$("player").querySelector(".frame").replaceChildren(slot);mount(slot);
+    return;
+  }
+  failed.add(v.id);
+  /* 다음에 같은 영상을 고르면 처음부터 다시 부르게 한다. 다른 재생기로도 안 됐으면 보통 재생기로 되돌린다 */
+  if(alt&&!altOk){alt=false;unmount();dead=true}else ytId="";
+  if(playing.auto&&code!==153&&step(1,true))return toast("페이지 안에서 재생되지 않는 곡은 건너뛰었어요.");
+  if(code===100)fail("영상이 지워졌거나 비공개예요. 다른 연주를 들어 보세요.");
+  else if(location.protocol==="file:")fail("파일로 열면 페이지 안에서 재생되지 않아요. 웹 주소로 열면 재생돼요.");
+  else if(code===153)fail("이 브라우저에서는 페이지 안 재생이 안 돼요. 크롬 앱을 열고 이 주소를 직접 넣어 보세요. (오류 153)");
+  else fail("유튜브가 페이지 안 재생을 막았어요. 다른 곡도 모두 그러면 크롬 앱에서 이 페이지를 열어 보세요. (오류 "+code+")");
 }
 
 /* ---------- 고치기 창 ---------- */
