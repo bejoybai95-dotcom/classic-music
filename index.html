@@ -63,7 +63,7 @@ ul{list-style:none;margin:0;padding:0}
 .group+.group{margin-top:32px}
 .group h2{font-size:23px;margin-bottom:10px}
 .group h2 a{color:inherit;text-decoration:none}
-.choice{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:16px}
+.choice{display:flex;align-items:center;gap:8px;margin-bottom:16px}
 .choice button{padding:8px 14px}
 .choice [aria-pressed=true]{background:var(--tint);border-color:var(--accent);color:var(--accent);font-weight:600}
 .allplay{margin-bottom:20px}
@@ -6376,7 +6376,7 @@ function viewComposer(c){
 const inPage=()=>LS.get("play")!=="youtube";
 function playChoice(){
   const b=(page,text)=>h("button",{type:"button","aria-pressed":String(inPage()===page),onclick(){LS.set("play",page?"page":"youtube");stop();render();document.querySelector('.choice [aria-pressed="true"]').focus()}},text);
-  return h("div",{class:"choice",role:"group","aria-label":"재생 방법"},h("span",{class:"soft small"},"누르면"),b(true,"이 페이지에서 재생"),b(false,"유튜브에서 열기"),!inPage()&&h("span",{class:"soft small",style:"flex:1 1 100%"},"유튜브에서 열면 곡이 끝나도 멈추지 않고, 어디쯤인지도 여기에 안 나와요."),inPage()&&h("button",{type:"button",onclick:openAds},"광고가 나오면"));
+  return h("div",{class:"choice",role:"group","aria-label":"재생 방법"},b(true,"이 페이지 재생"),b(false,"유튜브에서 열기"));
 }
 /* 목록에 ‘막힘’으로 확인해 둔 영상만 유튜브로 보낸다. 재생 오류는 계정이나 브라우저 때문에 잠깐 날 수도 있고,
    긴 영상 하나에 수십 곡이 들어 있으므로 기기에 막힘으로 기억하지 않는다 */
@@ -6751,6 +6751,8 @@ function openSave(){
     h("div",{class:"acts"},h("button",{type:"button",onclick(){
       const a=h("a",{href:URL.createObjectURL(new Blob([JSON.stringify({...state.data,favorites:favs.keys},null,1)],{type:"application/json"})),download:"클래식음악목록-"+new Date().toLocaleDateString("sv")+".json"});
       a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}},"파일로 받기"),h("button",{type:"button",onclick:()=>file.click()},"파일 불러오기"),file),
+    h("h3",{},"광고 없이 듣기"),h("p",{},"유튜브 프리미엄인데 광고가 나오거나, 즐겨찾기를 다른 브라우저로 옮길 때 보세요."),
+    h("div",{class:"acts"},h("button",{type:"button",onclick:openAds},"방법 보기")),
     h("div",{class:"acts end"},h("button",{type:"button",onclick:closeDlg},"닫기")));
 }
 
