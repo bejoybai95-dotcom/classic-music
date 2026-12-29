@@ -7689,24 +7689,58 @@ function clean(d){
 /* data: 지금 보는 목록, dirty: 아직 올리지 않은 고침이 있음, base: 마지막으로 받은 공개 목록의 시각 */
 let state,published,conflict=false,storageOk=true,editing=false;
 const persist=()=>{storageOk=LS.set("doc",state)};
+const sameList=(a,b)=>JSON.stringify(a.composers)===JSON.stringify(b.composers);
 function choose(){
   const l=LS.get("doc"),ld=l&&clean(l.data);
-  if(ld&&l.dirty){state={data:ld,dirty:true,base:String(l.base||"")};conflict=published.updatedAt>state.base}
+  if(ld&&l.dirty&&!sameList(ld,published)){state={data:ld,dirty:true,base:String(l.base||"")};conflict=published.updatedAt>state.base}
   else{
     const newest=ld&&ld.updatedAt>published.updatedAt?ld:published;
     state={data:structuredClone(newest),dirty:false,base:newest.updatedAt};conflict=false;
+    if(ld&&l.dirty)persist(); /* 웹 목록과 같아졌으니 고친 목록이라는 표시를 지운다 */
   }
 }
 async function start(){
   published=clean(JSON.parse($("initial").textContent));
   choose();render();
-  if(location.protocol.startsWith("http"))try{
-    const r=await fetch("music.json?t="+Date.now(),{cache:"no-store"});
-    const d=r.ok&&clean(await r.json());
-    if(d){takeFavs(d);render()}
-    if(d&&d.updatedAt>published.updatedAt){published=d;if(!state.dirty||!$("dlg").open){choose();render()}else conflict=published.updatedAt>state.base}
-  }catch{}
+  refresh();
 }
+/* 웹에 올라간 목록을 다시 받는다. 페이지를 오래 열어 두었거나 브라우저가 예전 페이지를 기억하고 있어도 새 목록을 알 수 있다.
+   목록은 페이지 안(initial)과 music.json 두 곳에 있을 수 있어 더 새로운 쪽을 따른다. 페이지를 받지 못하면 false */
+async function refresh(){
+  if(!location.protocol.startsWith("http"))return false;
+  const get=async(u,cache,read)=>{try{const r=await fetch(u,{cache});return r.ok?clean(JSON.parse(read(await r.text()))):null}catch{return null}};
+  const[page,file]=await Promise.all([
+    get(location.pathname,"no-cache",t=>new DOMParser().parseFromString(t,"text/html").getElementById("initial").textContent),
+    get("music.json?t="+Date.now(),"no-store",t=>t)]);
+  if(file)takeFavs(file);
+  for(const d of[page,file])if(d&&d.updatedAt>published.updatedAt)published=d;
+  settle();
+  return!!page;
+}
+/* 받아 둔 새 목록을 화면에 옮긴다. 창이 열려 있으면 고치던 것을 건드리지 않고 닫힐 때 한다 */
+function settle(){
+  if($("dlg").open)return;
+  if(state.dirty)conflict=published.updatedAt>state.base;else if(published.updatedAt>state.base)choose();
+  render();
+}
+/* 이 기기의 목록을 웹 목록과 똑같이 맞춘다. 즐겨찾기는 따로 저장되어 있어 그대로 남는다 */
+function useWeb(){
+  const mine=state;
+  state={data:structuredClone(published),dirty:false,base:published.updatedAt};conflict=false;persist();render();
+  toast("웹 목록과 똑같이 맞췄어요.",()=>{state=mine;persist();conflict=state.dirty&&published.updatedAt>state.base;render()});
+}
+function askWeb(){
+  dialog(h("h2",{},"웹 목록으로 바꿀까요?"),
+    h("p",{},"이 기기에서 직접 고치고 올리지 않은 내용은 없어져요. 즐겨찾기는 그대로 남아요."),
+    h("p",{class:"soft",style:"margin-top:8px"},"고친 내용을 남겨 두려면 먼저 ‘저장’에서 파일로 받아 두세요."),
+    h("div",{class:"acts end"},h("button",{type:"button",onclick:closeDlg},"취소"),h("button",{type:"button",class:"main",onclick(){closeDlg();useWeb()}},"웹 목록으로 바꾸기")));
+}
+async function checkWeb(e){
+  const b=e.target;b.disabled=true;b.textContent="확인하는 중";
+  const was=state.base,ok=await refresh();render();
+  toast(!ok?"웹 목록을 받지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.":state.base!==was?"새 목록을 받았어요.":"이미 웹 목록과 똑같아요.");
+}
+const sizeText=d=>`작곡가 ${d.composers.length}명, ${d.composers.reduce((n,c)=>n+c.works.length,0)}곡`;
 /* 긴 영상 속 한 곡은 같은 영상의 다음 곡이 시작하기 직전에 끝난다. 직접 적은 끝(end)이 있으면 그것을 따른다.
    cut: 이 곡에서 끊을 지점(없으면 0), whole: 재생해 보고 알게 된 영상 전체 길이 */
 let starts=null;
@@ -7858,9 +7892,10 @@ function renderNotice(){
   if(!storageOk)box("warn","이 브라우저가 저장을 막고 있어요. 고친 내용이 사라질 수 있으니 ‘저장’에서 파일로 받아 두세요.");
   if(conflict)box("warn","새 목록이 나왔어요. 더하면 고친 내용은 그대로 두고 새 곡만 들어와요. 전에 지운 곡이 있으면 다시 나올 수 있어요.",
     h("button",{type:"button",class:"main",onclick:()=>mergeIn(published)},"새 곡 더하기"),
-    h("button",{type:"button",onclick(){const mine=structuredClone(state);LS.del("doc");choose();render();toast("새 목록으로 바꿨어요.",()=>{state=mine;persist();conflict=published.updatedAt>state.base;render()})}},"새 목록으로 바꾸기"),
+    h("button",{type:"button",onclick:askWeb},"웹 목록으로 바꾸기"),
     h("button",{type:"button",onclick(){state.base=published.updatedAt;conflict=false;persist();render()}},"그냥 두기"));
-  else if(state.dirty&&editing)box("","고친 내용은 이 기기에 자동으로 저장됐어요. 다른 기기에서도 보려면 올려 주세요.",h("button",{type:"button",onclick:openSave},"다른 기기에도 올리기"));
+  else if(state.dirty&&editing)box("","고친 내용은 이 기기에 자동으로 저장됐어요. 다른 기기에서도 보려면 올려 주세요.",h("button",{type:"button",onclick:openSave},"다른 기기에도 올리기"),h("button",{type:"button",onclick:askWeb},"웹 목록으로 바꾸기"));
+  else if(state.dirty&&!route().composer&&!route().fav)box("",`이 기기에서 고친 목록이 보이고 있어요(${sizeText(state.data)}). 웹 목록은 ${sizeText(published)}이에요.`,h("button",{type:"button",onclick:askWeb},"웹 목록으로 바꾸기"));
 }
 const homeHead=()=>h("div",{class:"top"},h("h1",{},"누구의 음악을 들을까요?"),h("p",{class:"soft"},"작곡가를 고르면 곡이 나와요."));
 const composerHead=c=>h("div",{class:"top"},h("a",{class:"back",href:"#/"},"← 작곡가 목록"),h("h1",{},c.name),h("p",{class:"soft"},[c.fullName,c.years,c.country].filter(Boolean).join(", ")));
@@ -7888,7 +7923,8 @@ function viewHome(cs){
   $("list").replaceChildren(h("ul",{class:"list"},cs.map((c,i)=>h("li",{class:"row"},
     h("a",{class:"go",href:url(c)},h("span",{class:"txt"},h("span",{class:"nm"},c.name),h("span",{class:"soft small"},c.country||c.fullName)),life(c.years),h("span",{class:"count"},c.works.length+"곡")),
     tools(cs,i,c.name,()=>editComposer(c),removeAt(cs,i,c.name))))),
-    cs.length?"":h("p",{class:"empty soft"},"작곡가가 없어요. ‘고치기’를 눌러 추가해 주세요."),addBtn("작곡가 추가",()=>editComposer())||"");
+    cs.length?"":h("p",{class:"empty soft"},"작곡가가 없어요. ‘고치기’를 눌러 추가해 주세요."),addBtn("작곡가 추가",()=>editComposer())||"",
+    state.dirty?"":h("div",{class:"notice"},h("p",{},"지금 목록: "+sizeText(state.data)),h("button",{type:"button",onclick:checkWeb},"새 목록 확인")));
 }
 function viewComposer(c){
   $("head").replaceChildren(composerHead(c),tabs(c,false));
@@ -8312,7 +8348,8 @@ addEventListener("hashchange",e=>{takeLink();here=location.hash;const back=(new 
 addEventListener("storage",e=>{if(e.key==="classical.favs"&&e.newValue){if(mergeFavs({}))render()}
   if(e.key==="classical.doc"&&e.newValue&&!$("dlg").open){choose();render()}});
 /* 화면으로 돌아오면 다른 기기의 별표를 받고, 화면을 떠날 때 아직 보관하지 않은 별표가 있으면 바로 보관한다 */
-addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"||syncTimer)syncFavs()});
+addEventListener("visibilitychange",()=>{const back=document.visibilityState==="visible";if(back||syncTimer)syncFavs();if(back)refresh()});
+$("dlg").addEventListener("close",()=>{if(published.updatedAt>state.base)settle()});
 start();syncFavs();
 </script>
 </body>
