@@ -7802,9 +7802,12 @@ const KEEP={branch:"data",path:"favorites.json"};
 const readKept=text=>{const d=JSON.parse(text);if(!d||typeof d.favorites!=="object"||!d.favorites||Array.isArray(d.favorites))throw Error("보관된 즐겨찾기를 읽지 못했어요.");return favMap(d.favorites)};
 /* kept: 마지막으로 확인한 보관 파일의 별표. 아직 못 읽었으면 null */
 let kept=null,syncing=null,syncAgain=false,syncTimer=0,syncState="",syncError="";
+/* 열쇠 없이 읽기. raw 주소는 5분쯤 늦을 수 있어 API로 먼저 묻고, 횟수 제한 등으로 안 되면 raw로 읽는다 */
 async function pullFavs(repo){
-  const r=await fetch(`https://raw.githubusercontent.com/${repo}/${KEEP.branch}/${KEEP.path}?t=${Date.now()}`,{cache:"no-store"});
-  if(r.ok){kept=readKept(await r.text());mergeFavs(kept)}
+  const get=async(u,o)=>{try{const r=await fetch(u,{cache:"no-store",...o});return r.ok?readKept(await r.text()):null}catch{return null}};
+  const d=await get(`https://api.github.com/repos/${repo}/contents/${KEEP.path}?ref=${KEEP.branch}`,{headers:{Accept:"application/vnd.github.raw+json"}})
+    ||await get(`https://raw.githubusercontent.com/${repo}/${KEEP.branch}/${KEEP.path}?t=${Date.now()}`);
+  if(d){kept=d;mergeFavs(d)}
 }
 async function pushFavs(cfg){
   for(let left=3;;){
@@ -7912,21 +7915,42 @@ function hiddenNote(){
   const mine=keysIn(state.data),web=keysIn(published),n=favs.keys.filter(k=>!mine.has(k)&&web.has(k)).length;
   return n>0&&h("div",{class:"notice warn"},h("p",{},"즐겨찾기 "+n+"개는 이 기기의 목록에 없는 곡이라 보이지 않아요. 웹 목록으로 바꾸면 나와요."),h("button",{type:"button",class:"main",onclick:askWeb},"웹 목록으로 바꾸기"));
 }
-const onlyHere=()=>kept?favs.keys.filter(k=>!(kept[k]>0)).length:0;
+/* 보관 파일과 다른 별표. mine: 이 기기에만 있음, off: 이 기기에서만 뺌 */
+function keptDiff(){
+  if(!kept)return{mine:0,off:0,all:0};
+  const on=Object.keys(kept).filter(k=>kept[k]>0);
+  return{mine:favs.keys.filter(k=>!(kept[k]>0)).length,off:on.filter(k=>!(favs.t[k]>0)).length,all:on.length};
+}
+/* 이 기기의 별표를 보관 파일과 똑같이 바꾼다. 이 기기에서만 켜거나 뺀 것은 버리고, 되돌릴 수 있다 */
+function useKept(){
+  const old=favs,put=f=>{favs=f;storageOk=LS.set("favs",favs);render()};
+  put(packFavs({...kept}));
+  toast("보관된 즐겨찾기와 똑같이 맞췄어요.",()=>put(old));
+}
+function askKept(){
+  const d=keptDiff();
+  dialog(h("h2",{},"보관된 "+d.all+"개와 똑같이 맞출까요?"),
+    d.mine>0&&h("p",{},"이 기기에만 있는 별표 "+d.mine+"개는 없어져요. 남기려면 취소하고 ‘자동 보관 켜기’로 합치세요."),
+    d.off>0&&h("p",{},"이 기기에서 뺀 별표 "+d.off+"개는 다시 나와요."),
+    h("div",{class:"acts end"},h("button",{type:"button",onclick:closeDlg},"취소"),h("button",{type:"button",class:"main",onclick(){closeDlg();useKept()}},"똑같이 맞추기")));
+}
 function keepNote(){
-  const n=favs.keys.length,move=n>0&&h("button",{type:"button",onclick:copyLink},"옮길 주소 복사");
-  if(syncState==="kept")return h("p",{class:"small soft keep"},"✓ 즐겨찾기가 인터넷에도 보관돼 있어요. 별표를 누르면 저절로 보관돼요.");
-  if(syncState==="failed")return h("div",{class:"notice warn"},h("p",{},"즐겨찾기를 인터넷에 보관하지 못했어요. "+syncError+" 이 브라우저에는 남아 있어요."),h("button",{type:"button",onclick(){syncFavs()}},"다시 시도"),h("button",{type:"button",onclick:openKeep},"열쇠 다시 넣기"));
-  const only=onlyHere();
-  return h("div",{class:"notice"},h("p",{},only?"즐겨찾기 "+only+"개는 이 기기에만 있어요. 다른 기기에도 똑같이 나오게 하려면 자동 보관을 켜 주세요.":n?"새로 누른 별표는 이 브라우저에만 저장돼요. 다른 앱(크롬, 삼성 인터넷, 카톡, Claude)에서 이 페이지를 열면 보이지 않아요.":"전에 모은 즐겨찾기가 안 보이나요? 별표는 누른 앱에만 저장돼요. 전에 쓰던 앱이나 바로가기로 이 페이지를 열어 보세요."),
-    h("button",{type:"button",class:"main",onclick:openKeep},"자동 보관 켜기"),move);
+  const n=favs.keys.length,d=keptDiff(),differs=d.mine+d.off>0;
+  const move=n>0&&h("button",{type:"button",onclick:copyLink},"옮길 주소 복사"),match=differs&&h("button",{type:"button",onclick:askKept},"보관된 "+d.all+"개와 똑같이 맞추기");
+  if(syncState==="kept")return h("p",{class:"small soft keep"},"✓ 자동 보관이 켜져 있어요. 인터넷에 보관된 즐겨찾기: "+d.all+"개");
+  if(syncState==="failed")return h("div",{class:"notice warn"},h("p",{},"즐겨찾기를 인터넷에 보관하지 못했어요. "+syncError+" 이 브라우저에는 남아 있어요."),h("button",{type:"button",onclick(){syncFavs()}},"다시 시도"),h("button",{type:"button",onclick:openKeep},"열쇠 다시 넣기"),match);
+  const why=differs?"이 기기의 즐겨찾기가 인터넷에 보관된 "+d.all+"개와 달라요. "+[d.mine>0&&"이 기기에만 있는 별표 "+d.mine+"개",d.off>0&&"이 기기에서만 뺀 별표 "+d.off+"개"].filter(Boolean).join(", ")+". 자동 보관을 켜면 다른 기기와 합쳐져요."
+    :d.all?"인터넷에 보관된 즐겨찾기 "+d.all+"개와 같아요. 다만 이 기기는 자동 보관이 꺼져 있어서, 여기서 별표를 누르거나 빼도 다른 기기에는 가지 않아요."
+    :n?"별표는 이 브라우저에만 저장돼 있어요. 다른 앱(크롬, 삼성 인터넷, 카톡, Claude)에서 이 페이지를 열면 보이지 않아요."
+    :"전에 모은 즐겨찾기가 안 보이나요? 별표는 누른 앱에만 저장돼요. 전에 쓰던 앱이나 바로가기로 이 페이지를 열어 보세요.";
+  return h("div",{class:"notice"},h("p",{},why),h("button",{type:"button",class:"main",onclick:openKeep},"자동 보관 켜기"),match,move);
 }
 function viewFavorites(c,cs){
   $("head").replaceChildren(c?composerHead(c):homeHead(),tabs(c,true));
   const groups=(c?[c]:cs).map(x=>[x,x.works.flatMap(w=>w.videos.filter(v=>isFav(w,v)).map(v=>videoRow(w,v,w.title)))]).filter(g=>g[1].length);
   $("list").replaceChildren(...(groups.length?[playChoice(),h("button",{type:"button",class:"main allplay",onclick:playAll},"▶ 처음부터 이어 듣기"),...groups.map(([x,rows])=>h("section",{class:"group"},c?"":h("h2",{},h("a",{href:url(x)+"/favorites"},x.name)),h("ul",{class:"list"},rows)))]:
     [h("div",{class:"empty"},h("p",{},c?"아직 "+c.name+"의 즐겨찾기가 없어요.":"아직 즐겨찾기가 없어요."),h("p",{class:"soft"},"곡에 들어가 연주 옆의 별표(☆)를 누르면 여기에 모여요."))]));
-  $("list")[syncState==="failed"||syncState!=="kept"&&onlyHere()?"prepend":"append"](keepNote());
+  $("list")[syncState==="failed"||syncState!=="kept"&&keptDiff().mine+keptDiff().off?"prepend":"append"](keepNote());
   $("list").prepend(hiddenNote()||"");
 }
 function viewHome(cs){
@@ -8285,7 +8309,7 @@ async function upload(cfg,force){
   return null;
 }
 const keyHelp=repo=>h("ol",{},
-  h("li",{},h("a",{href:"https://github.com/settings/personal-access-tokens/new?name=classic-music&description=Classic+music+page&expires_in=366&contents=write",target:"_blank",rel:"noopener",style:"color:var(--accent)"},"GitHub 열쇠 만들기"),"를 열어요. 이름과 권한은 미리 채워져 있어요."),
+  h("li",{},h("a",{href:"https://github.com/settings/personal-access-tokens/new?name=classic-music-"+Date.now().toString(36)+"&description=Classic+music+page&expires_in=366&contents=write",target:"_blank",rel:"noopener",style:"color:var(--accent)"},"GitHub 열쇠 만들기"),"를 열어요. 이름과 권한은 미리 채워져 있어요."),
   h("li",{},"Repository access에서 Only select repositories를 누르고 "+(repo?"‘"+repo.split("/")[1]+"’":"이 사이트의 저장소")+"만 골라요."),
   h("li",{},"Permissions의 Contents가 Read and write인지 봐요. 아니면 바꿔요."),
   h("li",{},"맨 아래 Generate token을 누르고, 나온 열쇠를 복사해 이 페이지에 붙여넣어요."));
