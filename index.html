@@ -173,12 +173,7 @@ body{padding-bottom:var(--dock,0px)}
 .prog b{display:block;height:100%;width:0;background:var(--accent)}
 .seek{display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums}
 .seek input{flex:1 1 0;min-width:0;height:44px;margin:0;accent-color:var(--accent);cursor:pointer}
-.vol span:first-child{font-size:14px;font-weight:600}
-.vol.seek{min-height:44px}
-.vol.seek .soft{flex:1 1 0;font-size:14px}
-.vol.edit .soft{min-width:3em;text-align:right}
-.vol.seek button{padding:4px 12px;font-size:14px}
-.vol[hidden]{display:none}
+.volbox .seek .soft{min-width:3em;text-align:right}
 .ctl{display:flex;flex-wrap:wrap;gap:6px}
 .ctl button,.ctl .btn{padding:6px 12px;font-size:15px}
 .ctl [aria-pressed=true]{background:var(--tint);border-color:var(--accent);color:var(--accent);font-weight:600}
@@ -208,7 +203,7 @@ details li{margin-bottom:8px}
 #toast span{padding:6px 8px 6px 0}
 @media(max-width:679px){.dock{padding:0 12px}#player:not(.big) .dock{grid-template-columns:200px minmax(0,1fr);gap:0 10px}
 #player:not(.big) #panel{display:contents}#player:not(.big) .side-by{height:200px;display:flex;flex-direction:column;justify-content:space-between}
-#player:not(.big) :is(.seek,.note,.vol){grid-column:1/-1}#player:not(.big) .seek{grid-row:2}#player:not(.big) .vol{grid-row:3}#player:not(.big) .vol .ctl{display:flex}#player:not(.big) .vol .ctl button{padding:4px 16px;font-size:15px}
+#player:not(.big) :is(.seek,.note){grid-column:1/-1}#player:not(.big) .seek{grid-row:2}
 #player:not(.big) .now{font-size:14px;margin:0}#player:not(.big) .now strong{-webkit-line-clamp:2}#player:not(.big) .ctl{display:grid;grid-template-columns:1fr 1fr;gap:4px}#player:not(.big) .ctl button{padding:2px;font-size:13px;min-width:0}#player:not(.big) .ctl .btn{display:none}}
 @media(max-width:599px){.home .life{flex-basis:34%}.home .count{display:none}.wrap{padding-left:16px;padding-right:16px}header button{padding:8px 12px}.go{gap:12px;padding-left:4px;padding-right:4px}.row .memo{padding-left:4px;padding-right:4px}}
 @media(max-width:899px){.row{gap:0}.tools{flex-basis:100%;order:1}}
@@ -8877,6 +8872,7 @@ function loadApi(){
   }).catch(()=>{apiReady=null;throw 0}));
 }
 function stop(){
+  shutVol();
   playing=ui=null;ytOk=dead=false;ytId="";
   if(yt){try{yt.destroy()}catch{}yt=null}
   $("player").replaceChildren();$("player").hidden=true;dress();
@@ -8893,11 +8889,10 @@ function songs(){
   const all=(c?[c]:state.data.composers).flatMap(x=>x.works.flatMap(w=>w.videos.filter(v=>isFav(w,v)).map(v=>({c:x,w,v}))));
   return order.keys.length?inOrder(all):all;
 }
-/* 다른 화면으로 옮겨 가도 계속 재생되므로, 이어 듣기는 지금 화면이 아니라 곡을 튼 화면을 따른다.
-   이어 듣기: 즐겨찾기에서는 처음부터 켜져 있고, 곡 화면에서는 꺼져 있다 */
+/* 곡이 끝나면 늘 다음 곡으로 이어진다. 다른 화면으로 옮겨 가도 곡을 튼 화면(place)의 차례를 따르고,
+   듣고 맞히기에서만 이어지지 않는다 */
+LS.del("cont");
 const place=()=>route().quiz?"quiz":route().fav?"fav":"work";
-const goesOn=()=>{const o=LS.get("cont")||{},p=playing?playing.place:place();return typeof o[p]==="boolean"?o[p]:p==="fav"};
-const setGoesOn=(on,p)=>LS.set("cont",{...(LS.get("cont")||{}),[p]:on});
 const alive=q=>state.data.composers.some(c=>c.works.some(w=>w.id===q.w.id&&w.videos.some(v=>same(v,q.v))));
 function near(d){
   for(let i=playing.i+d;playing.queue[i];i+=d)if(!skips(playing.queue[i].v)&&alive(playing.queue[i]))return i;
@@ -8907,7 +8902,7 @@ function playAll(){
   failed.clear();
   const q=songs(),i=q.findIndex(x=>!isBlocked(x.v));
   if(i<0)return toast("여기 있는 곡은 모두 유튜브에서만 들을 수 있어요. 곡을 하나씩 눌러 주세요.");
-  setGoesOn(true,place());play(q[i].w,q[i].v,{queue:q,i,auto:true});
+  play(q[i].w,q[i].v,{queue:q,i,auto:true});
 }
 function step(d,auto){
   const i=near(d);
@@ -8916,6 +8911,7 @@ function step(d,auto){
   return true;
 }
 async function play(w,v,opt={}){
+  shutVol();
   const from=opt.still&&playing?playing.place:place();
   /* 로그인 없는 재생기로 넘어갔어도, 직접 곡을 고르면 프리미엄이 되는 보통 재생기부터 다시 시도한다 */
   if(dead||alt&&!opt.auto){alt=altOk=false;stop()}
@@ -8955,10 +8951,12 @@ function unmount(){
   ytOk=false;ytId="";
 }
 /* 영상마다 맞춰 둔 소리 크기(10~100)를 이 기기에 기억한다. 유튜브는 원래보다 줄이는 것만 할 수 있다.
-   실수로 바뀌지 않게 ‘바꾸기’를 눌러야 막대가 나오고, ‘확인’을 눌러야 저장한다.
+   실수로 바뀌지 않게 한 번 더 물어본 뒤 조절 창을 열고, ‘확인’을 눌러야 저장한다.
    want: 재생기에 부탁한 크기, held: 재생기가 그대로 따랐는지, waits: 따르지 않은 채 재생된 횟수(tick마다 1),
    draft: 바꾸는 중인 크기(0이면 바꾸는 중이 아님), auto: ‘자동으로’를 골라 둔 상태인지 */
 const vol={want:100,held:false,waits:0,draft:0,auto:false};
+/* 음량 조절 창이 열려 있을 때만 있는 화면 부품들 */
+let volUi=null;
 /* LOUD: 유튜브가 적어 둔 영상별 소리 크기(데시벨, 2026-12-30에 읽음). 0보다 큰 것은 유튜브가 0으로 낮춰 튼다.
    손대지 않은 영상은 모두 EVEN 크기로 들리게 줄인다. EVEN보다 작은 영상은 키울 수 없어 100% 그대로 둔다.
    값이 없는 영상은 가운데쯤인 -6으로 여긴다 */
@@ -8969,24 +8967,37 @@ const volOf=id=>myVol(id)||autoVol(id);
 function aimVol(){vol.want=vol.draft||volOf(playing.video.id);vol.held=false;vol.waits=0}
 function applyVol(){aimVol();if(ytOk)yt.setVolume(vol.want);showVol()}
 function showVol(){
-  if(!ui)return;
-  const id=playing.video.id,on=vol.draft>0,n=on?vol.draft:volOf(id),text=n+"%";
-  ui.volView.hidden=on;ui.volEdit.hidden=!on;
-  ui.volNow.textContent=text+(myVol(id)?", 직접 맞춤":", 자동");
-  ui.vol.value=n;ui.volText.textContent=text;ui.vol.setAttribute("aria-valuetext",text);
-  ui.volAuto.hidden=vol.auto;
-  ui.volNote.hidden=vol.waits<12;
+  if(!volUi||!vol.draft)return;
+  const text=vol.draft+"%";
+  volUi.bar.value=vol.draft;volUi.text.textContent=text;volUi.bar.setAttribute("aria-valuetext",text);
+  volUi.how.textContent=vol.auto?"자동으로 맞춘 음량이에요.":"직접 맞추는 음량이에요.";
+  volUi.auto.disabled=vol.auto;volUi.note.hidden=vol.waits<12;
 }
 function draftVol(n,auto){vol.draft=Math.max(10,n);vol.auto=auto;applyVol()}
-function openVol(){const id=playing.video.id;draftVol(volOf(id),!myVol(id));ui.vol.focus()}
-function closeVol(save){
-  if(save){
-    const all=LS.get("vol")||{},id=playing.video.id;
-    if(vol.auto)delete all[id];else all[id]=vol.draft;
-    LS.set("vol",all);
-  }
-  vol.draft=0;applyVol();ui.volOpen.focus();
+function askVol(){
+  dialog(h("div",{class:"volbox"},h("h2",{},"기본설정된 음량을 진짜 바꾸시겠습니까?"),
+    h("div",{class:"acts end"},h("button",{type:"button",onclick:closeDlg},"아니요"),h("button",{type:"button",class:"main",onclick:openVol},"예"))));
 }
+function openVol(){
+  if(!playing)return closeDlg();
+  const{w,v}=playing,id=v.id,
+    text=h("span",{class:"soft"}),how=h("p",{class:"soft small"}),
+    bar=h("input",{type:"range",min:10,max:100,step:1,"aria-label":"이 영상 음량",oninput(){draftVol(+bar.value,false)}}),
+    auto=h("button",{type:"button",onclick(){draftVol(autoVol(id),true);bar.focus()}},"자동으로"),
+    note=h("p",{class:"err",hidden:true},"이 기기에서는 영상 음량을 따로 줄일 수 없어요. 기기의 소리 단추로 맞춰 주세요.");
+  volUi={bar,text,how,auto,note};
+  dialog(h("div",{class:"volbox"},h("h2",{},"이 영상 음량"),h("p",{},[w.title,v.part,v.performer].filter(Boolean).join(", ")),
+    h("div",{class:"seek"},bar,text),how,note,
+    h("div",{class:"acts end"},auto,h("button",{type:"button",onclick:closeDlg},"취소"),h("button",{type:"button",class:"main",onclick(){
+      const all=LS.get("vol")||{};
+      if(vol.auto)delete all[id];else all[id]=vol.draft;
+      LS.set("vol",all);closeDlg();
+    }},"확인"))));
+  draftVol(volOf(id),!myVol(id));bar.focus();
+}
+/* 확인 없이 닫았으면 저장해 둔 음량으로 돌아간다. 곡이 바뀌거나 플레이창을 닫을 때도 창을 닫는다 */
+function endVol(){volUi=null;if(vol.draft){vol.draft=0;if(playing)applyVol()}}
+function shutVol(){if($("dlg").open&&$("dlg").querySelector(".volbox")){closeDlg();endVol()}}
 /* 유튜브 화면 안에서 바꾼 소리는 저장하지 않는다. 바꾸는 중일 때만 막대에 옮겨 보여 준다 */
 function checkVol(st){
   const n=Math.round(yt.getVolume());
@@ -9015,7 +9026,7 @@ function finish(){
   const me=playing;
   if(me.done)return;
   me.done=true;
-  if(goesOn()&&step(1,true))return;
+  if(me.place!=="quiz"&&step(1,true))return;
   const st=yt.getPlayerState();me.rested=st!==1;if(st!==0)yt.pauseVideo();
 }
 function tick(){
@@ -9059,28 +9070,19 @@ function panel(){
       onchange(){ui.held=false;const len=songLen(playing.v),to=playing.video.start+Math.min(+seek.value,Math.max(0,len-1)),was=playing.done;
         playing.done=playing.rested=false;yt.seekTo(to,true);if(was)yt.playVideo();}}),
     playB=b("▶ 듣기",toggle,{class:"main"}),
-    cont=b("이어 듣기",()=>{setGoesOn(!goesOn(),playing.place);label()}),
-    label=()=>{cont.setAttribute("aria-pressed",goesOn())};
+    volB=b("음량바꾸기",askVol);
   const note=h("p",{class:"soft small note",hidden:true},"유튜브가 보통 재생을 막아서 로그인 없는 재생기로 틀고 있어요. 프리미엄이 적용되지 않아 광고가 나올 수 있어요. ",
     b("보통 재생기로 다시",()=>play(playing.w,playing.v,{queue:playing.queue,i:playing.i,still:true})));
-  const volNow=h("span",{class:"soft"}),volOpen=b("바꾸기",openVol,{"aria-label":"이 영상 소리 크기 바꾸기"}),
-    volView=h("div",{class:"seek vol"},h("span",{},"이 영상 소리"),volNow,volOpen),
-    volText=h("span",{class:"soft"}),
-    volBar=h("input",{type:"range",min:10,max:100,step:1,"aria-label":"이 영상 소리 크기",oninput(){draftVol(+volBar.value,false)}}),
-    volAuto=b("자동으로",()=>{draftVol(autoVol(playing.video.id),true);volBar.focus()},{"aria-label":"이 영상 소리 자동으로 맞추기"}),
-    volEdit=h("div",{class:"vol edit",hidden:true},h("div",{class:"seek"},h("span",{},"이 영상 소리"),volBar,volText),
-      h("div",{class:"ctl"},b("확인",()=>closeVol(true),{class:"main"}),b("취소",()=>closeVol(false)),volAuto)),
-    volNote=h("p",{class:"soft small note",hidden:true},"이 기기에서는 영상 소리를 따로 줄일 수 없어요. 기기의 소리 단추로 맞춰 주세요.");
   const size=b("",()=>{LS.set("big",!LS.get("big"));sized()}),
     sized=()=>{const on=!!LS.get("big");dress();size.textContent=on?"작게":"크게"};
   const c=state.data.composers.find(c=>c.works.some(x=>x.id===w.id));
-  label();sized();ui={now,total,seek,play:playB,note,vol:volBar,volText,volAuto,volNote,volNow,volOpen,volView,volEdit,held:false};vol.draft=0;aimVol();showVol();
+  sized();ui={now,total,seek,play:playB,note,held:false};aimVol();
   $("panel").replaceChildren(
     h("div",{class:"side-by"},
       h("div",{class:"now"},h("a",{href:c?url(c,w):"#/"},h("strong",{},[w.title,v.part].filter(Boolean).join(", ")),h("span",{class:"soft small"},[c&&c.name,v.performer].filter(Boolean).join(", ")))),
-      h("div",{class:"ctl"},playB,size,playing.place!=="quiz"&&[b("이전",()=>step(-1),{disabled:near(-1)<0,"aria-label":"이전 곡"}),b("다음",()=>step(1),{disabled:near(1)<0,"aria-label":"다음 곡"}),cont],b("닫기",()=>{stop();render()},{"aria-label":"플레이창 닫기"}),
+      h("div",{class:"ctl"},playB,size,playing.place!=="quiz"&&[b("이전",()=>step(-1),{disabled:near(-1)<0,"aria-label":"이전 곡"}),b("다음",()=>step(1),{disabled:near(1)<0,"aria-label":"다음 곡"})],volB,b("닫기",()=>{stop();render()},{"aria-label":"플레이창 닫기"}),
         h("a",{class:"btn",href:watch(v),target:"_blank",rel:"noopener",onclick:hush},"유튜브 ↗"))),
-    h("div",{class:"seek"},now,seek,total),volView,volEdit,volNote,note);
+    h("div",{class:"seek"},now,seek,total),note);
 }
 function fail(text){
   if(secret()){quiz.list[quiz.i].err=text;return render()}
@@ -9608,7 +9610,7 @@ addEventListener("storage",e=>{if(e.key==="classical.favs"&&e.newValue){if(merge
   if(e.key==="classical.doc"&&e.newValue&&!$("dlg").open){choose();render()}});
 /* 화면으로 돌아오면 다른 기기의 별표를 받고, 화면을 떠날 때 아직 보관하지 않은 별표가 있으면 바로 보관한다 */
 addEventListener("visibilitychange",()=>{const back=document.visibilityState==="visible";if(back||syncTimer)syncFavs();if(back)refresh()});
-$("dlg").addEventListener("close",()=>{if(published.updatedAt>state.base)settle()});
+$("dlg").addEventListener("close",()=>{if(!$("dlg").open)endVol();if(published.updatedAt>state.base)settle()});
 start();syncFavs();
 </script>
 </body>
