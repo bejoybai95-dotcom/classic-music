@@ -107,6 +107,18 @@ ul{list-style:none;margin:0;padding:0}
 .tell dl div{display:flex;flex-wrap:wrap;gap:0 10px}
 .tell .acts.end{position:sticky;bottom:-24px;margin:20px -24px -24px;padding:12px 24px;background:var(--card);border-top:1px solid var(--line)}
 .pickb[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+/* 찾기 */
+#find{position:relative;margin-top:14px}
+#find input{display:block;width:100%;min-height:48px;padding:10px 52px 10px 18px;border:1px solid var(--soft);border-radius:24px;background:var(--card);font-size:16px;-webkit-appearance:none;appearance:none}
+#find input::-webkit-search-cancel-button{display:none}
+#find input::placeholder{color:var(--soft);opacity:1}
+#find button{position:absolute;right:4px;top:2px;width:44px;padding:0;border:0;background:none;color:var(--soft);font-size:18px}
+mark{background:var(--tint);color:var(--accent);font-weight:700;border-radius:3px;box-shadow:0 0 0 2px var(--tint)}
+.found-in .nm{font-size:19px}
+.home h2 .count{display:inline;font-family:var(--body);font-weight:400}
+.found-in .txt>span{display:block}
+.more{width:100%;margin-top:10px;color:var(--accent);font-weight:600}
+.row.found{outline:3px solid var(--accent);outline-offset:-2px;border-radius:10px;background:var(--tint)}
 /* 듣고 맞히기 */
 .quiz p+p{margin-top:8px}
 .quiz .choice{margin:8px 0 0}
@@ -204,6 +216,7 @@ details li{margin-bottom:8px}
 <button id="bSave" type="button">저장</button>
 <button id="bEdit" type="button" aria-pressed="false">고치기</button>
 </header>
+<form id="find" role="search"><input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="찾기" placeholder="곡, 연주자, 내 멘트, 설명 찾기"><button id="bClear" type="button" aria-label="찾는 말 지우기" hidden>✕</button></form>
 <div id="notice" role="status"></div>
 <div class="cols" id="cols">
 <nav class="side" id="side" aria-label="작곡가"></nav>
@@ -8016,7 +8029,7 @@ function toast(msg,undo){
 function route(){
   const[c,w]=location.hash.replace(/^#\/?/,"").split("/").map(x=>{try{return decodeURIComponent(x)}catch{return ""}});
   const composer=state.data.composers.find(x=>x.id===c);
-  return{quiz:c==="quiz"&&(w==="pick"?"pick":"play"),fav:c==="favorites"||!!composer&&w==="favorites",composer,work:composer&&composer.works.find(x=>x.id===w)};
+  return{find:c==="search",text:c==="search"&&w||"",quiz:c==="quiz"&&(w==="pick"?"pick":"play"),fav:c==="favorites"||!!composer&&w==="favorites",composer,work:composer&&composer.works.find(x=>x.id===w)};
 }
 const url=(c,w)=>"#/"+c.id+(w?"/"+w.id:"");
 function tools(arr,i,name,edit,remove){
@@ -8041,15 +8054,15 @@ function life(years){
 function render(){
   if(drag){drag.late=true;return}
   starts=null;
-  const{composer:c,work:w,fav,quiz:q}=route(),cs=state.data.composers;
-  qz=null;$("bEdit").hidden=!!q;
-  document.title=(q?"듣고 맞히기 | ":fav?"즐겨찾기 | ":"")+(w?w.title+" · "+c.name+" | ":c?c.name+" | ":"")+"클래식 음악 듣기";
+  const{composer:c,work:w,fav,quiz:q,find,text}=route(),cs=state.data.composers;
+  qz=null;$("bEdit").hidden=!!q||find;$("find").hidden=!!q&&!!quiz;showText(text);
+  document.title=(q?"듣고 맞히기 | ":fav?"즐겨찾기 | ":find?"찾기 | ":"")+(w?w.title+" · "+c.name+" | ":c?c.name+" | ":"")+"클래식 음악 듣기";
   const busy=fav&&!c?sorting:editing;
   $("bEdit").textContent=busy?"고치기 끝":"고치기";$("bEdit").setAttribute("aria-pressed",busy);$("bEdit").className=busy?"main":"";
   $("cols").className="cols"+(c?" two":" home");
   $("side").replaceChildren(...(c?cs.map(x=>h("a",{href:url(x),"aria-current":x===c?"page":null},x.name)):[]));
   renderNotice();
-  if(q==="pick")viewPick(cs);else if(q)viewQuiz();else if(fav)viewFavorites(c,cs);else if(!c)viewHome(cs);else if(!w)viewComposer(c);else viewWork(c,w);
+  if(find)viewFind(cs,text);else if(q==="pick")viewPick(cs);else if(q)viewQuiz();else if(fav)viewFavorites(c,cs);else if(!c)viewHome(cs);else if(!w)viewComposer(c);else viewWork(c,w);
 }
 function renderNotice(){
   const n=$("notice");n.replaceChildren();
@@ -8060,7 +8073,7 @@ function renderNotice(){
     h("button",{type:"button",onclick:askWeb},"웹 목록으로 바꾸기"),
     h("button",{type:"button",onclick(){state.base=published.updatedAt;conflict=false;persist();render()}},"그냥 두기"));
   else if(state.dirty&&editing)box("","고친 내용은 이 기기에 자동으로 저장됐어요. 다른 기기에서도 보려면 올려 주세요.",h("button",{type:"button",onclick:openSave},"다른 기기에도 올리기"),h("button",{type:"button",onclick:askWeb},"웹 목록으로 바꾸기"));
-  else if(state.dirty&&!route().composer&&!route().fav&&!route().quiz)box("",`이 기기에서 고친 목록이 보이고 있어요(${sizeText(state.data)}). 웹 목록은 ${sizeText(published)}이에요.`,h("button",{type:"button",onclick:askWeb},"웹 목록으로 바꾸기"));
+  else if(state.dirty&&!route().composer&&!route().fav&&!route().quiz&&!route().find)box("",`이 기기에서 고친 목록이 보이고 있어요(${sizeText(state.data)}). 웹 목록은 ${sizeText(published)}이에요.`,h("button",{type:"button",onclick:askWeb},"웹 목록으로 바꾸기"));
 }
 const homeHead=()=>h("div",{class:"top"},h("h1",{},"누구의 음악을 들을까요?"),h("p",{class:"soft"},"작곡가를 고르면 곡이 나와요."));
 const composerHead=c=>h("div",{class:"top"},h("a",{class:"back",href:"#/"},"← 작곡가 목록"),h("h1",{},c.name),h("p",{class:"soft"},[c.fullName,c.years,c.country].filter(Boolean).join(", ")),memoBtn(c.id,c.name));
@@ -8238,7 +8251,7 @@ function videoRow(w,v,work,edit){
   const inner=[h("img",{class:"thumb",alt:"",loading:"lazy",src:`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`,onerror(e){e.target.style.visibility="hidden"}}),
     h("span",{class:"txt"},h("strong",{},name),(work||v.part)&&v.performer&&h("span",{class:"soft small",style:"display:block"},v.performer),h("span",{class:"soft small len",style:"display:block"},lenText(v)),v.performer&&v.title&&h("span",{class:"soft small t"},v.title),v.note&&h("span",{class:"soft small",style:"display:block"},v.note),
       blocked&&inPage()?h("span",{class:"tag"},"유튜브에서 열려요 ↗"):on?[h("span",{class:"tag"},"듣는 중"),h("span",{class:"prog"},h("i",{"aria-hidden":"true"},h("b",{})),h("span",{},""))]:h("span",{class:"tag now-tag"},"최근에 누른 곡"))];
-  return h("li",{class:"row vid"+(on?" on":"")+(lastKey()===k?" last":""),"data-key":k},
+  return h("li",{class:"row vid"+(on?" on":"")+(lastKey()===k?" last":"")+(found===k?" found":""),"data-key":k},
     out?h("a",{class:"go",href:watch(v),target:"_blank",rel:"noopener",onclick(){markLast(w,v);hush()}},inner):h("button",{type:"button",class:"go",onclick:()=>play(w,v)},inner),
     h("div",{class:"marks"},h("button",{type:"button",class:"star","data-fav":k,"aria-pressed":String(fav),"aria-label":name+" 즐겨찾기",onclick:()=>toggleFav(w,v)},fav?"★":"☆"),
       h("button",{type:"button",class:"pickb why","data-why":k,"aria-label":name+" 설명 보기",onclick:()=>tellClip(w,v)},"설명"),
@@ -8666,6 +8679,144 @@ function tellClip(w,v){
   });
 }
 
+/* ---------- 찾기 ---------- */
+/* 찾는 말은 주소(#/search/찾는 말)에 둔다. 그래서 결과를 눌러 갔다가 뒤로 오면 찾던 화면이 그대로 나온다.
+   found: 찾아서 온 연주 한 줄, jump: 결과를 누른 뒤 옮겨 간 화면에서 할 일, moreIn: 모두 펼친 묶음 */
+let found="",jump=null,findTimer=0,noteData=null,noteFail=false;
+const moreIn=new Set(),FEW=6,findSay=h("p",{class:"soft",role:"status"});
+/* 대소문자, 악센트, 문장 부호를 가리지 않게 다듬는다. at: 다듬은 글자마다 원래 글에서의 자리 */
+const plains=new Map();
+function plain(text){
+  let p=plains.get(text);
+  if(p)return p;
+  let n="",i=0;const at=[];
+  for(const ch of text){
+    const x=ch.normalize("NFKD").replace(/\p{M}/gu,"").normalize("NFC").toLowerCase();
+    for(const y of/[\p{L}\p{N}]/u.test(x)?x:" "){n+=y;at.push(i)}
+    i+=ch.length;
+  }
+  at.push(i);
+  const tight=[];let t="";
+  for(let j=0;j<n.length;j++)if(n[j]!==" "){t+=n[j];tight.push(j)}
+  p={n,at,t,tight};plains.set(text,p);return p;
+}
+/* 다 치지 않은 끝 글자(ㄱ, ㅏ)는 빼고 낱말로 나눈다 */
+const words=q=>[...new Set(plain(q.normalize("NFC").replace(/[ㄱ-ㅎㅏ-ㅣ]+$/,"")).n.split(" ").filter(Boolean))];
+/* 글에서 낱말이 있는 자리들. 숫자는 통째로 맞아야 하고(5번을 찾을 때 15번은 빼기),
+   한 글자는 낱말의 첫 글자여야 한다(비를 찾을 때 준비는 빼기).
+   세 글자부터는 띄어쓰기가 달라도 찾는다(월광소나타) */
+function places(text,word){
+  const{n,at,t,tight}=plain(text),out=[],num=/\d/;
+  const put=(a,b)=>{if(!(word.length<2&&(n[a-1]||" ")!==" ")&&!(num.test(word[0])&&num.test(n[a-1]||""))&&!(num.test(word.at(-1))&&num.test(n[b]||"")))out.push([at[a],at[b-1]+1])};
+  for(let i=n.indexOf(word);i>=0;i=n.indexOf(word,i+1))put(i,i+word.length);
+  if(!out.length&&word.length>2)for(let i=t.indexOf(word);i>=0;i=t.indexOf(word,i+1))put(tight[i],tight[i+word.length-1]+1);
+  return out;
+}
+const has=(text,word)=>places(text,word).length>0;
+/* 찾은 낱말에 색을 입힌다. long이면 찾은 곳 둘레만 잘라 보여 준다 */
+function lit(text,ws,long){
+  text=text.normalize("NFC");
+  const all=ws.flatMap(x=>places(text,x)).sort((a,b)=>a[0]-b[0]||b[1]-a[1]);
+  let from=0,to=text.length;
+  if(long&&all.length&&text.length>110){
+    from=Math.max(0,all[0][0]-35);if(from)from=text.indexOf(" ",from)+1||from;from=Math.min(from,all[0][0]);
+    to=Math.min(text.length,from+110);
+  }
+  const out=[from?"… ":""];let i=from;
+  for(const[a,b]of all)if(a>=i&&b<=to){out.push(text.slice(i,a),h("mark",{},text.slice(a,b)));i=b}
+  out.push(text.slice(i,to),to<text.length?" …":"");
+  return out;
+}
+/* own: 이 항목의 글, around: 어디에 있는지(작곡가, 곡). 낱말이 모두 있고 하나는 own에 있어야 한다.
+   친 말이 그대로 있으면 맨 앞(0), 낱말이 모두 own에 있으면 다음(1), 나머지는 뒤(2)에 놓는다. 아니면 -1 */
+function rank(ws,own,around){
+  const n=ws.filter(x=>own.some(s=>has(s,x))).length;
+  return!n||!ws.every(x=>own.some(s=>has(s,x))||around.some(s=>has(s,x)))?-1:n<ws.length?2:own.some(s=>has(s,ws.join(" ")))?0:1;
+}
+function search(cs,ws){
+  const g={who:[],work:[],memo:[],clip:[],note:[]},eras=new Set();
+  const put=(k,own,around,x)=>{const r=rank(ws,own,around);if(r>=0)g[k].push({r,...x})};
+  const memo=(k,around,x)=>{const s=memoOf(k);if(s)put("memo",[s],around,{...x,s})};
+  for(const c of cs){
+    const who=[c.name,c.fullName,c.id];
+    put("who",[...who,c.country,c.years],[],{c});memo(c.id,who,{c});
+    for(const w of c.works){
+      const work=[...who,w.title,w.subtitle];
+      put("work",[w.title,w.subtitle],who,{c,w});memo(w.id,work,{c,w});
+      for(const v of w.videos){
+        const own=[v.part,v.performer,v.title,v.note];
+        put("clip",own,work,{c,w,v});memo(favKey(w,v),[...work,...own],{c,w,v});
+      }
+      const n=noteData&&noteData.works[w.id];
+      if(!n)continue;
+      /* 시대 글은 작곡가마다 하나라 그 글이 나오는 첫 작품에만 붙인다 */
+      const era=w.id.split("-")[0],old=!n.society&&!eras.has(era)&&noteData.eras[era];
+      if(old)eras.add(era);
+      const secs=[["배경",n.background],["얼마나 유명한가요",n.famous],["어떤 의미가 있나요",n.meaning],["그때의 사회",n.society||old],["이렇게 들어 보세요",n.listen],["만든 때",n.year]].filter(x=>x[1]).map(([t,s])=>({t,s:String(s)}));
+      for(const s of new Set(Object.values(n.parts||{}))){const v=w.videos.find(v=>v.part&&partNote(n,v.part)===s);if(v)secs.push({t:v.part,s,v})}
+      const score=x=>ws.filter(y=>has(x.s,y)).length,best=secs.reduce((a,x)=>score(x)>score(a)?x:a,secs[0]);
+      if(best)put("note",secs.map(x=>x.s),work,{c,w,v:best.v,t:best.t,s:best.s});
+    }
+  }
+  for(const k in g)g[k].sort((a,b)=>a.r-b.r);
+  return g;
+}
+function loadNotes(){
+  noteFail=false;
+  const again=()=>{if(route().find)render()};
+  getNotes().then(d=>{noteData=d;again()},()=>{noteFail=true;again()});
+}
+function viewFind(cs,text){
+  const ws=words(text);
+  $("head").replaceChildren(h("div",{class:"top"},h("a",{class:"back",href:"#/"},"← 작곡가 목록"),h("h1",{},ws.length?"‘"+text.trim()+"’ 찾기":"무엇을 찾을까요?"),findSay));
+  if(!noteData&&!noteFail)loadNotes();
+  if(!ws.length){
+    findSay.textContent="위 칸에 글자를 넣으면 바로 찾아요.";
+    $("list").replaceChildren(h("p",{},"작곡가, 곡, 악장, 연주자, 내가 쓴 멘트, 설명 글에서 한꺼번에 찾아요. ‘쇼팽 녹턴’처럼 낱말을 여러 개 넣으면 모두 들어 있는 것만 나와요."));
+    return;
+  }
+  const g=search(cs,ws),total=Object.values(g).reduce((n,x)=>n+x.length,0);
+  findSay.textContent=total?total+"개를 찾았어요."+(noteData||noteFail?"":" 설명 글은 아직 찾는 중이에요."):noteData||noteFail?"찾은 것이 없어요.":"설명 글에서 찾는 중이에요.";
+  const where=x=>lit([x.c.name,x.w&&x.w.title,x.v&&(x.v.part||x.v.performer)].filter(Boolean).join(", "),ws);
+  const go=(x,kids,open)=>h("li",{class:"row found-in"},h("a",{class:"go",href:url(x.c,x.w),onclick(){jump={to:url(x.c,x.w),key:x.v?favKey(x.w,x.v):"",open}}},h("span",{class:"txt"},kids)));
+  const part=(k,title,row)=>{
+    const all=g[k],list=moreIn.has(k)?all:all.slice(0,FEW);
+    return all.length>0&&h("section",{class:"group","data-in":k},h("h2",{},title+" ",h("span",{class:"count"},all.length+"개")),h("ul",{class:"list"},list.map(row)),
+      all.length>list.length&&h("button",{type:"button",class:"more",onclick(){moreIn.add(k);render();document.querySelectorAll(`[data-in="${k}"] .go`)[FEW].focus({preventScroll:true})}},title+" "+all.length+"개 모두 보기"));
+  };
+  const soft=(...x)=>h("span",{class:"soft small"},x),tag=x=>h("span",{class:"tag"},x);
+  $("list").replaceChildren(...[
+    part("who","작곡가",x=>go(x,[h("span",{class:"nm"},lit(x.c.name,ws)),soft(lit([x.c.fullName,x.c.years,x.c.country].filter(Boolean).join(", "),ws))])),
+    part("work","곡",x=>go(x,[h("span",{class:"nm"},lit(x.w.title,ws)),soft(lit([x.c.name,x.w.subtitle].filter(Boolean).join(", "),ws))])),
+    part("memo","내 멘트",x=>go(x,[h("span",{class:"said"},"✎ ",lit(x.s,ws)),soft(where(x))])),
+    part("clip","연주",x=>go(x,[h("strong",{},lit(x.v.part||x.v.performer||x.v.title||"연주자 미상",ws)),soft(lit([x.c.name,x.w.title].join(", "),ws)),
+      [x.v.part&&x.v.performer,(x.v.part||x.v.performer)&&x.v.title,x.v.note].filter(Boolean).map(s=>soft(lit(s,ws)))])),
+    part("note","설명",x=>go(x,[h("strong",{},lit(x.c.name+", "+x.w.title,ws)),tag(lit(x.t,ws)),soft(lit(x.s,ws,true))],()=>x.v?tellClip(x.w,x.v):tellWork(x.w))),
+    noteFail&&h("div",{class:"notice warn keep"},h("p",{},"설명 글을 불러오지 못해서 거기서는 찾지 못했어요."),h("button",{type:"button",onclick(){loadNotes();render()}},"다시 시도")),
+    !total&&(noteData||noteFail)&&h("p",{class:"empty"},"낱말을 줄이거나 다른 말로 찾아 보세요.")].filter(Boolean));
+}
+/* 치는 동안에는 칸의 글자를 건드리지 않는다. 한글을 조합하는 중에 바꾸면 글자가 깨진다 */
+function showText(text){
+  if(!findTimer&&$("q").value!==text)$("q").value=text;
+  $("bClear").hidden=!$("q").value;
+}
+function findNow(){
+  clearTimeout(findTimer);findTimer=0;
+  const to="#/search"+($("q").value?"/"+encodeURIComponent($("q").value):""),on=route();
+  if(on.find&&on.text===$("q").value)return;
+  moreIn.clear();
+  if(!on.find){if($("q").value)location.hash=to;return}
+  history.replaceState(null,"",to);here=location.hash;render();
+}
+/* 결과를 눌러 옮겨 간 뒤: 그 연주를 화면 가운데에 보이고, 설명에서 찾았으면 설명을 연다 */
+function land(){
+  const j=jump;jump=null;
+  if(!j||j.to!==here)return;
+  const row=found&&document.querySelector(`.vid[data-key="${found}"]`);
+  if(row)row.scrollIntoView({block:"center"});
+  if(j.open)j.open();
+}
+
 /* ---------- 고치기 창 ---------- */
 function dialog(...kids){$("dlg").replaceChildren(...kids.flat().filter(Boolean));if(!$("dlg").open)$("dlg").showModal()}
 const closeDlg=()=>$("dlg").close();
@@ -8824,10 +8975,13 @@ function openSave(){
 /* ---------- 시작 ---------- */
 $("bEdit").onclick=()=>{const{fav,composer}=route();if(fav&&!composer)return setSorting(!sorting);editing=!editing;render()};
 $("bSave").onclick=openSave;
+$("q").oninput=()=>{$("bClear").hidden=!$("q").value;clearTimeout(findTimer);findTimer=setTimeout(findNow,180)};
+$("find").onsubmit=e=>{e.preventDefault();findNow();$("q").blur()};
+$("bClear").onclick=()=>{$("q").value="";findNow();$("bClear").hidden=true;$("q").focus()};
 /* 목록으로 돌아오면 보던 자리로 */
 const seen={};takeLink();let here=location.hash;
 addEventListener("scroll",()=>{if(location.hash===here)seen[here]=scrollY},{passive:true});
-addEventListener("hashchange",e=>{sorting=false;if($("dlg").open&&$("dlg").querySelector(".tell"))closeDlg();takeLink();if(secret()&&route().quiz!=="play")stop();here=location.hash;const back=(new URL(e.oldURL).hash||"#/").startsWith((here||"#/").replace(/\/?$/,"/"));const y=back&&seen[here]||0;render();scrollTo(0,y)});
+addEventListener("hashchange",e=>{sorting=false;if($("dlg").open&&$("dlg").querySelector(".tell"))closeDlg();takeLink();if(secret()&&route().quiz!=="play")stop();here=location.hash;found=jump&&jump.to===here?jump.key:"";const back=route().find||(new URL(e.oldURL).hash||"#/").startsWith((here||"#/").replace(/\/?$/,"/"));const y=back&&seen[here]||0;render();scrollTo(0,y);land()});
 addEventListener("storage",e=>{if(e.key==="classical.favs"&&e.newValue){if(mergeFavs({}))render()}
   if(e.key==="classical.bank"&&e.newValue&&mergeBank({}))render();
   if(e.key==="classical.memos"&&e.newValue&&mergeMemos({})&&!$("dlg").open)render();
