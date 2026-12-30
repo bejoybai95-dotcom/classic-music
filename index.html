@@ -86,6 +86,19 @@ ul{list-style:none;margin:0;padding:0}
 .marks{flex:0 0 52px;display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:6px 0}
 .marks .star{flex:0 0 44px;min-height:44px}
 .pickb{min-height:44px;padding:0;font-size:13px;font-weight:600;color:var(--soft)}
+.marks .why{color:var(--accent)}
+@media(min-width:700px){.marks{flex:0 0 auto;flex-direction:row;align-items:center;gap:6px;padding:6px 4px}.pickb{min-width:58px}}
+.head-h{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+.why{color:var(--accent);font-weight:600}
+.tell h2{margin:0 0 4px;outline:0}
+.tell h3{margin:20px 0 4px}
+.tell .tag{margin-top:6px}
+.tell .lead{margin-top:16px}
+.tell dl{margin:16px 0 0;padding:12px 16px;background:var(--tint);border-radius:8px}
+.tell dt{font-weight:600}
+.tell dd{margin:0}
+.tell dl div{display:flex;flex-wrap:wrap;gap:0 10px}
+.tell .acts.end{position:sticky;bottom:-24px;margin:20px -24px -24px;padding:12px 24px;background:var(--card);border-top:1px solid var(--line)}
 .pickb[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}
 /* 듣고 맞히기 */
 .quiz p+p{margin-top:8px}
@@ -8148,10 +8161,11 @@ function videoRow(w,v,work,edit){
   return h("li",{class:"row vid"+(on?" on":"")+(lastKey()===k?" last":""),"data-key":k},
     out?h("a",{class:"go",href:watch(v),target:"_blank",rel:"noopener",onclick(){markLast(w,v);hush()}},inner):h("button",{type:"button",class:"go",onclick:()=>play(w,v)},inner),
     h("div",{class:"marks"},h("button",{type:"button",class:"star","data-fav":k,"aria-pressed":String(fav),"aria-label":name+" 즐겨찾기",onclick:()=>toggleFav(w,v)},fav?"★":"☆"),
+      h("button",{type:"button",class:"pickb why","data-why":k,"aria-label":name+" 설명 보기",onclick:()=>tellClip(w,v)},"설명"),
       !blocked&&h("button",{type:"button",class:"pickb","data-bank":k,"aria-pressed":String(inBank(w,v)),"aria-label":name+" 시험에 내기",onclick:()=>toggleBank(w,v)},(inBank(w,v)?"✓ ":"+ ")+"시험")),edit);
 }
 function viewWork(c,w){
-  $("head").replaceChildren(h("div",{class:"top"},h("a",{class:"back",href:url(c)},"← "+c.name+"의 곡"),h("h1",{},w.title),h("p",{class:"soft"},w.subtitle)));
+  $("head").replaceChildren(h("div",{class:"top"},h("a",{class:"back",href:url(c)},"← "+c.name+"의 곡"),h("div",{class:"head-h"},h("h1",{},w.title),h("button",{type:"button",class:"why",id:"bWhy","aria-label":w.title+" 설명 보기",onclick:()=>tellWork(w)},"설명")),h("p",{class:"soft"},w.subtitle)));
   const row=(v,i)=>videoRow(w,v,"",tools(w.videos,i,v.part||v.performer||v.title||"연주자 미상",()=>editVideo(w,v),removeAt(w.videos,i,v.part||v.performer||v.title||"연주자 미상")));
   $("list").replaceChildren(
     w.videos.length?h("div",{},playChoice(),h("ul",{class:"list"},w.videos.map(row))):h("div",{class:"empty"},h("p",{},"아직 확인된 영상이 없어요."),
@@ -8468,7 +8482,7 @@ function viewQuiz(){
       h("h1",{},right?"맞았어요! "+c.name:"정답은 "+c.name),
       h("p",{},h("strong",{},[q.w.title,q.v.part].filter(Boolean).join(", ")),q.w.subtitle?" ("+q.w.subtitle+")":""),
       h("p",{class:"small"},[c.fullName,c.years,c.country].filter(Boolean).join(", ")),
-      h("div",{class:"acts"},h("button",{type:"button",class:"main",onclick:nextProblem},last?"결과 보기":"다음 문제"),h("a",{class:"btn",href:url(c,q.w)},"이 곡 화면으로"))),answers);
+      h("div",{class:"acts"},h("button",{type:"button",class:"main",onclick:nextProblem},last?"결과 보기":"다음 문제"),h("button",{type:"button",class:"why",onclick:()=>tellClip(q.w,q.v)},"설명 보기"),h("a",{class:"btn",href:url(c,q.w)},"이 곡 화면으로"))),answers);
     return;
   }
   qz={say:h("p",{class:"soft"},q.err?"":"‘듣기’를 누르면 음악이 나와요."),play:h("button",{type:"button",class:"main",onclick:()=>secret()&&!q.err&&!dead?toggle():ask()},q.err?"↻ 다시":"▶ 듣기")};
@@ -8520,6 +8534,56 @@ function viewPick(cs){
             h("span",{},v.part||v.performer||v.title||"연주자 미상",v.part&&v.performer&&h("span",{class:"soft small",style:"display:block"},v.performer))))]})),
         h("button",{type:"button","aria-label":c.name+(full?" 모두 빼기":" 모두 담기"),onclick(){setBank(keys,!full);again(`[data-pick="${c.id}"]>button`);if(full)toast(c.name+"의 음악을 모두 뺐어요.",()=>{setBank(keys,true);render()})}},full?"모두 빼기":"모두 담기"));
     }),bankNote());
+}
+
+/* ---------- 설명 ---------- */
+/* 설명은 목록과 따로 notes.json에 작품 id로 적어 둔다. 그래서 이 기기에서 고친 목록을 보고 있어도 나온다. 처음 누를 때 한 번만 받는다 */
+let notes=null;
+const getNotes=()=>notes||(notes=fetch("notes.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{if(!d||!d.works)throw 0;return d}).catch(e=>{notes=null;throw e}));
+const FAME=["","드물게 연주되는 곡","아는 사람이 찾아 듣는 곡","클래식 팬이면 아는 곡","누구나 한 번쯤 들어 봤을 곡"];
+/* 악장 이름에 자주 나오는 말. 긴 말부터 찾는다 */
+const TERMS=[["알레그로","빠르고 활기차게"],["알레그레토","조금 빠르게"],["안단테","걷는 빠르기로 느긋하게"],["안단티노","안단테와 비슷하게, 가볍게 걷듯이"],["아다지오","느리고 차분하게"],["라르고","아주 느리고 폭넓게"],["라르게토","라르고보다는 조금 빠르게"],["렌토","느리게"],["프레스토","매우 빠르게"],["비바체","빠르고 생기 있게"],["모데라토","적당한 빠르기로"],["비보","생기 있게"],
+  ["마 논 트로포","그러나 지나치지 않게"],["논 트로포","지나치지 않게"],["마 논 탄토","그러나 너무 심하지 않게"],["논 몰토","너무 심하지 않게"],["몰토","매우"],["아사이","매우"],["칸타빌레","노래하듯이"],["마에스토소","위엄 있게"],["소스테누토","음을 충분히 끌며"],["콘 브리오","힘차고 생기 있게"],["콘 스피리토","활기 있게"],["콘 모토","움직임 있게"],["그라치오소","우아하게"],["아지타토","흥분하여"],["아파시오나토","열정을 담아"],["아모로소","사랑스럽게"],["아페투오소","애정을 담아"],
+  ["미뉴에트","세 박자의 우아한 궁정 춤"],["트리오","춤곡 가운데의 부드러운 부분"],["론도","같은 주제가 거듭 돌아오는 곡"],["로만체","사랑 노래 같은 느린 곡"],["피날레","마지막 악장"],["푸가","한 주제를 여러 성부가 차례로 뒤쫓는 곡"],["알르망드","독일에서 온 차분한 춤"],["쿠랑트","빠르게 달리는 춤"],["사라방드","느리고 무거운 세 박자 춤"],["지그","깡충깡충 빠른 춤"],["폴로네즈","폴란드에서 온 당당한 춤"]].sort((a,b)=>b[0].length-a[0].length);
+function terms(part){
+  const found=[];let left=" "+part+" ";
+  for(const[k,say]of TERMS){const m=left.match(new RegExp("(^|[^가-힣])"+k+"(?![가-힣])"));if(m){found.push([part.indexOf(k),k,say]);left=left.replaceAll(k,"·")}}
+  return found.sort((a,b)=>a[0]-b[0]);
+}
+/* 악장 이름의 앞부분이 맞는 설명 가운데 가장 긴 것 */
+function partNote(n,part){
+  const k=Object.keys(n&&n.parts||{}).filter(k=>part.startsWith(k)).sort((a,b)=>b.length-a.length)[0];
+  return k?n.parts[k]:"";
+}
+function tell(title,sub,make){
+  const close=h("button",{type:"button",onclick:closeDlg},"닫기"),head=h("h2",{tabindex:"-1"},title);
+  const put=(body,more)=>{dialog(h("div",{class:"tell"},head,sub&&h("p",{class:"soft"},sub),body,h("div",{class:"acts end"},more,close)));$("dlg").scrollTop=0;head.focus({preventScroll:true})};
+  put(h("p",{class:"lead soft"},"설명을 불러오는 중이에요."));
+  getNotes().then(d=>{if(head.isConnected&&$("dlg").open)put(...make(d))},()=>{if(head.isConnected&&$("dlg").open)put(h("p",{class:"lead"},"설명을 불러오지 못했어요. 인터넷을 확인하고 다시 눌러 주세요."),h("button",{type:"button",class:"main",onclick:()=>tell(title,sub,make)},"다시 시도"))});
+}
+const composerOf=w=>state.data.composers.find(c=>c.works.some(x=>x.id===w.id));
+const noNote=()=>h("p",{class:"lead"},"아직 설명이 없어요.");
+function workBody(d,w){
+  const n=d.works[w.id],sec=(t,x)=>x&&[h("h3",{},t),h("p",{},x)];
+  if(!n)return noNote();
+  return[h("p",{class:"tag"},[FAME[n.fame],n.year].filter(Boolean).join(", ")),
+    sec("배경",n.background),sec("얼마나 유명한가요",n.famous),sec("어떤 의미가 있나요",n.meaning),
+    sec("그때의 사회",n.society||d.eras[w.id.split("-")[0]]),sec("이렇게 들어 보세요",n.listen)];
+}
+function tellWork(w){
+  const c=composerOf(w);
+  tell(w.title,[c&&c.name,w.subtitle].filter(Boolean).join(", "),d=>[workBody(d,w)]);
+}
+/* 악장이나 부분이 있는 연주는 그 부분의 설명을, 없으면 작품 설명을 보여 준다 */
+function tellClip(w,v){
+  const c=composerOf(w),by=v.performer&&"연주: "+v.performer;
+  if(!v.part)return tell(w.title,[c&&c.name,by].filter(Boolean).join(", "),d=>[workBody(d,w)]);
+  tell(v.part,[c&&c.name,w.title,by].filter(Boolean).join(", "),d=>{
+    const n=d.works[w.id],own=partNote(n,v.part),t=terms(v.part);
+    return[[own?h("p",{class:"lead"},own):n?h("p",{class:"lead"},"이 부분만의 설명은 아직 없어요. 작품 설명을 봐 주세요."):noNote(),
+      t.length>0&&h("dl",{},t.map(([,k,say])=>h("div",{},h("dt",{},k),h("dd",{},say))))],
+      n&&h("button",{type:"button",class:"main",onclick:()=>tellWork(w)},"작품 전체 설명")];
+  });
 }
 
 /* ---------- 고치기 창 ---------- */
@@ -8682,7 +8746,7 @@ $("bSave").onclick=openSave;
 /* 목록으로 돌아오면 보던 자리로 */
 const seen={};takeLink();let here=location.hash;
 addEventListener("scroll",()=>{if(location.hash===here)seen[here]=scrollY},{passive:true});
-addEventListener("hashchange",e=>{sorting=false;takeLink();if(secret()&&route().quiz!=="play")stop();here=location.hash;const back=(new URL(e.oldURL).hash||"#/").startsWith((here||"#/").replace(/\/?$/,"/"));const y=back&&seen[here]||0;render();scrollTo(0,y)});
+addEventListener("hashchange",e=>{sorting=false;if($("dlg").open&&$("dlg").querySelector(".tell"))closeDlg();takeLink();if(secret()&&route().quiz!=="play")stop();here=location.hash;const back=(new URL(e.oldURL).hash||"#/").startsWith((here||"#/").replace(/\/?$/,"/"));const y=back&&seen[here]||0;render();scrollTo(0,y)});
 addEventListener("storage",e=>{if(e.key==="classical.favs"&&e.newValue){if(mergeFavs({}))render()}
   if(e.key==="classical.bank"&&e.newValue&&mergeBank({}))render();
   if(e.key==="classical.order"&&e.newValue&&takeOrder(readOrder()))render();
