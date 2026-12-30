@@ -174,7 +174,8 @@ body{padding-bottom:var(--dock,0px)}
 .seek{display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums}
 .seek input{flex:1 1 0;min-width:0;height:44px;margin:0;accent-color:var(--accent);cursor:pointer}
 .vol span:first-child{font-size:14px;font-weight:600}
-.vol span:last-child{min-width:3em;text-align:right}
+.vol .soft{min-width:3em;text-align:right}
+.vol button{padding:2px 10px;font-size:14px}
 .ctl{display:flex;flex-wrap:wrap;gap:6px}
 .ctl button,.ctl .btn{padding:6px 12px;font-size:15px}
 .ctl [aria-pressed=true]{background:var(--tint);border-color:var(--accent);color:var(--accent);font-weight:600}
@@ -8953,13 +8954,20 @@ function unmount(){
 /* 영상마다 맞춰 둔 소리 크기(10~100)를 이 기기에 기억한다. 유튜브는 원래보다 줄이는 것만 할 수 있다.
    want: 재생기에 부탁한 크기, held: 재생기가 그대로 따랐는지, waits: 따르지 않은 채 재생된 횟수(tick마다 1) */
 const vol={want:100,held:false,waits:0};
-const volOf=id=>{const n=(LS.get("vol")||{})[id];return Number.isFinite(n)?Math.min(100,Math.max(10,n)):100};
+/* LOUD: 유튜브가 적어 둔 영상별 소리 크기(데시벨, 2026-12-30에 읽음). 0보다 큰 것은 유튜브가 0으로 낮춰 튼다.
+   손대지 않은 영상은 모두 EVEN 크기로 들리게 줄인다. EVEN보다 작은 영상은 키울 수 없어 100% 그대로 둔다.
+   값이 없는 영상은 가운데쯤인 -6으로 여긴다 */
+const EVEN=-10,LOUD={"0-czNkyPQDA":-7.2,"0KBAy7M2w74":-6.4,"0LrYPof8Law":-0.5,"0yVnPi-UrW4":-4.9,"1AtOPiG5jyk":-6.9,"1prweT95Mo0":-2.7,"1wTEylWQfcM":-3.1,"2-QV_I-xseA":-6.4,"2tVmjN1y0Ek":0,"4EiaJb4J-18":-9.6,"4T36hGccuvE":-6.5,"5Npa3G98Xlo":-0.5,"7_WWz2DSnT8":-5.1,"8SWap6pTyWg":-9.6,"9BQK9DwhZtQ":-15.1,"9jCxdjcXuGE":1.6,"9rJoB7y6Ncs":-11.1,"BBlYjZM4xsk":-5.9,"BuRMN-FSTa0":-0.3,"CM0W98t9KSU":-11.5,"D2fwllex39o":-0.6,"DD6HeCQrAoo":-10.4,"Dp2SJN4UiE4":-8.7,"DvenFtOB4-s":-4,"DxNXyoQ38tE":-3.5,"DyTpy8IzUrs":-1.2,"E2j-frfK-yg":-5.7,"ERV8gVfdDjw":-4.9,"FVKb3DwPFA8":-8.9,"FZ651tNXp0Y":-10.2,"GPfgGGJbggI":-8,"GXjhc8EbY4I":-5.6,"GZqDbg7arV0":-6.1,"GiEIe0ClGIM":-9.3,"GsYz7l0i0eY":-11.4,"H4fvGF9WLZA":2.3,"HljSXSm6v9M":-8.9,"Hn0IS-vlwCI":-7.9,"Ic8gqPgO57c":1.6,"Idb4IDuIxjI":-3.6,"IsBbNHAHQF4":-13.5,"ItSJ_woWnmk":-2.4,"JHW857NQ8vc":-0.5,"JS9hS-PW8Rg":-3.8,"JVp_IpNZE0I":-5.3,"Kjx-AxpZUxQ":-2.3,"KyIgrmJzTlA":-7.4,"LxokaoE9qK8":-6.3,"MGdxK4JpYO4":-7.4,"MHFuaaGpGKQ":-7.9,"MHYribQS-Ew":1.7,"MK79MKfNG5U":-1.5,"Nzo3atXtm54":-6.5,"OSVSlddJMn8":-1.7,"PbGWTCXhBtA":-3,"Q3X5ZpLNILI":-11.9,"RKcAAA1O2sc":-1.7,"Rb0UmrCXxVA":-2.9,"SCBlfDF1F_4":-9.8,"T8dt3bwVKaE":-1,"TMGrBzkbvPk":-5.7,"TkF8MnDzPCY":-8.2,"UJgdmDQAhRQ":-8.7,"Uikwm6PLEvc":-4.1,"UqoQ1CZLox0":-9.2,"UyftAxRQ6zA":-9.8,"VGXM76s43PI":-9.7,"VmFmAvwO1pE":-5.8,"W5jCAelYsR0":-4.7,"Ws4QlQklqR8":-10.4,"XybMQdOJh4U":-15.3,"YGRO05WcNDk":-9.5,"_75hls6lluI":-1.7,"_9RT2nHD6CQ":-4.1,"b5vBJHhAlfk":-4.6,"bwl0G7wJNNA":-1.4,"cyDUuEXK1KY":-8.2,"dRjenG2p72A":-5.8,"f9C3_y0wnQY":-5.9,"fF9zI33Oass":-9.3,"fW630zFA93Y":-7.3,"fZrm9h3JRGs":-10,"fjAsT-5D0fw":-9.4,"fuPrcnpIRx8":-4.7,"jOofzffyDSA":-2,"jSAihapttP4":-2.4,"k5Hr-uiDyP8":-5.3,"kh0N1chVlZE":-13,"kmsHL_nF5GQ":-17,"l4j9gqzYOoU":-5.9,"lhW_tRmpLFs":-1.7,"mGQLXRTl3Z0":-5.9,"mXzN4CtcBDU":-9.5,"mv4cx3C3SZ4":-7.8,"mwOreo6zABU":-5.8,"nJSlmoXpzfM":-13.2,"oIAGYUCCDfE":-7,"oLiXNpZ-9iA":-11.1,"oc1cWDAHOPo":-6,"ojof821K41c":-3.2,"osNCjIjhRWk":-8,"p8bZ7vm4_6M":-8.6,"pCx5g4FnAXU":-18,"rOjHhS5MtvA":-2.9,"sBydUC6GhNI":-7.1,"sitydYZnu0I":-10,"tGA1v6gZj1s":-4.8,"uUV5K20xuN4":-3,"uWnKMzAedK4":-2.2,"uXfkuytttB0":-5.7,"uiw7J-0gCoQ":-1.8,"uqkX70Ba5vQ":0.1,"vvM2ftMo-BY":-5.7,"wnaP7oiu9B8":-9.9,"xP_5n772ySk":-3.8,"yt2Dmg4ebh8":-3.4,"zMq7sKePlQ0":-3.7,"zucBfXpCA6s":-3.3,"zzE-kVadtNw":-13.4};
+const autoVol=id=>Math.round(100*Math.min(1,10**((EVEN-Math.min(0,LOUD[id]??-6))/20)));
+const myVol=id=>{const n=(LS.get("vol")||{})[id];return Number.isFinite(n)?Math.min(100,Math.max(10,n)):0};
+const volOf=id=>myVol(id)||autoVol(id);
 const saveVol=(id,n)=>LS.set("vol",{...(LS.get("vol")||{}),[id]:Math.max(10,n)});
 function applyVol(){vol.want=volOf(playing.video.id);vol.held=false;vol.waits=0;if(ytOk)yt.setVolume(vol.want);showVol()}
 function showVol(){
   if(!ui)return;
   const n=Math.max(10,vol.want);
   ui.vol.value=n;ui.volText.textContent=n+"%";ui.vol.setAttribute("aria-valuetext",n+"%");
+  ui.volAuto.hidden=!myVol(playing.video.id);
   ui.volNote.hidden=vol.waits<12;
 }
 /* 유튜브 화면 안의 소리 조절로 바꾼 것도 이 영상의 크기로 기억한다. 음소거는 기억하지 않는다 */
@@ -9039,18 +9047,19 @@ function panel(){
   const note=h("p",{class:"soft small note",hidden:true},"유튜브가 보통 재생을 막아서 로그인 없는 재생기로 틀고 있어요. 프리미엄이 적용되지 않아 광고가 나올 수 있어요. ",
     b("보통 재생기로 다시",()=>play(playing.w,playing.v,{queue:playing.queue,i:playing.i,still:true})));
   const volText=h("span",{class:"soft"}),
-    volBar=h("input",{type:"range",min:10,max:100,step:5,"aria-label":"이 영상 소리 크기",oninput(){saveVol(playing.video.id,+volBar.value);applyVol()}}),
+    volBar=h("input",{type:"range",min:10,max:100,step:1,"aria-label":"이 영상 소리 크기",oninput(){saveVol(playing.video.id,+volBar.value);applyVol()}}),
+    volAuto=b("자동으로",()=>{const all=LS.get("vol")||{};delete all[playing.video.id];LS.set("vol",all);applyVol();volBar.focus()},{hidden:true,"aria-label":"이 영상 소리 자동으로 맞추기"}),
     volNote=h("p",{class:"soft small note",hidden:true},"이 기기에서는 영상 소리를 따로 줄일 수 없어요. 기기의 소리 단추로 맞춰 주세요.");
   const size=b("",()=>{LS.set("big",!LS.get("big"));sized()}),
     sized=()=>{const on=!!LS.get("big");dress();size.textContent=on?"작게":"크게"};
   const c=state.data.composers.find(c=>c.works.some(x=>x.id===w.id));
-  label();sized();ui={now,total,seek,play:playB,note,vol:volBar,volText,volNote,held:false};vol.want=volOf(v.id);vol.held=false;vol.waits=0;showVol();
+  label();sized();ui={now,total,seek,play:playB,note,vol:volBar,volText,volAuto,volNote,held:false};vol.want=volOf(v.id);vol.held=false;vol.waits=0;showVol();
   $("panel").replaceChildren(
     h("div",{class:"side-by"},
       h("div",{class:"now"},h("a",{href:c?url(c,w):"#/"},h("strong",{},[w.title,v.part].filter(Boolean).join(", ")),h("span",{class:"soft small"},[c&&c.name,v.performer].filter(Boolean).join(", ")))),
       h("div",{class:"ctl"},playB,size,playing.place!=="quiz"&&[b("이전",()=>step(-1),{disabled:near(-1)<0,"aria-label":"이전 곡"}),b("다음",()=>step(1),{disabled:near(1)<0,"aria-label":"다음 곡"}),cont],b("닫기",()=>{stop();render()},{"aria-label":"플레이창 닫기"}),
         h("a",{class:"btn",href:watch(v),target:"_blank",rel:"noopener",onclick:hush},"유튜브 ↗"))),
-    h("div",{class:"seek"},now,seek,total),h("div",{class:"seek vol"},h("span",{},"이 영상 소리"),volBar,volText),volNote,note);
+    h("div",{class:"seek"},now,seek,total),h("div",{class:"seek vol"},h("span",{},"이 영상 소리"),volBar,volText,volAuto),volNote,note);
 }
 function fail(text){
   if(secret()){quiz.list[quiz.i].err=text;return render()}
