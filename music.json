@@ -1,0 +1,8246 @@
+{
+ "version": 1,
+ "updatedAt": "2026-12-30T09:25:37.436Z",
+ "composers": [
+  {
+   "id": "monteverdi",
+   "name": "몬테베르디",
+   "fullName": "클라우디오 몬테베르디",
+   "years": "1567–1643",
+   "country": "이탈리아",
+   "works": [
+    {
+     "id": "monteverdi-orfeo",
+     "title": "오르페오",
+     "subtitle": "SV 318, 오페라",
+     "videos": [
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 0,
+       "part": "1막 토카타",
+       "performer": "리날도 알레산드리니 지휘, 콘체르토 이탈리아노",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 8077,
+       "part": "1막 ‘산을 떠나’ (Lasciate i monti)",
+       "performer": "리날도 알레산드리니 지휘, 콘체르토 이탈리아노, 세르조 포레스티, 잔루카 페라리니, 마르코 스카바차, 루카 도르돌로, 안토니오 아베테",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 4852,
+       "part": "1막 ‘하늘의 장미’ (Rosa del ciel)",
+       "performer": "리날도 알레산드리니 지휘, 콘체르토 이탈리아노, 안나 심볼리, 푸리오 자나시",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 3557,
+       "part": "2막 ‘그대는 죽고’ (Tu se' morta)",
+       "performer": "리날도 알레산드리니 지휘, 콘체르토 이탈리아노, 세르조 포레스티, 잔루카 페라리니, 마르코 스카바차, 라파엘레 조르다니, 루카 도르돌로, 안토니오 아베테",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 1704,
+       "part": "3막 ‘강력한 영이여’ (Possente spirto)",
+       "performer": "푸리오 자나시, 리날도 알레산드리니 지휘, 콘체르토 이탈리아노",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 6998,
+       "part": "5막 모레스카",
+       "performer": "리날도 알레산드리니 지휘, 콘체르토 이탈리아노",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "monteverdi-vespro",
+     "title": "성모 마리아의 저녁기도",
+     "subtitle": "SV 206",
+     "videos": [
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 1161,
+       "part": "1. 하느님, 저를 도우소서 (Domine ad adiuvandum)",
+       "performer": "리날도 알레산드리니 지휘, 콘체르토 이탈리아노",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 1296,
+       "part": "3. 나는 검으나 (Nigra sum)",
+       "performer": "푸리오 자나시, 리날도 알레산드리니 지휘, 콘체르토 이탈리아노",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 2120,
+       "part": "5. 그대는 아름답도다 (Pulchra es)",
+       "performer": "모니카 피치니니, 로베르타 인베르니치, 리날도 알레산드리니 지휘, 콘체르토 이탈리아노",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 5941,
+       "part": "8. 주께서 집을 세우지 않으시면 (Nisi Dominus)",
+       "performer": "리날도 알레산드리니 지휘, 콘체르토 이탈리아노",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 8596,
+       "part": "13. 마니피카트 1, 첫 곡",
+       "performer": "리날도 알레산드리니 지휘, 콘체르토 이탈리아노",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "monteverdi-poppea",
+     "title": "포페아의 대관",
+     "subtitle": "SV 308, 오페라",
+     "videos": [
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 905,
+       "part": "‘그대를 바라보고’ (Pur ti miro)",
+       "performer": "안네 소피 폰 오터, 산드린 피오, 레오나르도 가르시아 알라르콘 지휘, 카펠라 메디테라네아",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "monteverdi-ulisse",
+     "title": "율리시스의 귀환",
+     "subtitle": "SV 325, 오페라",
+     "videos": [
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 7056,
+       "part": "‘가련한 왕비의’ (Di misera regina)",
+       "performer": "안네 소피 폰 오터, 수산나 순드베리, 레오나르도 가르시아 알라르콘 지휘, 카펠라 메디테라네아",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "monteverdi-tormento",
+     "title": "그토록 달콤한 고통",
+     "subtitle": "Sì dolce è 'l tormento, SV 332",
+     "videos": [
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 110,
+       "part": "",
+       "performer": "안네 소피 폰 오터, 레오나르도 가르시아 알라르콘 지휘, 카펠라 메디테라네아",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "monteverdi-zefiro",
+     "title": "서풍이 돌아와",
+     "subtitle": "Zefiro torna e di soavi accenti, SV 251",
+     "videos": [
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 351,
+       "part": "",
+       "performer": "리날도 알레산드리니 지휘, 콘체르토 이탈리아노",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "monteverdi-ninfa",
+     "title": "님프의 탄식",
+     "subtitle": "Lamento della ninfa, SV 163",
+     "videos": [
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 2518,
+       "part": "",
+       "performer": "리날도 알레산드리니 지휘, 콘체르토 이탈리아노",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "monteverdi-arianna",
+     "title": "아리안나의 탄식",
+     "subtitle": "Lamento d'Arianna",
+     "videos": [
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 3198,
+       "part": "‘나를 죽게 하소서’ (Lasciatemi morire)",
+       "performer": "리날도 알레산드리니 지휘, 콘체르토 이탈리아노",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "monteverdi-combattimento",
+     "title": "탄크레디와 클로린다의 전투",
+     "subtitle": "Il combattimento di Tancredi e Clorinda",
+     "videos": [
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 7655,
+       "part": "4. ‘피하지도 막지도 않고’ (Non schivar, non parar)",
+       "performer": "리날도 알레산드리니 지휘, 콘체르토 이탈리아노",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 5296,
+       "part": "9. ‘벗이여, 그대가 이겼소’ (Amico, hai vinto)",
+       "performer": "리날도 알레산드리니 지휘, 콘체르토 이탈리아노",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "monteverdi-ingrate",
+     "title": "무정한 여인들의 춤",
+     "subtitle": "Il ballo delle ingrate",
+     "videos": [
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 2933,
+       "part": "7. 입장과 춤",
+       "performer": "리날도 알레산드리니 지휘, 콘체르토 이탈리아노",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "monteverdi-beatus-vir",
+     "title": "복 있는 사람",
+     "subtitle": "Beatus vir, ‘윤리적·영적 숲’ 중 시편 111편",
+     "videos": [
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 3703,
+       "part": "",
+       "performer": "리날도 알레산드리니 지휘, 콘체르토 이탈리아노",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "monteverdi-cantate-domino",
+     "title": "주님께 노래하라",
+     "subtitle": "Cantate Domino",
+     "videos": [
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 2385,
+       "part": "",
+       "performer": "리날도 알레산드리니 지휘, 콘체르토 이탈리아노",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "monteverdi-cruda-amarilli",
+     "title": "무정한 아마릴리",
+     "subtitle": "Cruda Amarilli, SV 94, 마드리갈 5권",
+     "videos": [
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 711,
+       "part": "",
+       "performer": "리날도 알레산드리니 지휘, 콘체르토 이탈리아노",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "monteverdi-ecco",
+     "title": "물결이 속삭이네",
+     "subtitle": "Ecco mormorar l'onde, SV 51, 마드리갈 2권",
+     "videos": [
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 1963,
+       "part": "",
+       "performer": "리날도 알레산드리니 지휘, 콘체르토 이탈리아노",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "monteverdi-chiome",
+     "title": "금빛 머리칼",
+     "subtitle": "Chiome d'oro, SV 143, 마드리갈 7권",
+     "videos": [
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 1495,
+       "part": "",
+       "performer": "리날도 알레산드리니 지휘, 콘체르토 이탈리아노",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "monteverdi-damigella",
+     "title": "어여쁜 아가씨",
+     "subtitle": "Damigella tutta bella, SV 235",
+     "videos": [
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 568,
+       "part": "",
+       "performer": "리날도 알레산드리니 지휘, 콘체르토 이탈리아노",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "monteverdi-giovinetta",
+     "title": "나는 어린 소녀",
+     "subtitle": "Io mi son giovinetta",
+     "videos": [
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 2799,
+       "part": "",
+       "performer": "리날도 알레산드리니 지휘, 콘체르토 이탈리아노",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "monteverdi-morire",
+     "title": "그래요, 나 죽고 싶어라",
+     "subtitle": "Sì, ch'io vorrei morire",
+     "videos": [
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 3310,
+       "part": "",
+       "performer": "리날도 알레산드리니 지휘, 콘체르토 이탈리아노",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "monteverdi-usignolo",
+     "title": "감미로운 밤꾀꼬리",
+     "subtitle": "Dolcissimo uscignolo",
+     "videos": [
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 4170,
+       "part": "",
+       "performer": "리날도 알레산드리니 지휘, 콘체르토 이탈리아노",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "monteverdi-altri-canti",
+     "title": "다른 이는 마르스를 노래하라",
+     "subtitle": "Altri canti di Marte",
+     "videos": [
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 4389,
+       "part": "1부",
+       "performer": "리날도 알레산드리니 지휘, 콘체르토 이탈리아노",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "monteverdi-sfogava",
+     "title": "별들에게 하소연하네",
+     "subtitle": "Sfogava con le stelle",
+     "videos": [
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 4644,
+       "part": "",
+       "performer": "리날도 알레산드리니 지휘, 콘체르토 이탈리아노",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "monteverdi-ah-dolente",
+     "title": "아, 괴로운 이별",
+     "subtitle": "Ah dolente partita",
+     "videos": [
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 5085,
+       "part": "",
+       "performer": "리날도 알레산드리니 지휘, 콘체르토 이탈리아노",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "monteverdi-augelletto",
+     "title": "노래하는 어여쁜 작은 새",
+     "subtitle": "Vago augelletto che cantando vai",
+     "videos": [
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 5411,
+       "part": "",
+       "performer": "리날도 알레산드리니 지휘, 콘체르토 이탈리아노",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "monteverdi-hor-chel",
+     "title": "하늘과 땅과 바람이 잠잠한 지금",
+     "subtitle": "Hor che 'l ciel e la terra",
+     "videos": [
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 8246,
+       "part": "",
+       "performer": "리날도 알레산드리니 지휘, 콘체르토 이탈리아노",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "monteverdi-ardo",
+     "title": "나는 타오르네",
+     "subtitle": "Ardo, avvampo, mi struggo",
+     "videos": [
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 8660,
+       "part": "",
+       "performer": "리날도 알레산드리니 지휘, 콘체르토 이탈리아노",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "monteverdi-interrotte",
+     "title": "깨어진 희망",
+     "subtitle": "Interrotte speranze",
+     "videos": [
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 5751,
+       "part": "",
+       "performer": "루카 피안카, 로베르타 인베르니치, 소니아 프리나, 앙상블 클라우디아나",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "monteverdi-vorrei",
+     "title": "그대에게 입맞추고 싶어라",
+     "subtitle": "Vorrei baciarti",
+     "videos": [
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 6222,
+       "part": "",
+       "performer": "루카 피안카, 로베르타 인베르니치, 소니아 프리나, 앙상블 클라우디아나",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "monteverdi-angioletta",
+     "title": "어여쁜 천사가 노래할 때",
+     "subtitle": "Mentre vaga angioletta",
+     "videos": [
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 6457,
+       "part": "",
+       "performer": "루카 피안카, 로베르타 인베르니치, 소니아 프리나, 앙상블 클라우디아나",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "monteverdi-ohime",
+     "title": "아, 내 사랑은 어디에",
+     "subtitle": "Ohimè, dov'è il mio ben",
+     "videos": [
+      {
+       "id": "UyftAxRQ6zA",
+       "start": 7774,
+       "part": "",
+       "performer": "루카 피안카, 로베르타 인베르니치, 소니아 프리나, 앙상블 클라우디아나",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pachelbel",
+   "name": "파헬벨",
+   "fullName": "요한 파헬벨",
+   "years": "1653–1706",
+   "country": "독일",
+   "works": [
+    {
+     "id": "pachelbel-canon",
+     "title": "캐논",
+     "subtitle": "라장조",
+     "videos": [
+      {
+       "id": "T8dt3bwVKaE",
+       "start": 1322,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "albinoni",
+   "name": "알비노니",
+   "fullName": "토마소 알비노니",
+   "years": "1671–1751",
+   "country": "이탈리아",
+   "works": [
+    {
+     "id": "albinoni-adagio",
+     "title": "아다지오",
+     "subtitle": "사단조",
+     "videos": [
+      {
+       "id": "T8dt3bwVKaE",
+       "start": 0,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bach",
+   "name": "바흐",
+   "fullName": "요한 제바스티안 바흐",
+   "years": "1685–1750",
+   "country": "독일",
+   "works": [
+    {
+     "id": "bach-air",
+     "title": "G선상의 아리아",
+     "subtitle": "관현악 모음곡 3번 BWV 1068",
+     "videos": [
+      {
+       "id": "b5vBJHhAlfk",
+       "start": 0,
+       "part": "",
+       "performer": "보이시스 오브 뮤직 (Voices of Music)",
+       "title": "Bach, Air (On the G-string, BWV 1068, Voices of Music)",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "8SWap6pTyWg",
+       "start": 0,
+       "part": "",
+       "performer": "사라 장 (바이올린)",
+       "title": "Sarah Chang - Air on the G string",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "E2j-frfK-yg",
+       "start": 0,
+       "part": "",
+       "performer": "RFCM 심포니 오케스트라",
+       "title": "Bach, Air (\"on the G string\", string orchestra)",
+       "note": "관현악 연주",
+       "embed": true
+      },
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 257,
+       "part": "",
+       "performer": "메타모르포제 현악 오케스트라, 파벨 류보무드로프",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "DyTpy8IzUrs",
+       "start": 2611,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "힐링클래식",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "T8dt3bwVKaE",
+       "start": 983,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "bach-cello1",
+     "title": "무반주 첼로 모음곡 1번",
+     "subtitle": "BWV 1007",
+     "videos": [
+      {
+       "id": "mGQLXRTl3Z0",
+       "start": 0,
+       "part": "",
+       "performer": "미샤 마이스키 (첼로)",
+       "title": "Mischa Maisky plays Bach Cello Suite No.1 in G (full)",
+       "note": "전곡",
+       "embed": true
+      },
+      {
+       "id": "xP_5n772ySk",
+       "start": 0,
+       "part": "",
+       "performer": "파블로 카살스 (첼로)",
+       "title": "Bach Cello Suite No.1 in G major, BWV 1007(Pablo Casals 1938)",
+       "note": "1938년 녹음",
+       "embed": true
+      },
+      {
+       "id": "1prweT95Mo0",
+       "start": 0,
+       "part": "",
+       "performer": "요요 마 (첼로)",
+       "title": "Yo-Yo Ma - Bach: Cello Suite No. 1 in G Major, Prélude (Official Video)",
+       "note": "프렐류드만",
+       "embed": true
+      },
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 890,
+       "part": "1. 프렐류드",
+       "performer": "마시밀리아노 마르티넬리 (첼로)",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 1070,
+       "part": "2. 알르망드",
+       "performer": "마시밀리아노 마르티넬리 (첼로)",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 1326,
+       "part": "3. 쿠랑트",
+       "performer": "마시밀리아노 마르티넬리 (첼로)",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 1480,
+       "part": "4. 사라반드",
+       "performer": "마시밀리아노 마르티넬리 (첼로)",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 1660,
+       "part": "5. 미뉴에트 1·2",
+       "performer": "마시밀리아노 마르티넬리 (첼로)",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 1843,
+       "part": "6. 지그",
+       "performer": "마시밀리아노 마르티넬리 (첼로)",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "bach-goldberg",
+     "title": "골드베르크 변주곡",
+     "subtitle": "BWV 988",
+     "videos": [
+      {
+       "id": "1AtOPiG5jyk",
+       "start": 0,
+       "part": "",
+       "performer": "장 롱도 (하프시코드), 네덜란드 바흐 협회",
+       "title": "Bach - Aria mit 30 Veränderungen 'Goldberg Variations' BWV 988 - Rondeau | Netherlands Bach Society",
+       "note": "하프시코드 연주",
+       "embed": true
+      },
+      {
+       "id": "5Npa3G98Xlo",
+       "start": 0,
+       "part": "",
+       "performer": "글렌 굴드 (피아노)",
+       "title": "Bach by Glenn Gould - Goldberg Variations BWV 988 (Studio 1955 & Live 1959 NEW MASTERING 2021)",
+       "note": "1955년 녹음과 1959년 실황",
+       "embed": true
+      },
+      {
+       "id": "MHFuaaGpGKQ",
+       "start": 0,
+       "part": "",
+       "performer": "안드라스 시프 (피아노)",
+       "title": "Bach: Goldberg Variations - András Schiff (2017)",
+       "note": "2017년",
+       "embed": true
+      },
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 9683,
+       "part": "아리아",
+       "performer": "안드레아 칸투 (피아노)",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 9996,
+       "part": "변주 9",
+       "performer": "안드레아 칸투 (피아노)",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 10111,
+       "part": "변주 12",
+       "performer": "안드레아 칸투 (피아노)",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 10299,
+       "part": "변주 13",
+       "performer": "안드레아 칸투 (피아노)",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 10573,
+       "part": "변주 23",
+       "performer": "안드레아 칸투 (피아노)",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 10712,
+       "part": "변주 24",
+       "performer": "안드레아 칸투 (피아노)",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 10949,
+       "part": "변주 25",
+       "performer": "안드레아 칸투 (피아노)",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "bach-jesu",
+     "title": "예수, 인간 소망의 기쁨",
+     "subtitle": "칸타타 BWV 147",
+     "videos": [
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 0,
+       "part": "",
+       "performer": "메타모르포제 현악 오케스트라, 파벨 류보무드로프",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "bach-ave-maria",
+     "title": "아베 마리아 (바흐·구노)",
+     "subtitle": "평균율 1권 1번 전주곡에 구노가 선율을 붙인 곡",
+     "videos": [
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 606,
+       "part": "",
+       "performer": "메타모르포제 현악 오케스트라, 파벨 류보무드로프",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "bach-arioso",
+     "title": "아리오소",
+     "subtitle": "칸타타 BWV 156, 첼로 2대 편곡",
+     "videos": [
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 1948,
+       "part": "",
+       "performer": "Mr & Mrs Cello 편곡 (첼로 2대)",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "bach-suite2",
+     "title": "관현악 모음곡 2번",
+     "subtitle": "BWV 1067",
+     "videos": [
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 2309,
+       "part": "1. 서곡",
+       "performer": "주세페 란체타 지휘, 피렌체 실내 오케스트라, 안드레아스 블라우 (플루트)",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 2771,
+       "part": "2. 론도",
+       "performer": "주세페 란체타 지휘, 피렌체 실내 오케스트라, 안드레아스 블라우 (플루트)",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 2860,
+       "part": "3. 사라반드",
+       "performer": "주세페 란체타 지휘, 피렌체 실내 오케스트라, 안드레아스 블라우 (플루트)",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 3038,
+       "part": "4. 부레",
+       "performer": "주세페 란체타 지휘, 피렌체 실내 오케스트라, 안드레아스 블라우 (플루트)",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 3157,
+       "part": "5. 폴로네즈와 두블",
+       "performer": "주세페 란체타 지휘, 피렌체 실내 오케스트라, 안드레아스 블라우 (플루트)",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 3363,
+       "part": "6. 미뉴에트",
+       "performer": "주세페 란체타 지휘, 피렌체 실내 오케스트라, 안드레아스 블라우 (플루트)",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 3437,
+       "part": "7. 바디네리",
+       "performer": "주세페 란체타 지휘, 피렌체 실내 오케스트라, 안드레아스 블라우 (플루트)",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "bach-kc1",
+     "title": "건반 협주곡 1번",
+     "subtitle": "BWV 1052",
+     "videos": [
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 3516,
+       "part": "1악장 알레그로",
+       "performer": "메타모르포제 현악 오케스트라, 파벨 류보무드로프, 스타니슬라프 솔로비예프",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "bach-kc2",
+     "title": "건반 협주곡 2번",
+     "subtitle": "BWV 1053",
+     "videos": [
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 4024,
+       "part": "1악장",
+       "performer": "메타모르포제 현악 오케스트라, 파벨 류보무드로프, 스타니슬라프 솔로비예프",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "bach-brandenburg5",
+     "title": "브란덴부르크 협주곡 5번",
+     "subtitle": "BWV 1050",
+     "videos": [
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 4501,
+       "part": "1악장 알레그로",
+       "performer": "주세페 란체타 지휘, 피렌체 실내 오케스트라",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 5142,
+       "part": "2악장 아페투오소",
+       "performer": "주세페 란체타 지휘, 피렌체 실내 오케스트라",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 5480,
+       "part": "3악장 알레그로",
+       "performer": "주세페 란체타 지휘, 피렌체 실내 오케스트라",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "bach-brandenburg4",
+     "title": "브란덴부르크 협주곡 4번",
+     "subtitle": "BWV 1049",
+     "videos": [
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 5810,
+       "part": "1악장 알레그로",
+       "performer": "주세페 란체타 지휘, 피렌체 실내 오케스트라",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 6242,
+       "part": "2악장 안단테",
+       "performer": "주세페 란체타 지휘, 피렌체 실내 오케스트라",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 6462,
+       "part": "3악장 프레스토",
+       "performer": "주세페 란체타 지휘, 피렌체 실내 오케스트라",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "bach-brandenburg3",
+     "title": "브란덴부르크 협주곡 3번",
+     "subtitle": "BWV 1048",
+     "videos": [
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 6766,
+       "part": "1악장",
+       "performer": "주세페 란체타 지휘, 피렌체 실내 오케스트라",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 7124,
+       "part": "2악장 아다지오",
+       "performer": "주세페 란체타 지휘, 피렌체 실내 오케스트라",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 7150,
+       "part": "3악장 알레그로",
+       "performer": "주세페 란체타 지휘, 피렌체 실내 오케스트라",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "bach-french5",
+     "title": "프랑스 모음곡 5번",
+     "subtitle": "BWV 816",
+     "videos": [
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 7437,
+       "part": "1. 알르망드",
+       "performer": "바딤 차이모비치 (피아노)",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 7627,
+       "part": "2. 쿠랑트",
+       "performer": "바딤 차이모비치 (피아노)",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 7737,
+       "part": "3. 사라반드",
+       "performer": "바딤 차이모비치 (피아노)",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 8077,
+       "part": "4. 가보트",
+       "performer": "바딤 차이모비치 (피아노)",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 8153,
+       "part": "5. 부레",
+       "performer": "바딤 차이모비치 (피아노)",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 8243,
+       "part": "6. 루르",
+       "performer": "바딤 차이모비치 (피아노)",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 8388,
+       "part": "7. 지그",
+       "performer": "바딤 차이모비치 (피아노)",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "bach-marcello",
+     "title": "협주곡 라단조 (마르첼로 원곡)",
+     "subtitle": "BWV 974",
+     "videos": [
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 8612,
+       "part": "1악장",
+       "performer": "바딤 차이모비치 (피아노)",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 8793,
+       "part": "2악장 아다지오",
+       "performer": "바딤 차이모비치 (피아노)",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 9080,
+       "part": "3악장 프레스토",
+       "performer": "바딤 차이모비치 (피아노)",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "bach-french3",
+     "title": "프랑스 모음곡 3번",
+     "subtitle": "BWV 814",
+     "videos": [
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 9254,
+       "part": "1. 알르망드",
+       "performer": "바딤 차이모비치 (피아노)",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 9439,
+       "part": "3. 사라반드",
+       "performer": "바딤 차이모비치 (피아노)",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "bach-prelude-siloti",
+     "title": "전주곡 마단조 (질로티 편곡)",
+     "subtitle": "평균율 1권 BWV 855",
+     "videos": [
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 11399,
+       "part": "",
+       "performer": "바딤 차이모비치 (피아노)",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "bach-ich-ruf",
+     "title": "주 예수 그리스도여, 당신을 부르나이다",
+     "subtitle": "코랄 전주곡 BWV 639, 부소니 편곡",
+     "videos": [
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 11663,
+       "part": "",
+       "performer": "바딤 차이모비치 (피아노)",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "bach-nun-komm",
+     "title": "오소서, 이방인의 구세주여",
+     "subtitle": "코랄 전주곡 BWV 659, 부소니 편곡",
+     "videos": [
+      {
+       "id": "tGA1v6gZj1s",
+       "start": 11870,
+       "part": "",
+       "performer": "바딤 차이모비치 (피아노)",
+       "title": "50 Best of Bach",
+       "note": "",
+       "embed": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vivaldi",
+   "name": "비발디",
+   "fullName": "안토니오 비발디",
+   "years": "1678–1741",
+   "country": "이탈리아",
+   "works": [
+    {
+     "id": "vivaldi-seasons",
+     "title": "사계",
+     "subtitle": "바이올린 협주곡 Op. 8, 1~4번",
+     "videos": [
+      {
+       "id": "zzE-kVadtNw",
+       "start": 0,
+       "part": "",
+       "performer": "재닌 얀센 (바이올린), 국제 실내악 페스티벌",
+       "title": "Vivaldi: Four Seasons/Quattro Stagioni - Janine Jansen - Internationaal Kamermuziek Festival",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "KyIgrmJzTlA",
+       "start": 0,
+       "part": "",
+       "performer": "나이절 케네디 (바이올린), 잉글리시 체임버 오케스트라",
+       "title": "Antonio Vivaldi - The Four Seasons - Nigel Kennedy, English Chamber Orchestra (1989) [Complete CD]",
+       "note": "1989년 음반 전곡",
+       "embed": true
+      },
+      {
+       "id": "MGdxK4JpYO4",
+       "start": 0,
+       "part": "",
+       "performer": "에바 레온 (바이올린)",
+       "title": "Vivaldi The Four Seasons op. 8 (complete) Eva León, violin",
+       "note": "전곡",
+       "embed": true
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 0,
+       "part": "봄 1악장 알레그로",
+       "performer": "연주자 확인 안 됨 (Halidon Music 영상)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 191,
+       "part": "봄 2악장 라르고",
+       "performer": "연주자 확인 안 됨 (Halidon Music 영상)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 343,
+       "part": "봄 3악장 알레그로 파스토랄레",
+       "performer": "연주자 확인 안 됨 (Halidon Music 영상)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 6497,
+       "part": "여름 1악장 알레그로 논 몰토",
+       "performer": "연주자 확인 안 됨 (Halidon Music 영상)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 6804,
+       "part": "여름 2악장 아다지오",
+       "performer": "연주자 확인 안 됨 (Halidon Music 영상)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 6964,
+       "part": "여름 3악장 프레스토 (폭풍)",
+       "performer": "연주자 확인 안 됨 (Halidon Music 영상)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 2726,
+       "part": "가을 1악장 알레그로",
+       "performer": "연주자 확인 안 됨 (Halidon Music 영상)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 3025,
+       "part": "가을 2악장 아다지오 몰토",
+       "performer": "연주자 확인 안 됨 (Halidon Music 영상)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 3217,
+       "part": "가을 3악장 알레그로",
+       "performer": "연주자 확인 안 됨 (Halidon Music 영상)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 7135,
+       "part": "겨울 1악장 알레그로 논 몰토",
+       "performer": "연주자 확인 안 됨 (Halidon Music 영상)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 7323,
+       "part": "겨울 2악장 라르고",
+       "performer": "연주자 확인 안 됨 (Halidon Music 영상)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 7452,
+       "part": "겨울 3악장 알레그로",
+       "performer": "연주자 확인 안 됨 (Halidon Music 영상)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "T8dt3bwVKaE",
+       "start": 455,
+       "part": "겨울",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "vivaldi-rv150",
+     "title": "현을 위한 협주곡 RV 150",
+     "subtitle": "사장조",
+     "videos": [
+      {
+       "id": "JHW857NQ8vc",
+       "start": 590,
+       "part": "1악장 알레그로",
+       "performer": "이탈리아 필하모닉 오케스트라, 알레산드로 아리고니",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 702,
+       "part": "2악장 라르고",
+       "performer": "이탈리아 필하모닉 오케스트라, 알레산드로 아리고니",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 841,
+       "part": "3악장 알레그로",
+       "performer": "이탈리아 필하모닉 오케스트라, 알레산드로 아리고니",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "vivaldi-rv151",
+     "title": "현을 위한 협주곡 ‘알라 루스티카’",
+     "subtitle": "사장조 RV 151 (전원풍)",
+     "videos": [
+      {
+       "id": "JHW857NQ8vc",
+       "start": 972,
+       "part": "1악장 프레스토",
+       "performer": "연주자 확인 안 됨 (Halidon Music 영상)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 1068,
+       "part": "2악장 아다지오",
+       "performer": "연주자 확인 안 됨 (Halidon Music 영상)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 1163,
+       "part": "3악장 알레그로",
+       "performer": "연주자 확인 안 됨 (Halidon Music 영상)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "vivaldi-rv160",
+     "title": "현을 위한 협주곡 RV 160",
+     "subtitle": "가장조",
+     "videos": [
+      {
+       "id": "JHW857NQ8vc",
+       "start": 1319,
+       "part": "1악장 알레그로",
+       "performer": "이탈리아 필하모닉 오케스트라, 알레산드로 아리고니",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 1456,
+       "part": "2악장 안단테",
+       "performer": "이탈리아 필하모닉 오케스트라, 알레산드로 아리고니",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 1583,
+       "part": "3악장 알레그로",
+       "performer": "이탈리아 필하모닉 오케스트라, 알레산드로 아리고니",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "vivaldi-rv158",
+     "title": "현을 위한 협주곡 RV 158",
+     "subtitle": "가장조",
+     "videos": [
+      {
+       "id": "JHW857NQ8vc",
+       "start": 1712,
+       "part": "1악장 알레그로 몰토",
+       "performer": "이탈리아 필하모닉 오케스트라, 알레산드로 아리고니",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 1900,
+       "part": "2악장 안단테 몰토",
+       "performer": "이탈리아 필하모닉 오케스트라, 알레산드로 아리고니",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 2097,
+       "part": "3악장 알레그로",
+       "performer": "이탈리아 필하모닉 오케스트라, 알레산드로 아리고니",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "vivaldi-rv159",
+     "title": "현을 위한 협주곡 RV 159",
+     "subtitle": "가장조",
+     "videos": [
+      {
+       "id": "JHW857NQ8vc",
+       "start": 2327,
+       "part": "1악장 알레그로",
+       "performer": "이탈리아 필하모닉 오케스트라, 알레산드로 아리고니",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 2434,
+       "part": "2악장 아다지오",
+       "performer": "이탈리아 필하모닉 오케스트라, 알레산드로 아리고니",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 2516,
+       "part": "3악장 알레그로",
+       "performer": "이탈리아 필하모닉 오케스트라, 알레산드로 아리고니",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "vivaldi-rv433",
+     "title": "플루트 협주곡 ‘바다의 폭풍’",
+     "subtitle": "바장조 RV 433",
+     "videos": [
+      {
+       "id": "JHW857NQ8vc",
+       "start": 3413,
+       "part": "1악장 알레그로",
+       "performer": "이탈리아 필하모닉 오케스트라, 알레산드로 아리고니, 알레산드로 몰리나로 (플루트)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 3601,
+       "part": "2악장 라르고",
+       "performer": "이탈리아 필하모닉 오케스트라, 알레산드로 아리고니, 알레산드로 몰리나로 (플루트)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 3743,
+       "part": "3악장 프레스토",
+       "performer": "이탈리아 필하모닉 오케스트라, 알레산드로 아리고니, 알레산드로 몰리나로 (플루트)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "vivaldi-rv428",
+     "title": "플루트 협주곡 ‘홍방울새’",
+     "subtitle": "라장조 RV 428",
+     "videos": [
+      {
+       "id": "JHW857NQ8vc",
+       "start": 3877,
+       "part": "1악장 알레그로",
+       "performer": "이탈리아 필하모닉 오케스트라, 알레산드로 아리고니, 알레산드로 몰리나로 (플루트)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 4092,
+       "part": "2악장 칸타빌레",
+       "performer": "이탈리아 필하모닉 오케스트라, 알레산드로 아리고니, 알레산드로 몰리나로 (플루트)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 4275,
+       "part": "3악장 알레그로",
+       "performer": "이탈리아 필하모닉 오케스트라, 알레산드로 아리고니, 알레산드로 몰리나로 (플루트)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "vivaldi-rv435",
+     "title": "플루트 협주곡 RV 435",
+     "subtitle": "사장조",
+     "videos": [
+      {
+       "id": "JHW857NQ8vc",
+       "start": 4443,
+       "part": "1악장 알레그로",
+       "performer": "이탈리아 필하모닉 오케스트라, 알레산드로 아리고니, 알레산드로 몰리나로 (플루트)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 4599,
+       "part": "2악장 라르고",
+       "performer": "이탈리아 필하모닉 오케스트라, 알레산드로 아리고니, 알레산드로 몰리나로 (플루트)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 4752,
+       "part": "3악장 알레그로",
+       "performer": "이탈리아 필하모닉 오케스트라, 알레산드로 아리고니, 알레산드로 몰리나로 (플루트)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "vivaldi-rv434",
+     "title": "플루트 협주곡 RV 434",
+     "subtitle": "바장조",
+     "videos": [
+      {
+       "id": "JHW857NQ8vc",
+       "start": 4881,
+       "part": "1악장 알레그로 마 논 탄토",
+       "performer": "이탈리아 필하모닉 오케스트라, 알레산드로 아리고니, 알레산드로 몰리나로 (플루트)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 5101,
+       "part": "2악장 라르고 에 칸타빌레",
+       "performer": "이탈리아 필하모닉 오케스트라, 알레산드로 아리고니, 알레산드로 몰리나로 (플루트)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 5286,
+       "part": "3악장 알레그로",
+       "performer": "이탈리아 필하모닉 오케스트라, 알레산드로 아리고니, 알레산드로 몰리나로 (플루트)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "vivaldi-rv437",
+     "title": "플루트 협주곡 RV 437",
+     "subtitle": "사장조",
+     "videos": [
+      {
+       "id": "JHW857NQ8vc",
+       "start": 5383,
+       "part": "1악장 알레그로",
+       "performer": "이탈리아 필하모닉 오케스트라, 알레산드로 아리고니, 알레산드로 몰리나로 (플루트)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 5616,
+       "part": "2악장 라르고",
+       "performer": "이탈리아 필하모닉 오케스트라, 알레산드로 아리고니, 알레산드로 몰리나로 (플루트)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 5731,
+       "part": "3악장 알레그로",
+       "performer": "이탈리아 필하모닉 오케스트라, 알레산드로 아리고니, 알레산드로 몰리나로 (플루트)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "vivaldi-rv439",
+     "title": "플루트 협주곡 ‘밤’",
+     "subtitle": "사단조 RV 439 (라 노테)",
+     "videos": [
+      {
+       "id": "JHW857NQ8vc",
+       "start": 5876,
+       "part": "1악장 라르고",
+       "performer": "연주자 확인 안 됨 (Halidon Music 영상)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 6053,
+       "part": "2악장 프레스토 (유령)",
+       "performer": "연주자 확인 안 됨 (Halidon Music 영상)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 6186,
+       "part": "3악장 라르고 (잠)",
+       "performer": "연주자 확인 안 됨 (Halidon Music 영상)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 6288,
+       "part": "4악장 프레스토",
+       "performer": "연주자 확인 안 됨 (Halidon Music 영상)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 6355,
+       "part": "5악장 알레그로",
+       "performer": "연주자 확인 안 됨 (Halidon Music 영상)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "vivaldi-rv169",
+     "title": "신포니아 ‘성스러운 무덤에’",
+     "subtitle": "나단조 RV 169",
+     "videos": [
+      {
+       "id": "JHW857NQ8vc",
+       "start": 7642,
+       "part": "1악장 아다지오 몰토",
+       "performer": "연주자 확인 안 됨 (Halidon Music 영상)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 7832,
+       "part": "2악장 알레그로 마 포코",
+       "performer": "연주자 확인 안 됨 (Halidon Music 영상)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "vivaldi-rv120",
+     "title": "현을 위한 협주곡 RV 120",
+     "subtitle": "다단조",
+     "videos": [
+      {
+       "id": "JHW857NQ8vc",
+       "start": 8039,
+       "part": "1악장 알레그로 논 몰토",
+       "performer": "연주자 확인 안 됨 (Halidon Music 영상)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 8209,
+       "part": "2악장 라르고",
+       "performer": "연주자 확인 안 됨 (Halidon Music 영상)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 8329,
+       "part": "3악장 알레그로",
+       "performer": "연주자 확인 안 됨 (Halidon Music 영상)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "vivaldi-rv129",
+     "title": "현을 위한 협주곡 ‘마드리갈레스코’",
+     "subtitle": "라단조 RV 129 (마드리갈풍)",
+     "videos": [
+      {
+       "id": "JHW857NQ8vc",
+       "start": 8477,
+       "part": "1악장 아다지오, 알레그로",
+       "performer": "연주자 확인 안 됨 (Halidon Music 영상)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 8692,
+       "part": "2악장 아다지오",
+       "performer": "연주자 확인 안 됨 (Halidon Music 영상)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "JHW857NQ8vc",
+       "start": 8762,
+       "part": "3악장",
+       "performer": "연주자 확인 안 됨 (Halidon Music 영상)",
+       "title": "The Best of Vivaldi",
+       "note": "",
+       "embed": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "handel",
+   "name": "헨델",
+   "fullName": "게오르크 프리드리히 헨델",
+   "years": "1685–1759",
+   "country": "독일·영국",
+   "works": [
+    {
+     "id": "handel-messiah",
+     "title": "메시아",
+     "subtitle": "HWV 56",
+     "videos": [
+      {
+       "id": "2-QV_I-xseA",
+       "start": 0,
+       "part": "",
+       "performer": "아메리칸 바흐 솔로이스츠",
+       "title": "\"Handel's Messiah in Grace Cathedral\" (complete) • Beautiful HD • American Bach Soloists",
+       "note": "전곡, 그레이스 대성당",
+       "embed": true
+      },
+      {
+       "id": "GPfgGGJbggI",
+       "start": 0,
+       "part": "",
+       "performer": "모겐스 달 실내합창단, 계몽시대 오케스트라",
+       "title": "Handel - Messiah 2018 / Mogens Dahl Chamber Choir & Orchestra of the Age of Enlightenment",
+       "note": "2018년",
+       "embed": true
+      },
+      {
+       "id": "UJgdmDQAhRQ",
+       "start": 0,
+       "part": "",
+       "performer": "앤드루 웨일스 지휘, 로열 멜버른 필하모닉",
+       "title": "Handel's Messiah (complete) by Royal Melbourne Philharmonic, conducted by Andrew Wailes",
+       "note": "전곡",
+       "embed": true
+      }
+     ]
+    },
+    {
+     "id": "handel-water",
+     "title": "수상 음악",
+     "subtitle": "HWV 348~350",
+     "videos": [
+      {
+       "id": "Ic8gqPgO57c",
+       "start": 0,
+       "part": "",
+       "performer": "에르베 니케 지휘, 르 콩세르 스피리튀엘",
+       "title": "Handel Water Music Suites Nos 1 2 & 3 Hervé Niquet Le Concert Spirituel at BBC Proms",
+       "note": "모음곡 1~3번, BBC 프롬스 실황",
+       "embed": true
+      },
+      {
+       "id": "mwOreo6zABU",
+       "start": 0,
+       "part": "",
+       "performer": "얀 빌럼 더 프린트 지휘, 바르샤바 필하모닉",
+       "title": "G.F. Handel - Water Music (Warsaw Philharmonic Orchestra, Jan Willem de Vriend)",
+       "note": "악단 채널",
+       "embed": true
+      },
+      {
+       "id": "2tVmjN1y0Ek",
+       "start": 0,
+       "part": "",
+       "performer": "폴 쿠엔츠 오케스트라",
+       "title": "George Frideric Handel - Water Music - Orchestre Paul Kuentz",
+       "note": "",
+       "embed": true
+      }
+     ]
+    },
+    {
+     "id": "handel-ombra-mai-fu",
+     "title": "옴브라 마이 푸 (라르고)",
+     "subtitle": "오페라 ‘세르세’ HWV 40, 피아노 편곡",
+     "videos": [
+      {
+       "id": "oIAGYUCCDfE",
+       "start": 3208,
+       "part": "",
+       "performer": "해리슨 셰클러 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "handel-lascia",
+     "title": "울게 하소서",
+     "subtitle": "Lascia ch'io pianga, 모슈코프스키의 피아노 편곡",
+     "videos": [
+      {
+       "id": "oIAGYUCCDfE",
+       "start": 3073,
+       "part": "",
+       "performer": "카를로 발차레티 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "handel-hwv432",
+     "title": "건반 모음곡 7번",
+     "subtitle": "사단조, HWV 432, 6번이 ‘파사칼리아’",
+     "videos": [
+      {
+       "id": "oIAGYUCCDfE",
+       "start": 3809,
+       "part": "1. 서곡",
+       "performer": "오타비오 단토네",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "oIAGYUCCDfE",
+       "start": 4061,
+       "part": "2. 안단테",
+       "performer": "오타비오 단토네",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "oIAGYUCCDfE",
+       "start": 4266,
+       "part": "3. 알레그로",
+       "performer": "오타비오 단토네",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "oIAGYUCCDfE",
+       "start": 4407,
+       "part": "4. 사라반드",
+       "performer": "오타비오 단토네",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "oIAGYUCCDfE",
+       "start": 4628,
+       "part": "5. 지그",
+       "performer": "오타비오 단토네",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "oIAGYUCCDfE",
+       "start": 4716,
+       "part": "6. 파사칼리아",
+       "performer": "오타비오 단토네",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "oIAGYUCCDfE",
+       "start": 249,
+       "part": "6. 파사칼리아 (할보르센 편곡, 피아노)",
+       "performer": "베네데타 이아르델라 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "T8dt3bwVKaE",
+       "start": 1158,
+       "part": "6. 파사칼리아 (Widiar 편곡)",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "handel-hwv430",
+     "title": "건반 모음곡 5번",
+     "subtitle": "마장조, HWV 430, 4번이 ‘유쾌한 대장간’",
+     "videos": [
+      {
+       "id": "oIAGYUCCDfE",
+       "start": 5048,
+       "part": "1. 전주곡",
+       "performer": "오타비오 단토네",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "oIAGYUCCDfE",
+       "start": 5176,
+       "part": "2. 알르망드",
+       "performer": "오타비오 단토네",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "oIAGYUCCDfE",
+       "start": 5488,
+       "part": "3. 쿠랑트",
+       "performer": "오타비오 단토네",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "oIAGYUCCDfE",
+       "start": 5608,
+       "part": "4. 아리아와 5개 변주",
+       "performer": "오타비오 단토네",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "handel-hwv434",
+     "title": "미뉴에트 (빌헬름 켐프 편곡)",
+     "subtitle": "건반 모음곡 내림나장조 HWV 434 중 4번",
+     "videos": [
+      {
+       "id": "oIAGYUCCDfE",
+       "start": 0,
+       "part": "",
+       "performer": "바딤 차이모비치 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "handel-hwv429",
+     "title": "건반 모음곡 4번",
+     "subtitle": "마단조, HWV 429",
+     "videos": [
+      {
+       "id": "oIAGYUCCDfE",
+       "start": 1557,
+       "part": "1. 알레그로",
+       "performer": "오타비오 단토네",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "oIAGYUCCDfE",
+       "start": 1806,
+       "part": "2. 알르망드",
+       "performer": "오타비오 단토네",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "oIAGYUCCDfE",
+       "start": 1988,
+       "part": "3. 쿠랑트",
+       "performer": "오타비오 단토네",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "oIAGYUCCDfE",
+       "start": 2111,
+       "part": "4. 사라반드",
+       "performer": "오타비오 단토네",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "oIAGYUCCDfE",
+       "start": 2427,
+       "part": "5. 지그",
+       "performer": "오타비오 단토네",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "handel-hwv431",
+     "title": "건반 모음곡 6번",
+     "subtitle": "올림바단조, HWV 431",
+     "videos": [
+      {
+       "id": "oIAGYUCCDfE",
+       "start": 900,
+       "part": "1. 전주곡",
+       "performer": "다니엘라 마누사르디",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "oIAGYUCCDfE",
+       "start": 1022,
+       "part": "2. 라르고",
+       "performer": "다니엘라 마누사르디",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "oIAGYUCCDfE",
+       "start": 1169,
+       "part": "3. 푸가, 알레그로",
+       "performer": "다니엘라 마누사르디",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "oIAGYUCCDfE",
+       "start": 1355,
+       "part": "4. 지그",
+       "performer": "다니엘라 마누사르디",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "handel-hwv435",
+     "title": "샤콘 사장조",
+     "subtitle": "HWV 435, 주제와 21개 변주",
+     "videos": [
+      {
+       "id": "oIAGYUCCDfE",
+       "start": 489,
+       "part": "",
+       "performer": "오타비오 단토네",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "handel-capriccio-g",
+     "title": "카프리치오 사단조",
+     "subtitle": "",
+     "videos": [
+      {
+       "id": "oIAGYUCCDfE",
+       "start": 396,
+       "part": "",
+       "performer": "오타비오 단토네",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "handel-hwv496",
+     "title": "카프리치오 (레슨) 가단조",
+     "subtitle": "HWV 496",
+     "videos": [
+      {
+       "id": "oIAGYUCCDfE",
+       "start": 3482,
+       "part": "",
+       "performer": "오타비오 단토네",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "handel-hwv609",
+     "title": "푸가 가단조",
+     "subtitle": "HWV 609",
+     "videos": [
+      {
+       "id": "oIAGYUCCDfE",
+       "start": 2526,
+       "part": "",
+       "performer": "오타비오 단토네",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "handel-hwv606",
+     "title": "푸가 사장조",
+     "subtitle": "HWV 606",
+     "videos": [
+      {
+       "id": "oIAGYUCCDfE",
+       "start": 3597,
+       "part": "",
+       "performer": "오타비오 단토네",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "handel-hwv467",
+     "title": "에어 사단조",
+     "subtitle": "HWV 467",
+     "videos": [
+      {
+       "id": "oIAGYUCCDfE",
+       "start": 2880,
+       "part": "느리게 (Lentement)",
+       "performer": "오타비오 단토네",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "handel-hwv583",
+     "title": "소나티나 사단조",
+     "subtitle": "HWV 583",
+     "videos": [
+      {
+       "id": "oIAGYUCCDfE",
+       "start": 5891,
+       "part": "아 템포 주스토",
+       "performer": "오타비오 단토네",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "handel-hwv580",
+     "title": "소나타 사단조",
+     "subtitle": "HWV 580",
+     "videos": [
+      {
+       "id": "oIAGYUCCDfE",
+       "start": 5932,
+       "part": "1악장 라르게토",
+       "performer": "오타비오 단토네",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gluck",
+   "name": "글루크",
+   "fullName": "크리스토프 빌리발트 글루크",
+   "years": "1714–1787",
+   "country": "독일",
+   "works": [
+    {
+     "id": "gluck-melodie",
+     "title": "멜로디",
+     "subtitle": "오페라 ‘오르페오와 에우리디체’ 중",
+     "videos": [
+      {
+       "id": "T8dt3bwVKaE",
+       "start": 2716,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "haydn",
+   "name": "하이든",
+   "fullName": "요제프 하이든",
+   "years": "1732–1809",
+   "country": "오스트리아",
+   "works": [
+    {
+     "id": "haydn-sym94",
+     "title": "교향곡 94번 ‘놀람’",
+     "subtitle": "사장조",
+     "videos": [
+      {
+       "id": "4EiaJb4J-18",
+       "start": 1911,
+       "part": "2악장 안단테",
+       "performer": "아담 피셔 지휘, 오스트리아-헝가리 하이든 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "haydn-sym101",
+     "title": "교향곡 101번 ‘시계’",
+     "subtitle": "라장조",
+     "videos": [
+      {
+       "id": "4EiaJb4J-18",
+       "start": 2287,
+       "part": "2악장 안단테",
+       "performer": "아담 피셔 지휘, 오스트리아-헝가리 하이든 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "haydn-q76-3",
+     "title": "현악 4중주 ‘황제’, Op. 76-3",
+     "subtitle": "다장조",
+     "videos": [
+      {
+       "id": "4EiaJb4J-18",
+       "start": 201,
+       "part": "2악장 포코 아다지오, 칸타빌레",
+       "performer": "부흐베르거 4중주단",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "haydn-cello1",
+     "title": "첼로 협주곡 1번",
+     "subtitle": "다장조, Hob. VIIb:1",
+     "videos": [
+      {
+       "id": "4EiaJb4J-18",
+       "start": 6597,
+       "part": "2악장 아다지오",
+       "performer": "아드리아노 파치오, 카펠라 네아폴리타나 솔리스트",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "4EiaJb4J-18",
+       "start": 577,
+       "part": "3악장 알레그로 몰토",
+       "performer": "비르투오지 작소니에",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "haydn-sym45",
+     "title": "교향곡 45번 ‘고별’",
+     "subtitle": "올림바단조",
+     "videos": [
+      {
+       "id": "4EiaJb4J-18",
+       "start": 9232,
+       "part": "1악장 알레그로 아사이",
+       "performer": "아담 피셔 지휘, 오스트리아-헝가리 하이든 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "4EiaJb4J-18",
+       "start": 9648,
+       "part": "2악장 아다지오",
+       "performer": "아담 피셔 지휘, 오스트리아-헝가리 하이든 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "4EiaJb4J-18",
+       "start": 10091,
+       "part": "3악장 미뉴에트와 트리오, 알레그레토",
+       "performer": "아담 피셔 지휘, 오스트리아-헝가리 하이든 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "4EiaJb4J-18",
+       "start": 10336,
+       "part": "4악장 피날레, 프레스토, 아다지오",
+       "performer": "아담 피셔 지휘, 오스트리아-헝가리 하이든 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "haydn-sym104",
+     "title": "교향곡 104번 ‘런던’",
+     "subtitle": "라장조",
+     "videos": [
+      {
+       "id": "4EiaJb4J-18",
+       "start": 2781,
+       "part": "1악장 아다지오, 알레그로",
+       "performer": "아담 피셔 지휘, 오스트리아-헝가리 하이든 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "haydn-sym88",
+     "title": "교향곡 88번",
+     "subtitle": "사장조, Hob. I:88",
+     "videos": [
+      {
+       "id": "4EiaJb4J-18",
+       "start": 7125,
+       "part": "2악장 라르고",
+       "performer": "아담 피셔 지휘, 오스트리아-헝가리 하이든 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "haydn-sym92",
+     "title": "교향곡 92번 ‘옥스퍼드’",
+     "subtitle": "사장조",
+     "videos": [
+      {
+       "id": "4EiaJb4J-18",
+       "start": 8247,
+       "part": "2악장 아다지오",
+       "performer": "아담 피셔 지휘, 오스트리아-헝가리 하이든 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "haydn-kc11",
+     "title": "건반 협주곡 라장조",
+     "subtitle": "Hob. XVIII:11",
+     "videos": [
+      {
+       "id": "4EiaJb4J-18",
+       "start": 1615,
+       "part": "3악장 헝가리풍 론도, 알레그로 아사이",
+       "performer": "페데리코 굴리엘모, 욜란다 비올란테, 라르테 델라르코",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "haydn-q33-2",
+     "title": "현악 4중주 ‘농담’, Op. 33-2",
+     "subtitle": "내림마장조, Hob. III:38",
+     "videos": [
+      {
+       "id": "4EiaJb4J-18",
+       "start": 8703,
+       "part": "4악장 피날레, 프레스토",
+       "performer": "부흐베르거 4중주단",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "haydn-q76-6",
+     "title": "현악 4중주 내림마장조, Op. 76-6",
+     "subtitle": "Hob. III:80",
+     "videos": [
+      {
+       "id": "4EiaJb4J-18",
+       "start": 7847,
+       "part": "2악장 환상곡, 아다지오",
+       "performer": "부흐베르거 4중주단",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "4EiaJb4J-18",
+       "start": 0,
+       "part": "3악장 미뉴에트, 프레스토",
+       "performer": "부흐베르거 4중주단",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "haydn-q64-6",
+     "title": "현악 4중주 내림마장조, Op. 64-6",
+     "subtitle": "Hob. III:64",
+     "videos": [
+      {
+       "id": "4EiaJb4J-18",
+       "start": 7530,
+       "part": "1악장 알레그로",
+       "performer": "부흐베르거 4중주단",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "haydn-ps50",
+     "title": "피아노 소나타 다장조",
+     "subtitle": "Hob. XVI:50",
+     "videos": [
+      {
+       "id": "4EiaJb4J-18",
+       "start": 994,
+       "part": "1악장 알레그로",
+       "performer": "바르트 판 오르트 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "haydn-ps32",
+     "title": "피아노 소나타 나단조",
+     "subtitle": "Hob. XVI:32",
+     "videos": [
+      {
+       "id": "4EiaJb4J-18",
+       "start": 1437,
+       "part": "3악장 피날레, 프레스토",
+       "performer": "바르트 판 오르트 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "haydn-ps52",
+     "title": "피아노 소나타 내림마장조",
+     "subtitle": "Hob. XVI:52",
+     "videos": [
+      {
+       "id": "4EiaJb4J-18",
+       "start": 8880,
+       "part": "2악장 아다지오",
+       "performer": "스탠리 호흘란트 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "haydn-seven-words",
+     "title": "십자가 위의 일곱 말씀",
+     "subtitle": "Hob. XX:2, 오라토리오판",
+     "videos": [
+      {
+       "id": "4EiaJb4J-18",
+       "start": 3305,
+       "part": "서주 1",
+       "performer": "니콜 마트 지휘, 만하임 쿠어팔츠 실내 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "4EiaJb4J-18",
+       "start": 3566,
+       "part": "1. 아버지, 저들을 용서하소서",
+       "performer": "니콜 마트 지휘, 만하임 쿠어팔츠 실내 오케스트라, 유럽 실내 합창단, 페트라 라비츠케, 가브리엘레 분더러, 다니엘 잔스, 크리스토프 피셰서",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "4EiaJb4J-18",
+       "start": 3966,
+       "part": "2. 진실로 네게 이르노니",
+       "performer": "니콜 마트 지휘, 만하임 쿠어팔츠 실내 오케스트라, 유럽 실내 합창단, 페트라 라비츠케, 가브리엘레 분더러, 다니엘 잔스, 크리스토프 피셰서",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "4EiaJb4J-18",
+       "start": 4316,
+       "part": "3. 여인이여, 당신의 아들입니다",
+       "performer": "니콜 마트 지휘, 만하임 쿠어팔츠 실내 오케스트라, 유럽 실내 합창단, 페트라 라비츠케, 가브리엘레 분더러, 다니엘 잔스, 크리스토프 피셰서",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "4EiaJb4J-18",
+       "start": 4745,
+       "part": "4. 나의 하느님, 어찌하여 나를 버리셨나이까",
+       "performer": "니콜 마트 지휘, 만하임 쿠어팔츠 실내 오케스트라, 유럽 실내 합창단, 페트라 라비츠케, 가브리엘레 분더러, 다니엘 잔스, 크리스토프 피셰서",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "4EiaJb4J-18",
+       "start": 5201,
+       "part": "서주 2",
+       "performer": "니콜 마트 지휘, 만하임 쿠어팔츠 실내 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "4EiaJb4J-18",
+       "start": 5461,
+       "part": "5. 목마르다",
+       "performer": "니콜 마트 지휘, 만하임 쿠어팔츠 실내 오케스트라, 유럽 실내 합창단, 페트라 라비츠케, 가브리엘레 분더러, 다니엘 잔스, 크리스토프 피셰서",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "4EiaJb4J-18",
+       "start": 5719,
+       "part": "6. 다 이루었다",
+       "performer": "니콜 마트 지휘, 만하임 쿠어팔츠 실내 오케스트라, 유럽 실내 합창단, 페트라 라비츠케, 가브리엘레 분더러, 다니엘 잔스, 크리스토프 피셰서",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "4EiaJb4J-18",
+       "start": 6034,
+       "part": "7. 아버지, 제 영혼을 당신 손에 맡깁니다",
+       "performer": "니콜 마트 지휘, 만하임 쿠어팔츠 실내 오케스트라, 유럽 실내 합창단, 페트라 라비츠케, 가브리엘레 분더러, 다니엘 잔스, 크리스토프 피셰서",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "4EiaJb4J-18",
+       "start": 6486,
+       "part": "지진",
+       "performer": "니콜 마트 지휘, 만하임 쿠어팔츠 실내 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "haydn-trumpet",
+     "title": "트럼펫 협주곡",
+     "subtitle": "내림마장조, Hob. VIIe:1",
+     "videos": [
+      {
+       "id": "T8dt3bwVKaE",
+       "start": 1667,
+       "part": "3악장 알레그로",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "boccherini",
+   "name": "보케리니",
+   "fullName": "루이지 보케리니",
+   "years": "1743–1805",
+   "country": "이탈리아",
+   "works": [
+    {
+     "id": "boccherini-q-op16-6",
+     "title": "현악 5중주 라장조, Op. 16-6",
+     "subtitle": "‘새장(L’uccelliera)’으로 알려진 곡",
+     "videos": [
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 10001,
+       "part": "1악장 아다지오 아사이",
+       "performer": "에우로파 갈란테",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 10068,
+       "part": "2악장 알레그로 주스토",
+       "performer": "에우로파 갈란테",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 10487,
+       "part": "3악장 알레그로, 목동들과 사냥꾼들",
+       "performer": "에우로파 갈란테",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 10610,
+       "part": "4악장 미뉴에트 템포",
+       "performer": "에우로파 갈란테",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 10800,
+       "part": "5악장 처음 빠르기로",
+       "performer": "파비오 비온디, 에우로파 갈란테",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "boccherini-pq-op57-4",
+     "title": "피아노 5중주 다장조, Op. 57-4",
+     "subtitle": "3악장이 ‘마드리드의 야간 귀영’ 변주곡",
+     "videos": [
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 8729,
+       "part": "1악장 알레그레토 렌토",
+       "performer": "파트리크 코엔 (피아노), 모자이크 4중주단",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 8941,
+       "part": "2악장 프레스토",
+       "performer": "파트리크 코엔 (피아노), 모자이크 4중주단",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 9248,
+       "part": "3악장 ‘마드리드의 야간 귀영’ 변주곡",
+       "performer": "파트리크 코엔 (피아노), 모자이크 4중주단",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 9731,
+       "part": "4악장 폴로네즈, 알레그로 소스테누토",
+       "performer": "파트리크 코엔 (피아노), 모자이크 4중주단",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "boccherini-cc9",
+     "title": "첼로 협주곡 9번",
+     "subtitle": "내림나장조, G. 482",
+     "videos": [
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 2370,
+       "part": "1악장 알레그로 모데라토",
+       "performer": "크리스토프 쿠앵 (첼로), 리모주 바로크 앙상블",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 2846,
+       "part": "2악장 안단티노 그라치오소",
+       "performer": "크리스토프 쿠앵 (첼로), 리모주 바로크 앙상블",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 3180,
+       "part": "3악장 론도, 알레그로",
+       "performer": "크리스토프 쿠앵 (첼로), 리모주 바로크 앙상블",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "boccherini-cc7",
+     "title": "첼로 협주곡 7번",
+     "subtitle": "다장조, G. 476",
+     "videos": [
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 5917,
+       "part": "1악장 알레그로",
+       "performer": "크리스토프 쿠앵 (첼로), 리모주 바로크 앙상블",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 6337,
+       "part": "2악장 라르고",
+       "performer": "크리스토프 쿠앵 (첼로), 리모주 바로크 앙상블",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 6645,
+       "part": "3악장 알레그로",
+       "performer": "크리스토프 쿠앵 (첼로), 리모주 바로크 앙상블",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "boccherini-clementina",
+     "title": "라 클레멘티나",
+     "subtitle": "G. 540",
+     "videos": [
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 0,
+       "part": "신포니아 (서곡)",
+       "performer": "마리아 바요 (소프라노), 크리스토프 루세 지휘, 레 탈랑 리리크",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 3561,
+       "part": "2막 1장 카바티나 ‘Almas que amor sujetó’",
+       "performer": "마리아 바요 (소프라노), 크리스토프 루세 지휘, 레 탈랑 리리크",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "boccherini-pq-op57-3",
+     "title": "피아노 5중주 마단조, Op. 57-3",
+     "subtitle": "",
+     "videos": [
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 376,
+       "part": "1악장 안단테 렌토 아사이",
+       "performer": "파트리크 코엔 (피아노), 모자이크 4중주단",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 640,
+       "part": "2악장 미뉴에트",
+       "performer": "파트리크 코엔 (피아노), 모자이크 4중주단",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 751,
+       "part": "3악장 프로방살, 알레그로 비보",
+       "performer": "파트리크 코엔 (피아노), 모자이크 4중주단",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 949,
+       "part": "4악장 안단테 렌토 아사이",
+       "performer": "파트리크 코엔 (피아노), 모자이크 4중주단",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 1123,
+       "part": "5악장 프로방살, 알레그로 비보",
+       "performer": "파트리크 코엔 (피아노), 모자이크 4중주단",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "boccherini-sinfonia-g517",
+     "title": "신포니아 라단조",
+     "subtitle": "Op. 37-3, G. 517",
+     "videos": [
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 1292,
+       "part": "1악장 알레그로 모데라토",
+       "performer": "루이지 만조카발로 지휘, 아카데미아 몬티스 레갈리스",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 1706,
+       "part": "2악장 미뉴에트 콘 모토",
+       "performer": "루이지 만조카발로 지휘, 아카데미아 몬티스 레갈리스",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 1900,
+       "part": "3악장 안단테 아모로소",
+       "performer": "루이지 만조카발로 지휘, 아카데미아 몬티스 레갈리스",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 2100,
+       "part": "4악장 피날레, 알레그로 비보",
+       "performer": "루이지 만조카발로 지휘, 아카데미아 몬티스 레갈리스",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "boccherini-sinfonia-g515",
+     "title": "신포니아 다장조",
+     "subtitle": "Op. 37-1, G. 515",
+     "videos": [
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 7762,
+       "part": "1악장 알레그로 콘 모토",
+       "performer": "루이지 만조카발로 지휘, 아카데미아 몬티스 레갈리스",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 8135,
+       "part": "2악장 미뉴에트",
+       "performer": "루이지 만조카발로 지휘, 아카데미아 몬티스 레갈리스",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 8317,
+       "part": "3악장 안단테",
+       "performer": "루이지 만조카발로 지휘, 아카데미아 몬티스 레갈리스",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 8521,
+       "part": "4악장 알레그로 비보 아사이",
+       "performer": "루이지 만조카발로 지휘, 아카데미아 몬티스 레갈리스",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "boccherini-q-op46-4",
+     "title": "현악 5중주 사단조, Op. 46-4",
+     "subtitle": "",
+     "videos": [
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 4488,
+       "part": "1악장 알레그로 콘 운 포코 디 모토",
+       "performer": "에우로파 갈란테",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 5018,
+       "part": "2악장 아다지오",
+       "performer": "에우로파 갈란테",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 5395,
+       "part": "3악장 미뉴에트 템포",
+       "performer": "에우로파 갈란테",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 5630,
+       "part": "4악장 피날레, 알레그로",
+       "performer": "에우로파 갈란테",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "boccherini-trio-op47-2",
+     "title": "현악 3중주 사장조, Op. 47-2",
+     "subtitle": "",
+     "videos": [
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 3744,
+       "part": "1악장 안단티노",
+       "performer": "파비오 비온디, 에우로파 갈란테",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 4188,
+       "part": "2악장 미뉴에트 템포",
+       "performer": "파비오 비온디, 에우로파 갈란테",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "boccherini-trio-op47-5",
+     "title": "현악 3중주 라장조, Op. 47-5",
+     "subtitle": "",
+     "videos": [
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 6914,
+       "part": "1악장 안단티노 모데라토",
+       "performer": "파비오 비온디, 에우로파 갈란테",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "f9C3_y0wnQY",
+       "start": 7490,
+       "part": "2악장 미뉴에트 템포",
+       "performer": "파비오 비온디, 에우로파 갈란테",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "boccherini-minuet",
+     "title": "보케리니의 미뉴에트",
+     "subtitle": "현악 5중주 마장조 Op. 11-5 중",
+     "videos": [
+      {
+       "id": "T8dt3bwVKaE",
+       "start": 2503,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mozart",
+   "name": "모차르트",
+   "fullName": "볼프강 아마데우스 모차르트",
+   "years": "1756–1791",
+   "country": "오스트리아",
+   "works": [
+    {
+     "id": "mozart-sym40",
+     "title": "교향곡 40번",
+     "subtitle": "K. 550",
+     "videos": [
+      {
+       "id": "0LrYPof8Law",
+       "start": 0,
+       "part": "",
+       "performer": "카를 뵘 지휘, 빈 필하모닉",
+       "title": "Mozart: Symphony No. 40 - Vienna Philharmonic Orchestra/Böhm (1979)",
+       "note": "1979년",
+       "embed": true
+      },
+      {
+       "id": "p8bZ7vm4_6M",
+       "start": 0,
+       "part": "",
+       "performer": "레너드 번스타인 지휘",
+       "title": "MOZART Symphony No 40 in G minor KV550 LEONARD BERNSTEIN",
+       "note": "악단은 영상 제목에 없음",
+       "embed": true
+      },
+      {
+       "id": "uqkX70Ba5vQ",
+       "start": 0,
+       "part": "",
+       "performer": "줄리안 라흘린 지휘, 크리스티안산 심포니",
+       "title": "Mozart: Symphony No.40 in G minor, K. 550 - Julian Rachlin",
+       "note": "악단 채널",
+       "embed": true
+      },
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 9716,
+       "part": "1악장 알레그로 몰토",
+       "performer": "페터 마크 지휘, 파도바 에 델 베네토 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 10243,
+       "part": "2악장 안단테",
+       "performer": "페터 마크 지휘, 파도바 에 델 베네토 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 10759,
+       "part": "3악장 미뉴에트, 알레그레토",
+       "performer": "페터 마크 지휘, 파도바 에 델 베네토 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 11032,
+       "part": "4악장 알레그로 아사이",
+       "performer": "페터 마크 지휘, 파도바 에 델 베네토 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "Rb0UmrCXxVA",
+       "start": 1793,
+       "part": "1악장 몰토 알레그로",
+       "performer": "부다페스트 스코어링 심포닉 오케스트라",
+       "title": "모차르트 최고의 작품",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "mozart-eine-kleine",
+     "title": "아이네 클라이네 나흐트무지크",
+     "subtitle": "K. 525",
+     "videos": [
+      {
+       "id": "ERV8gVfdDjw",
+       "start": 0,
+       "part": "",
+       "performer": "카라얀 지휘, 베를린 필하모닉",
+       "title": "Mozart Eine kleine Nachtmusik / Berliner Philharmoniker, Karajan (1965/2015)",
+       "note": "1965년 녹음",
+       "embed": true
+      },
+      {
+       "id": "oc1cWDAHOPo",
+       "start": 0,
+       "part": "",
+       "performer": "모차르트 소사이어티 오케스트라",
+       "title": "W. A. Mozart Eine Kleine Nachtmusik, K 525",
+       "note": "악단 채널",
+       "embed": true
+      },
+      {
+       "id": "osNCjIjhRWk",
+       "start": 0,
+       "part": "",
+       "performer": "우베 하일만 지휘",
+       "title": "W.A.Mozart: Eine kleine Nachtmusik. Conductor: Uwe Heilmann",
+       "note": "악단은 영상 제목에 없음",
+       "embed": true
+      },
+      {
+       "id": "k5Hr-uiDyP8",
+       "start": 0,
+       "part": "",
+       "performer": "카를 뵘 지휘, 빈 필하모닉",
+       "title": "Karl Böhm, Wiener Philharmoniker - Mozart: Serenade \"Eine kleine Nachtmusik\": I. Allegro",
+       "note": "1악장만",
+       "embed": true
+      },
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 3377,
+       "part": "1악장 알레그로",
+       "performer": "메타모르포제 현악 오케스트라, 파벨 류보무드로프",
+       "title": "",
+       "note": "실황",
+       "embed": null
+      },
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 3618,
+       "part": "2악장 로만체, 안단테",
+       "performer": "메타모르포제 현악 오케스트라, 파벨 류보무드로프",
+       "title": "",
+       "note": "실황",
+       "embed": null
+      },
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 3937,
+       "part": "3악장 미뉴에트, 알레그레토",
+       "performer": "메타모르포제 현악 오케스트라, 파벨 류보무드로프",
+       "title": "",
+       "note": "실황",
+       "embed": null
+      },
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 4059,
+       "part": "4악장 론도, 알레그로",
+       "performer": "메타모르포제 현악 오케스트라, 파벨 류보무드로프",
+       "title": "",
+       "note": "실황",
+       "embed": null
+      },
+      {
+       "id": "Rb0UmrCXxVA",
+       "start": 0,
+       "part": "1악장 알레그로",
+       "performer": "부다페스트 스코어링 심포닉 오케스트라",
+       "title": "모차르트 최고의 작품",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "Rb0UmrCXxVA",
+       "start": 465,
+       "part": "2악장 로만체, 안단테",
+       "performer": "부다페스트 스코어링 심포닉 오케스트라",
+       "title": "모차르트 최고의 작품",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "Rb0UmrCXxVA",
+       "start": 770,
+       "part": "3악장 미뉴에트, 알레그레토",
+       "performer": "부다페스트 스코어링 심포닉 오케스트라",
+       "title": "모차르트 최고의 작품",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "Rb0UmrCXxVA",
+       "start": 890,
+       "part": "4악장 론도, 알레그로",
+       "performer": "부다페스트 스코어링 심포닉 오케스트라",
+       "title": "모차르트 최고의 작품",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "mozart-requiem",
+     "title": "레퀴엠",
+     "subtitle": "K. 626",
+     "videos": [
+      {
+       "id": "JS9hS-PW8Rg",
+       "start": 0,
+       "part": "",
+       "performer": "나탈리 스튀츠만 지휘",
+       "title": "Mozart - Requiem in D minor K 626 (complete/full) / Nathalie Stutzmann",
+       "note": "전곡, 지휘자 채널",
+       "embed": true
+      },
+      {
+       "id": "Idb4IDuIxjI",
+       "start": 0,
+       "part": "",
+       "performer": "존 엘리엇 가디너 지휘",
+       "title": "Mozart - Requiem KV. 626 (John Eliot Gardiner) FULL VIDEO",
+       "note": "전곡",
+       "embed": true
+      },
+      {
+       "id": "H4fvGF9WLZA",
+       "start": 0,
+       "part": "",
+       "performer": "토마스 헹엘브로크 지휘, 발타자어 노이만 합창단",
+       "title": "Wolfgang Amadeus Mozart - \" Requiem KV 626\", Thomas Hengelbrock Balthasar-Neumann-Chor",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "Dp2SJN4UiE4",
+       "start": 0,
+       "part": "",
+       "performer": "프랑스 국립 오케스트라",
+       "title": "Mozart : Requiem",
+       "note": "프랑스 뮈지크 채널",
+       "embed": true
+      }
+     ]
+    },
+    {
+     "id": "mozart-k331",
+     "title": "피아노 소나타 11번 ‘터키 행진곡’",
+     "subtitle": "가장조, K. 331",
+     "videos": [
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 11454,
+       "part": "1악장 주제와 변주",
+       "performer": "피에르파올라 포르케두 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 11905,
+       "part": "2악장 미뉴에트와 트리오",
+       "performer": "피에르파올라 포르케두 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 12145,
+       "part": "3악장 터키풍으로 (터키 행진곡)",
+       "performer": "피에르파올라 포르케두 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "Rb0UmrCXxVA",
+       "start": 5235,
+       "part": "3악장 터키풍으로 (터키 행진곡)",
+       "performer": "차버이 도몬코시 (피아노)",
+       "title": "모차르트 최고의 작품",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "mozart-k545",
+     "title": "피아노 소나타 16번",
+     "subtitle": "다장조, K. 545",
+     "videos": [
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 0,
+       "part": "1악장 알레그로",
+       "performer": "카를로 발차레티, 마우리치오 카르넬리",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 191,
+       "part": "2악장 안단테",
+       "performer": "카를로 발차레티, 마우리치오 카르넬리",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 462,
+       "part": "3악장 론도, 알레그레토",
+       "performer": "카를로 발차레티, 마우리치오 카르넬리",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "mozart-k467",
+     "title": "피아노 협주곡 21번",
+     "subtitle": "다장조, K. 467",
+     "videos": [
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 4231,
+       "part": "2악장 안단테",
+       "performer": "페테르 페이치크 지휘, 부다페스트 스코어링 심포닉 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "DyTpy8IzUrs",
+       "start": 1763,
+       "part": "2악장 ‘엘비라 마디간’",
+       "performer": "연주자 확인 안 됨",
+       "title": "힐링클래식",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "Rb0UmrCXxVA",
+       "start": 4246,
+       "part": "2악장 안단테",
+       "performer": "차버이 도몬코시 (피아노)",
+       "title": "모차르트 최고의 작품",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "mozart-figaro",
+     "title": "피가로의 결혼 서곡",
+     "subtitle": "K. 492",
+     "videos": [
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 12763,
+       "part": "",
+       "performer": "페테르 페이치크 지휘, 부다페스트 스코어링 심포닉 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "Rb0UmrCXxVA",
+       "start": 2681,
+       "part": "",
+       "performer": "부다페스트 스코어링 심포닉 오케스트라",
+       "title": "모차르트 최고의 작품",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "mozart-zauberflote",
+     "title": "마술피리 서곡",
+     "subtitle": "K. 620",
+     "videos": [
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 12333,
+       "part": "",
+       "performer": "알렉산드르 트라치 지휘, 오폴레 필하모닉 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "Rb0UmrCXxVA",
+       "start": 2249,
+       "part": "",
+       "performer": "부다페스트 스코어링 심포닉 오케스트라",
+       "title": "모차르트 최고의 작품",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "mozart-k313",
+     "title": "플루트 협주곡 1번",
+     "subtitle": "사장조, K. 313",
+     "videos": [
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 13541,
+       "part": "1악장 알레그로 마에스토소",
+       "performer": "실바노 프론탈리니, 우발도 로소, 오폴레 필하모닉 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 14083,
+       "part": "2악장 아다지오, 알레그로 마 논 트로포",
+       "performer": "실바노 프론탈리니, 우발도 로소, 오폴레 필하모닉 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 14649,
+       "part": "3악장 론도, 미뉴에트",
+       "performer": "실바노 프론탈리니, 우발도 로소, 오폴레 필하모닉 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "mozart-k138",
+     "title": "디베르티멘토 바장조",
+     "subtitle": "K. 138, ‘잘츠부르크 교향곡 3번’",
+     "videos": [
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 584,
+       "part": "1악장 알레그로",
+       "performer": "사운디바 현악 4중주단",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 920,
+       "part": "2악장 안단테",
+       "performer": "사운디바 현악 4중주단",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 1238,
+       "part": "3악장 프레스토",
+       "performer": "사운디바 현악 4중주단",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "mozart-k330",
+     "title": "피아노 소나타 10번",
+     "subtitle": "다장조, K. 330",
+     "videos": [
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 1364,
+       "part": "1악장 알레그로 모데라토",
+       "performer": "바딤 차이모비치 (피아노)",
+       "title": "",
+       "note": "실황",
+       "embed": null
+      },
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 1639,
+       "part": "2악장 안단테 칸타빌레",
+       "performer": "바딤 차이모비치 (피아노)",
+       "title": "",
+       "note": "실황",
+       "embed": null
+      },
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 2034,
+       "part": "3악장 알레그레토",
+       "performer": "바딤 차이모비치 (피아노)",
+       "title": "",
+       "note": "실황",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "mozart-k332",
+     "title": "피아노 소나타 12번",
+     "subtitle": "바장조, K. 332",
+     "videos": [
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 2270,
+       "part": "1악장 알레그로",
+       "performer": "바딤 차이모비치 (피아노)",
+       "title": "",
+       "note": "실황",
+       "embed": null
+      },
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 2717,
+       "part": "2악장 아다지오",
+       "performer": "바딤 차이모비치 (피아노)",
+       "title": "",
+       "note": "실황",
+       "embed": null
+      },
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 3048,
+       "part": "3악장 알레그로 아사이",
+       "performer": "바딤 차이모비치 (피아노)",
+       "title": "",
+       "note": "실황",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "mozart-k333",
+     "title": "피아노 소나타 13번",
+     "subtitle": "내림나장조, K. 333",
+     "videos": [
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 4677,
+       "part": "1악장 알레그로",
+       "performer": "바딤 차이모비치 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 5134,
+       "part": "2악장 안단테 칸타빌레",
+       "performer": "바딤 차이모비치 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 5632,
+       "part": "3악장 알레그레토 그라치오소",
+       "performer": "바딤 차이모비치 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "mozart-k570",
+     "title": "피아노 소나타 17번",
+     "subtitle": "내림나장조, K. 570",
+     "videos": [
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 6011,
+       "part": "1악장 알레그로",
+       "performer": "카를로 발차레티 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 6380,
+       "part": "2악장 아다지오",
+       "performer": "카를로 발차레티 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 6806,
+       "part": "3악장 알레그레토",
+       "performer": "카를로 발차레티 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "mozart-k381",
+     "title": "네 손을 위한 피아노 소나타 라장조",
+     "subtitle": "K. 381",
+     "videos": [
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 8113,
+       "part": "1악장 알레그로",
+       "performer": "피에르파올라 포르케두, 엘레오노라 가스파리 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 8325,
+       "part": "2악장 안단테",
+       "performer": "피에르파올라 포르케두, 엘레오노라 가스파리 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 8586,
+       "part": "3악장 알레그로 몰토",
+       "performer": "피에르파올라 포르케두, 엘레오노라 가스파리 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "mozart-sym5",
+     "title": "교향곡 5번",
+     "subtitle": "내림나장조, K. 22",
+     "videos": [
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 6988,
+       "part": "1악장 알레그로",
+       "performer": "클라우디오 시모네 지휘, 이 솔리스티 베네티",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 7146,
+       "part": "2악장 안단테",
+       "performer": "클라우디오 시모네 지휘, 이 솔리스티 베네티",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 7283,
+       "part": "3악장 몰토 알레그로",
+       "performer": "클라우디오 시모네 지휘, 이 솔리스티 베네티",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "mozart-sym8",
+     "title": "교향곡 8번",
+     "subtitle": "라장조, K. 48",
+     "videos": [
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 7364,
+       "part": "1악장 알레그로",
+       "performer": "클라우디오 시모네 지휘, 이 솔리스티 베네티",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 7619,
+       "part": "2악장 안단테",
+       "performer": "클라우디오 시모네 지휘, 이 솔리스티 베네티",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 7740,
+       "part": "3악장 미뉴에트",
+       "performer": "클라우디오 시모네 지휘, 이 솔리스티 베네티",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 7911,
+       "part": "4악장 몰토 알레그로",
+       "performer": "클라우디오 시모네 지휘, 이 솔리스티 베네티",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "mozart-k100",
+     "title": "교향곡 라장조, K. 100",
+     "subtitle": "K. 62a",
+     "videos": [
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 8770,
+       "part": "1악장 알레그로",
+       "performer": "클라우디오 시모네 지휘, 이 솔리스티 베네티",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 9093,
+       "part": "2악장 미뉴에트",
+       "performer": "클라우디오 시모네 지휘, 이 솔리스티 베네티",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 9229,
+       "part": "3악장 안단테",
+       "performer": "클라우디오 시모네 지휘, 이 솔리스티 베네티",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 9443,
+       "part": "4악장 미뉴에트",
+       "performer": "클라우디오 시모네 지휘, 이 솔리스티 베네티",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 9558,
+       "part": "5악장 알레그로",
+       "performer": "클라우디오 시모네 지휘, 이 솔리스티 베네티",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "mozart-lucio-silla",
+     "title": "루치오 실라 서곡",
+     "subtitle": "K. 135",
+     "videos": [
+      {
+       "id": "cyDUuEXK1KY",
+       "start": 13037,
+       "part": "",
+       "performer": "베르너 슈티펠 지휘, 오폴레 필하모닉 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "mozart-k488",
+     "title": "피아노 협주곡 23번",
+     "subtitle": "가장조, K. 488",
+     "videos": [
+      {
+       "id": "DyTpy8IzUrs",
+       "start": 2200,
+       "part": "2악장",
+       "performer": "연주자 확인 안 됨",
+       "title": "힐링클래식",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "Rb0UmrCXxVA",
+       "start": 4585,
+       "part": "1악장 알레그로",
+       "performer": "차버이 도몬코시 (피아노)",
+       "title": "모차르트 최고의 작품",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "mozart-sym35",
+     "title": "교향곡 35번 ‘하프너’",
+     "subtitle": "라장조, K. 385",
+     "videos": [
+      {
+       "id": "Rb0UmrCXxVA",
+       "start": 1208,
+       "part": "1악장 알레그로 콘 스피리토",
+       "performer": "부다페스트 스코어링 심포닉 오케스트라",
+       "title": "모차르트 최고의 작품",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "Rb0UmrCXxVA",
+       "start": 1554,
+       "part": "4악장 프레스토",
+       "performer": "부다페스트 스코어링 심포닉 오케스트라",
+       "title": "모차르트 최고의 작품",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "mozart-k590",
+     "title": "현악 4중주 23번",
+     "subtitle": "바장조, K. 590",
+     "videos": [
+      {
+       "id": "Rb0UmrCXxVA",
+       "start": 2952,
+       "part": "1악장 알레그로 모데라토",
+       "performer": "아코드 4중주단",
+       "title": "모차르트 최고의 작품",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "Rb0UmrCXxVA",
+       "start": 3493,
+       "part": "4악장 알레그로",
+       "performer": "아코드 4중주단",
+       "title": "모차르트 최고의 작품",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "mozart-k499",
+     "title": "현악 4중주 20번",
+     "subtitle": "라장조, K. 499",
+     "videos": [
+      {
+       "id": "Rb0UmrCXxVA",
+       "start": 3797,
+       "part": "2악장 미뉴에트와 트리오, 알레그레토",
+       "performer": "아코드 4중주단",
+       "title": "모차르트 최고의 작품",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "mozart-k378",
+     "title": "바이올린 소나타 26번",
+     "subtitle": "내림나장조, K. 378",
+     "videos": [
+      {
+       "id": "Rb0UmrCXxVA",
+       "start": 3998,
+       "part": "3악장 론도, 알레그로",
+       "performer": "아코드 4중주단",
+       "title": "모차르트 최고의 작품",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "mozart-k622",
+     "title": "클라리넷 협주곡",
+     "subtitle": "가장조, K. 622",
+     "videos": [
+      {
+       "id": "Rb0UmrCXxVA",
+       "start": 5375,
+       "part": "2악장 아다지오",
+       "performer": "부다페스트 스코어링 심포닉 오케스트라",
+       "title": "모차르트 최고의 작품",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "mozart-k216",
+     "title": "바이올린 협주곡 3번",
+     "subtitle": "사장조, K. 216",
+     "videos": [
+      {
+       "id": "Rb0UmrCXxVA",
+       "start": 5796,
+       "part": "1악장 알레그로",
+       "performer": "부다페스트 스코어링 심포닉 오케스트라",
+       "title": "모차르트 최고의 작품",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "mozart-k314",
+     "title": "플루트 협주곡 2번",
+     "subtitle": "라장조, K. 314",
+     "videos": [
+      {
+       "id": "Rb0UmrCXxVA",
+       "start": 6368,
+       "part": "2악장 아다지오 논 트로포",
+       "performer": "부다페스트 스코어링 심포닉 오케스트라",
+       "title": "모차르트 최고의 작품",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "mozart-k447",
+     "title": "호른 협주곡 3번",
+     "subtitle": "내림마장조, K. 447",
+     "videos": [
+      {
+       "id": "Rb0UmrCXxVA",
+       "start": 6696,
+       "part": "2악장 로만체, 라르게토",
+       "performer": "부다페스트 스코어링 심포닉 오케스트라",
+       "title": "모차르트 최고의 작품",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "mozart-k136",
+     "title": "디베르티멘토 라장조",
+     "subtitle": "K. 136",
+     "videos": [
+      {
+       "id": "T8dt3bwVKaE",
+       "start": 1934,
+       "part": "1악장 알레그로",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beethoven",
+   "name": "베토벤",
+   "fullName": "루트비히 판 베토벤",
+   "years": "1770–1827",
+   "country": "독일",
+   "works": [
+    {
+     "id": "beethoven-sym5",
+     "title": "교향곡 5번 ‘운명’",
+     "subtitle": "Op. 67",
+     "videos": [
+      {
+       "id": "fuPrcnpIRx8",
+       "start": 0,
+       "part": "",
+       "performer": "안드레스 오로스코 에스트라다 지휘, 프랑크푸르트 방송교향악단",
+       "title": "Beethoven: 5. Sinfonie ∙ hr-Sinfonieorchester ∙ Andrés Orozco-Estrada",
+       "note": "악단 채널",
+       "embed": true
+      },
+      {
+       "id": "RKcAAA1O2sc",
+       "start": 0,
+       "part": "",
+       "performer": "카를로스 클라이버 지휘",
+       "title": "Beethoven - Symphony No. 5, Carlos Kleiber (1974)",
+       "note": "1974년. 악단은 영상 제목에 없음",
+       "embed": true
+      },
+      {
+       "id": "9jCxdjcXuGE",
+       "start": 0,
+       "part": "",
+       "performer": "오자와 세이지 지휘",
+       "title": "Beethoven Symphony No 5 - Seiji Ozawa (FULL)",
+       "note": "전곡. 악단은 영상 제목에 없음",
+       "embed": true
+      },
+      {
+       "id": "D2fwllex39o",
+       "start": 7569,
+       "part": "1악장 알레그로 콘 브리오",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "beethoven-sym9",
+     "title": "교향곡 9번 ‘합창’",
+     "subtitle": "Op. 125",
+     "videos": [
+      {
+       "id": "rOjHhS5MtvA",
+       "start": 0,
+       "part": "",
+       "performer": "리카르도 무티 지휘, 시카고 심포니",
+       "title": "Muti Conducts Beethoven 9",
+       "note": "악단 채널",
+       "embed": true
+      },
+      {
+       "id": "HljSXSm6v9M",
+       "start": 0,
+       "part": "",
+       "performer": "다니엘 바렌보임 지휘, 서동시집 오케스트라",
+       "title": "Beethoven: Symphony No. 9 | Daniel Barenboim & the West-Eastern Divan Orchestra (complete symphony)",
+       "note": "전곡, DW 채널",
+       "embed": true
+      },
+      {
+       "id": "Hn0IS-vlwCI",
+       "start": 0,
+       "part": "",
+       "performer": "레너드 번스타인 지휘, 베를린 기념 음악회",
+       "title": "The Berlin Celebration Concert 1989 - Leonard Bernstein - Beethoven Symphony No 9",
+       "note": "1989년 실황",
+       "embed": true
+      },
+      {
+       "id": "D2fwllex39o",
+       "start": 7980,
+       "part": "환희의 송가",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "beethoven-moonlight",
+     "title": "월광 소나타",
+     "subtitle": "피아노 소나타 14번 Op. 27-2",
+     "videos": [
+      {
+       "id": "GXjhc8EbY4I",
+       "start": 0,
+       "part": "",
+       "performer": "다니엘 바렌보임 (피아노)",
+       "title": "Daniel Barenboim Beethoven \"Moonlight Sonata\" (complete)",
+       "note": "전곡",
+       "embed": true
+      },
+      {
+       "id": "Q3X5ZpLNILI",
+       "start": 0,
+       "part": "",
+       "performer": "빌헬름 켐프 (피아노)",
+       "title": "Wilhelm Kempff plays Beethoven: Piano Sonatas No.14 \"Moonlight\" & No.27 Op.90 (1970)",
+       "note": "1970년. 27번 소나타가 이어짐",
+       "embed": true
+      },
+      {
+       "id": "zucBfXpCA6s",
+       "start": 0,
+       "part": "",
+       "performer": "발렌티나 리시차 (피아노)",
+       "title": "Beethoven \"Moonlight\" Sonata, III \"Presto Agitato\" Valentina Lisitsa",
+       "note": "3악장만, 채널",
+       "embed": true
+      },
+      {
+       "id": "DyTpy8IzUrs",
+       "start": 0,
+       "part": "1악장",
+       "performer": "연주자 확인 안 됨",
+       "title": "힐링클래식",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "D2fwllex39o",
+       "start": 1452,
+       "part": "1악장 아다지오 소스테누토",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "D2fwllex39o",
+       "start": 1767,
+       "part": "3악장 프레스토 아지타토",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "beethoven-pathetique",
+     "title": "비창 소나타",
+     "subtitle": "피아노 소나타 8번 Op. 13",
+     "videos": [
+      {
+       "id": "DyTpy8IzUrs",
+       "start": 1180,
+       "part": "2악장",
+       "performer": "연주자 확인 안 됨",
+       "title": "힐링클래식",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "DyTpy8IzUrs",
+       "start": 1484,
+       "part": "3악장",
+       "performer": "연주자 확인 안 됨",
+       "title": "힐링클래식",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "D2fwllex39o",
+       "start": 918,
+       "part": "2악장 아다지오 칸타빌레",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "D2fwllex39o",
+       "start": 1181,
+       "part": "3악장 론도",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "T8dt3bwVKaE",
+       "start": 2181,
+       "part": "3악장 론도, 알레그로",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "beethoven-romance2",
+     "title": "로망스 2번",
+     "subtitle": "바장조, Op. 50",
+     "videos": [
+      {
+       "id": "D2fwllex39o",
+       "start": 0,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "beethoven-pc5",
+     "title": "피아노 협주곡 5번 ‘황제’",
+     "subtitle": "Op. 73",
+     "videos": [
+      {
+       "id": "D2fwllex39o",
+       "start": 493,
+       "part": "2악장 아다지오",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "beethoven-minuet-g",
+     "title": "미뉴에트 사장조",
+     "subtitle": "",
+     "videos": [
+      {
+       "id": "D2fwllex39o",
+       "start": 2229,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "beethoven-fur-elise",
+     "title": "엘리제를 위하여",
+     "subtitle": "WoO 59",
+     "videos": [
+      {
+       "id": "D2fwllex39o",
+       "start": 2386,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "beethoven-vc",
+     "title": "바이올린 협주곡",
+     "subtitle": "라장조, Op. 61",
+     "videos": [
+      {
+       "id": "D2fwllex39o",
+       "start": 2533,
+       "part": "2악장 라르게토",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "beethoven-vs5",
+     "title": "바이올린 소나타 5번 ‘봄’",
+     "subtitle": "Op. 24",
+     "videos": [
+      {
+       "id": "D2fwllex39o",
+       "start": 3156,
+       "part": "1악장 알레그로",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "beethoven-ps17",
+     "title": "피아노 소나타 17번 ‘템페스트’",
+     "subtitle": "Op. 31-2",
+     "videos": [
+      {
+       "id": "D2fwllex39o",
+       "start": 3733,
+       "part": "3악장 알레그레토",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "beethoven-ps10",
+     "title": "피아노 소나타 10번",
+     "subtitle": "Op. 14-2",
+     "videos": [
+      {
+       "id": "D2fwllex39o",
+       "start": 4064,
+       "part": "1악장 알레그로",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "beethoven-ps23",
+     "title": "피아노 소나타 23번 ‘열정’",
+     "subtitle": "Op. 57",
+     "videos": [
+      {
+       "id": "D2fwllex39o",
+       "start": 4490,
+       "part": "3악장 알레그로",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "beethoven-sym7",
+     "title": "교향곡 7번",
+     "subtitle": "Op. 92",
+     "videos": [
+      {
+       "id": "D2fwllex39o",
+       "start": 4805,
+       "part": "2악장 알레그레토",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "beethoven-pc4",
+     "title": "피아노 협주곡 4번",
+     "subtitle": "Op. 58",
+     "videos": [
+      {
+       "id": "D2fwllex39o",
+       "start": 5355,
+       "part": "2악장 안단테 콘 모토",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "beethoven-magic-flute",
+     "title": "‘마술피리’ 주제에 의한 변주곡",
+     "subtitle": "모차르트의 오페라 주제",
+     "videos": [
+      {
+       "id": "D2fwllex39o",
+       "start": 5654,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "beethoven-egmont",
+     "title": "에그몬트 서곡",
+     "subtitle": "Op. 84",
+     "videos": [
+      {
+       "id": "D2fwllex39o",
+       "start": 6214,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "beethoven-vs9",
+     "title": "바이올린 소나타 9번 ‘크로이처’",
+     "subtitle": "Op. 47",
+     "videos": [
+      {
+       "id": "D2fwllex39o",
+       "start": 6708,
+       "part": "1악장 아다지오",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schubert",
+   "name": "슈베르트",
+   "fullName": "프란츠 슈베르트",
+   "years": "1797–1828",
+   "country": "오스트리아",
+   "works": [
+    {
+     "id": "schubert-trout",
+     "title": "송어",
+     "subtitle": "가곡 D. 550 · 피아노 오중주 D. 667",
+     "videos": [
+      {
+       "id": "MK79MKfNG5U",
+       "start": 0,
+       "part": "",
+       "performer": "크리스티안 베자위덴하우트 (피아노), 계몽시대 오케스트라",
+       "title": "Kristian Bezuidenhout plays Schubert's Trout",
+       "note": "피아노 오중주, 악단 채널",
+       "embed": true
+      },
+      {
+       "id": "IsBbNHAHQF4",
+       "start": 0,
+       "part": "",
+       "performer": "이안 보스트리지 (테너)",
+       "title": "Ian Bostridge- Die Forelle",
+       "note": "가곡",
+       "embed": true
+      },
+      {
+       "id": "CwFeshwZPUA",
+       "start": 0,
+       "part": "",
+       "performer": "뒤 프레, 펄먼, 바렌보임, 메타, 주커만",
+       "title": "Du Pré, Perlman, Barenboim, Mehta, Zukerman: Schubert - Piano-Quintet \"Trout\" in A Major, D.667",
+       "note": "피아노 오중주",
+       "embed": false
+      },
+      {
+       "id": "DyTpy8IzUrs",
+       "start": 2988,
+       "part": "4악장 (피아노 오중주)",
+       "performer": "연주자 확인 안 됨",
+       "title": "힐링클래식",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "MHYribQS-Ew",
+       "start": 7768,
+       "part": "1악장 알레그로 비바체 (피아노 오중주)",
+       "performer": "아마티 체임버 앙상블",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "MHYribQS-Ew",
+       "start": 4440,
+       "part": "2악장 안단테 (피아노 오중주)",
+       "performer": "아마티 체임버 앙상블",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "MHYribQS-Ew",
+       "start": 19497,
+       "part": "3악장 스케르초, 프레스토 (피아노 오중주)",
+       "performer": "아마티 체임버 앙상블",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "MHYribQS-Ew",
+       "start": 6483,
+       "part": "4악장 주제와 변주 (피아노 오중주)",
+       "performer": "아마티 체임버 앙상블",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "MHYribQS-Ew",
+       "start": 19076,
+       "part": "5악장 알레그로 주스토 (피아노 오중주)",
+       "performer": "아마티 체임버 앙상블",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "schubert-ave-maria",
+     "title": "아베 마리아",
+     "subtitle": "D. 839",
+     "videos": [
+      {
+       "id": "CM0W98t9KSU",
+       "start": 0,
+       "part": "",
+       "performer": "바버라 보니 (소프라노)",
+       "title": "Barbara Bonney: Ave Maria by Schubert",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "kmsHL_nF5GQ",
+       "start": 0,
+       "part": "",
+       "performer": "제시 노먼 (소프라노)",
+       "title": "Schubert - Ave Maria - Jessye Norman",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "9BQK9DwhZtQ",
+       "start": 0,
+       "part": "",
+       "performer": "키리 테 카나와 (소프라노)",
+       "title": "Schubert: Ave Maria, D.839",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "T8dt3bwVKaE",
+       "start": 3270,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "MHYribQS-Ew",
+       "start": 23699,
+       "part": "",
+       "performer": "잉그리드 케르테시, 라슬로 코바치 지휘, 카메라타 부다페스트",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "schubert-sym8",
+     "title": "미완성 교향곡",
+     "subtitle": "교향곡 8번 D. 759",
+     "videos": [
+      {
+       "id": "TMGrBzkbvPk",
+       "start": 0,
+       "part": "",
+       "performer": "장크리스토프 스피노지 지휘, 로열 스톡홀름 필하모닉",
+       "title": "Schubert Symphony No. 8 \"Unfinished\" / Royal Stockholm Philharmonic Orchestra / J-C Spinosi",
+       "note": "악단 채널",
+       "embed": true
+      },
+      {
+       "id": "uWnKMzAedK4",
+       "start": 0,
+       "part": "",
+       "performer": "레너드 번스타인 지휘",
+       "title": "Franz Schubert Symphony No.8 \"Unfinished\" D 759, Leonard Bernstein",
+       "note": "악단은 영상 제목에 없음",
+       "embed": true
+      },
+      {
+       "id": "jSAihapttP4",
+       "start": 0,
+       "part": "",
+       "performer": "오토 클렘페러 지휘",
+       "title": "Schubert: Symphony No. 8 \"Unfinished\" [Klemperer]",
+       "note": "악단은 영상 제목에 없음",
+       "embed": true
+      },
+      {
+       "id": "MHYribQS-Ew",
+       "start": 12596,
+       "part": "1악장 알레그로 모데라토",
+       "performer": "헤르베르트 블롬슈테트 지휘, 드레스덴 슈타츠카펠레",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "MHYribQS-Ew",
+       "start": 2616,
+       "part": "2악장 안단테 콘 모토",
+       "performer": "헤르베르트 블롬슈테트 지휘, 드레스덴 슈타츠카펠레",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "schubert-d810",
+     "title": "현악 4중주 14번 ‘죽음과 소녀’",
+     "subtitle": "라단조, D. 810",
+     "videos": [
+      {
+       "id": "MHYribQS-Ew",
+       "start": 15442,
+       "part": "1악장 알레그로",
+       "performer": "디오게네스 4중주단",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "MHYribQS-Ew",
+       "start": 14053,
+       "part": "2악장 안단테 콘 모토",
+       "performer": "디오게네스 4중주단",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "MHYribQS-Ew",
+       "start": 19755,
+       "part": "3악장 스케르초, 알레그로 몰토",
+       "performer": "디오게네스 4중주단",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "MHYribQS-Ew",
+       "start": 20002,
+       "part": "4악장 프레스토, 프레스티시모",
+       "performer": "디오게네스 4중주단",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "schubert-sym9",
+     "title": "교향곡 9번 ‘그레이트’",
+     "subtitle": "다장조, D. 944",
+     "videos": [
+      {
+       "id": "MHYribQS-Ew",
+       "start": 17685,
+       "part": "1악장 안단테, 알레그로 마 논 트로포",
+       "performer": "블라디미르 란데 지휘, 상트페테르부르크 심포니 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "MHYribQS-Ew",
+       "start": 1079,
+       "part": "2악장 안단테 콘 모토",
+       "performer": "블라디미르 란데 지휘, 상트페테르부르크 심포니 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "MHYribQS-Ew",
+       "start": 22184,
+       "part": "3악장 스케르초, 알레그로 비바체",
+       "performer": "블라디미르 란데 지휘, 상트페테르부르크 심포니 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "MHYribQS-Ew",
+       "start": 23038,
+       "part": "4악장 알레그로 비바체",
+       "performer": "블라디미르 란데 지휘, 상트페테르부르크 심포니 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "schubert-d929",
+     "title": "피아노 3중주 2번",
+     "subtitle": "내림마장조, D. 929",
+     "videos": [
+      {
+       "id": "MHYribQS-Ew",
+       "start": 18383,
+       "part": "1악장 알레그로",
+       "performer": "암스테르담 피아노 3중주단",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "MHYribQS-Ew",
+       "start": 9009,
+       "part": "2악장 안단테 콘 모토",
+       "performer": "암스테르담 피아노 3중주단",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "MHYribQS-Ew",
+       "start": 8582,
+       "part": "3악장 스케르찬도, 알레그로 모데라토",
+       "performer": "암스테르담 피아노 3중주단",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "MHYribQS-Ew",
+       "start": 6961,
+       "part": "4악장 알레그로 모데라토",
+       "performer": "암스테르담 피아노 3중주단",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "schubert-arpeggione",
+     "title": "아르페지오네 소나타",
+     "subtitle": "가단조, D. 821",
+     "videos": [
+      {
+       "id": "MHYribQS-Ew",
+       "start": 10790,
+       "part": "1악장 알레그로 모데라토",
+       "performer": "티모라 로슬러 (첼로), 클라라 뷔르츠 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "MHYribQS-Ew",
+       "start": 475,
+       "part": "2악장 아다지오",
+       "performer": "티모라 로슬러 (첼로), 클라라 뷔르츠 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "MHYribQS-Ew",
+       "start": 11436,
+       "part": "3악장 알레그레토",
+       "performer": "티모라 로슬러 (첼로), 클라라 뷔르츠 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "schubert-d899",
+     "title": "4개의 즉흥곡",
+     "subtitle": "D. 899",
+     "videos": [
+      {
+       "id": "MHYribQS-Ew",
+       "start": 5274,
+       "part": "2번 내림마장조, 알레그로",
+       "performer": "세르조 피오렌티노 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "MHYribQS-Ew",
+       "start": 167,
+       "part": "3번 내림사장조, 안단테",
+       "performer": "세르조 피오렌티노 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "schubert-d935",
+     "title": "4개의 즉흥곡",
+     "subtitle": "D. 935",
+     "videos": [
+      {
+       "id": "MHYribQS-Ew",
+       "start": 4880,
+       "part": "2번 내림가장조",
+       "performer": "클라라 뷔르츠 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "MHYribQS-Ew",
+       "start": 5577,
+       "part": "3번 내림나장조",
+       "performer": "클라라 뷔르츠 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "schubert-d780",
+     "title": "악흥의 순간",
+     "subtitle": "D. 780, 피아노 소품 6곡",
+     "videos": [
+      {
+       "id": "MHYribQS-Ew",
+       "start": 9558,
+       "part": "3번 바단조, 알레그레토 모데라토",
+       "performer": "폴케 나우타 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "schubert-d940",
+     "title": "네 손을 위한 환상곡",
+     "subtitle": "바단조, D. 940",
+     "videos": [
+      {
+       "id": "MHYribQS-Ew",
+       "start": 9683,
+       "part": "1. 알레그로",
+       "performer": "피아노 듀오 판 페인 (예룬 판 페인, 마르턴 판 페인)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "MHYribQS-Ew",
+       "start": 9961,
+       "part": "2. 라르고",
+       "performer": "피아노 듀오 판 페인 (예룬 판 페인, 마르턴 판 페인)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "MHYribQS-Ew",
+       "start": 10135,
+       "part": "3. 알레그로 비바체",
+       "performer": "피아노 듀오 판 페인 (예룬 판 페인, 마르턴 판 페인)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "MHYribQS-Ew",
+       "start": 10479,
+       "part": "4. 처음 빠르기로",
+       "performer": "피아노 듀오 판 페인 (예룬 판 페인, 마르턴 판 페인)",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "schubert-d960",
+     "title": "피아노 소나타 21번",
+     "subtitle": "내림나장조, D. 960",
+     "videos": [
+      {
+       "id": "MHYribQS-Ew",
+       "start": 6243,
+       "part": "3악장 스케르초",
+       "performer": "클라라 뷔르츠 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "schubert-rosamunde",
+     "title": "로자문데",
+     "subtitle": "연극 음악, D. 797",
+     "videos": [
+      {
+       "id": "MHYribQS-Ew",
+       "start": 20886,
+       "part": "2번 발레, 알레그로 모데라토",
+       "performer": "빌리 보스콥스키 지휘, 드레스덴 슈타츠카펠레, 라이프치히 방송 합창단, 일레아나 코트루바스, 호르스트 노이만",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "MHYribQS-Ew",
+       "start": 13870,
+       "part": "3번 2막 뒤 간주곡, 안단테",
+       "performer": "빌리 보스콥스키 지휘, 드레스덴 슈타츠카펠레, 라이프치히 방송 합창단, 일레아나 코트루바스, 호르스트 노이만",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "MHYribQS-Ew",
+       "start": 2537,
+       "part": "6번 목동의 가락, 안단테",
+       "performer": "빌리 보스콥스키 지휘, 드레스덴 슈타츠카펠레, 라이프치히 방송 합창단, 일레아나 코트루바스",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "MHYribQS-Ew",
+       "start": 690,
+       "part": "9번 발레, 안단티노",
+       "performer": "빌리 보스콥스키 지휘, 드레스덴 슈타츠카펠레, 라이프치히 방송 합창단, 일레아나 코트루바스",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "schubert-d804",
+     "title": "현악 4중주 13번 ‘로자문데’",
+     "subtitle": "가단조, D. 804",
+     "videos": [
+      {
+       "id": "MHYribQS-Ew",
+       "start": 16861,
+       "part": "1악장 알레그로 마 논 트로포",
+       "performer": "디오게네스 4중주단",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "MHYribQS-Ew",
+       "start": 3946,
+       "part": "2악장 안단테",
+       "performer": "디오게네스 4중주단",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "MHYribQS-Ew",
+       "start": 16420,
+       "part": "3악장 미뉴에트, 알레그레토",
+       "performer": "디오게네스 4중주단",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "MHYribQS-Ew",
+       "start": 14966,
+       "part": "4악장 알레그로 모데라토",
+       "performer": "디오게네스 4중주단",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "schubert-sym5",
+     "title": "교향곡 5번",
+     "subtitle": "내림나장조, D. 485",
+     "videos": [
+      {
+       "id": "MHYribQS-Ew",
+       "start": 1889,
+       "part": "2악장 안단테 콘 모토",
+       "performer": "헤르베르트 블롬슈테트 지휘, 드레스덴 슈타츠카펠레",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "MHYribQS-Ew",
+       "start": 20536,
+       "part": "4악장 알레그로 비바체",
+       "performer": "헤르베르트 블롬슈테트 지휘, 드레스덴 슈타츠카펠레",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "schubert-sym4",
+     "title": "교향곡 4번 ‘비극적’",
+     "subtitle": "다단조, D. 417",
+     "videos": [
+      {
+       "id": "MHYribQS-Ew",
+       "start": 13285,
+       "part": "1악장 아다지오 몰토",
+       "performer": "헤르베르트 블롬슈테트 지휘, 드레스덴 슈타츠카펠레",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "MHYribQS-Ew",
+       "start": 3375,
+       "part": "2악장 안단테",
+       "performer": "헤르베르트 블롬슈테트 지휘, 드레스덴 슈타츠카펠레",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "MHYribQS-Ew",
+       "start": 11933,
+       "part": "3악장 미뉴에트, 알레그로 비바체",
+       "performer": "헤르베르트 블롬슈테트 지휘, 드레스덴 슈타츠카펠레",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "MHYribQS-Ew",
+       "start": 12133,
+       "part": "4악장 알레그로",
+       "performer": "헤르베르트 블롬슈테트 지휘, 드레스덴 슈타츠카펠레",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "schubert-sym3",
+     "title": "교향곡 3번",
+     "subtitle": "라장조, D. 200",
+     "videos": [
+      {
+       "id": "MHYribQS-Ew",
+       "start": 21330,
+       "part": "1악장 아다지오 마에스토소, 알레그로 콘 브리오",
+       "performer": "헤르베르트 블롬슈테트 지휘, 드레스덴 슈타츠카펠레",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "MHYribQS-Ew",
+       "start": 21906,
+       "part": "4악장 프레스토 비바체",
+       "performer": "헤르베르트 블롬슈테트 지휘, 드레스덴 슈타츠카펠레",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "schubert-staendchen-d889",
+     "title": "세레나데 ‘들어라, 종달새를’ (리스트 편곡)",
+     "subtitle": "D. 889, 피아노 편곡",
+     "videos": [
+      {
+       "id": "MHYribQS-Ew",
+       "start": 0,
+       "part": "",
+       "performer": "조반니 도리아 밀리에타 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mendelssohn",
+   "name": "멘델스존",
+   "fullName": "펠릭스 멘델스존",
+   "years": "1809–1847",
+   "country": "독일",
+   "works": [
+    {
+     "id": "mendelssohn-wedding-march",
+     "title": "결혼 행진곡",
+     "subtitle": "‘한여름 밤의 꿈’ Op. 61 중",
+     "videos": [
+      {
+       "id": "T8dt3bwVKaE",
+       "start": 3554,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chopin",
+   "name": "쇼팽",
+   "fullName": "프레데리크 쇼팽",
+   "years": "1810–1849",
+   "country": "폴란드",
+   "works": [
+    {
+     "id": "chopin-nocturne2",
+     "title": "녹턴 2번",
+     "subtitle": "Op. 9-2",
+     "videos": [
+      {
+       "id": "sBydUC6GhNI",
+       "start": 0,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "YGRO05WcNDk",
+       "start": 0,
+       "part": "",
+       "performer": "아르투르 루빈스타인 (피아노)",
+       "title": "Chopin Nocturne Op.9 No.2 (Arthur Rubinstein)",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "wnaP7oiu9B8",
+       "start": 0,
+       "part": "",
+       "performer": "조성진 (피아노)",
+       "title": "Chopin - Nocturne Op. 9, No. 2 [Seong-Jin Cho]",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "XybMQdOJh4U",
+       "start": 0,
+       "part": "",
+       "performer": "발렌티나 리시차 (피아노)",
+       "title": "Valentina Lisitsa. Chopin Nocturne Op 9 No 2",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "DyTpy8IzUrs",
+       "start": 656,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "힐링클래식",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "chopin-raindrop",
+     "title": "빗방울 전주곡",
+     "subtitle": "Op. 28-15",
+     "videos": [
+      {
+       "id": "pCx5g4FnAXU",
+       "start": 0,
+       "part": "",
+       "performer": "조성진 (피아노)",
+       "title": "Seong-Jin Cho – Prelude in D flat major Op. 28 No. 15 (third stage)",
+       "note": "쇼팽 콩쿠르 3차 무대, 쇼팽 협회 채널",
+       "embed": true
+      },
+      {
+       "id": "DD6HeCQrAoo",
+       "start": 0,
+       "part": "",
+       "performer": "알리스 사라 오트 (피아노)",
+       "title": "Alice Sara Ott plays Chopin's Prelude Op. 28, No. 15 \"Raindrop\" アリス=紗良・オット",
+       "note": "연주자 채널",
+       "embed": true
+      },
+      {
+       "id": "GZqDbg7arV0",
+       "start": 0,
+       "part": "",
+       "performer": "블라디미르 호로비츠 (피아노)",
+       "title": "Frederic Chopin - Prelude Op.28 No.15 \"Raindrop\" - Vladimir Horowitz",
+       "note": "",
+       "embed": true
+      }
+     ]
+    },
+    {
+     "id": "chopin-ballade1",
+     "title": "발라드 1번",
+     "subtitle": "Op. 23",
+     "videos": [
+      {
+       "id": "VmFmAvwO1pE",
+       "start": 0,
+       "part": "",
+       "performer": "크리스티안 지메르만 (피아노)",
+       "title": "Chopin Ballade No.1 in G minor, Op. 23 / Krystian Zimerman (with Score)",
+       "note": "악보와 함께",
+       "embed": true
+      },
+      {
+       "id": "SCBlfDF1F_4",
+       "start": 0,
+       "part": "",
+       "performer": "조성진 (피아노)",
+       "title": "Seong Jin Cho - Chopin: Ballade No 1 in G minor Op.23 (2017)",
+       "note": "2017년",
+       "embed": true
+      },
+      {
+       "id": "yt2Dmg4ebh8",
+       "start": 0,
+       "part": "",
+       "performer": "예브게니 키신 (피아노)",
+       "title": "Evgeny Kissin plays Chopin Ballade no.1",
+       "note": "",
+       "embed": true
+      }
+     ]
+    },
+    {
+     "id": "chopin-nocturne1",
+     "title": "녹턴 1번",
+     "subtitle": "Op. 9-1",
+     "videos": [
+      {
+       "id": "DyTpy8IzUrs",
+       "start": 314,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "힐링클래식",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "chopin-nocturne20",
+     "title": "녹턴 20번",
+     "subtitle": "올림다단조, 유작",
+     "videos": [
+      {
+       "id": "DyTpy8IzUrs",
+       "start": 933,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "힐링클래식",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "T8dt3bwVKaE",
+       "start": 3006,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "chopin-prelude4",
+     "title": "전주곡 4번",
+     "subtitle": "Op. 28-4",
+     "videos": [
+      {
+       "id": "DyTpy8IzUrs",
+       "start": 4465,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "힐링클래식",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "chopin-winter-video",
+     "title": "겨울 피아노 모음",
+     "subtitle": "제목은 영상 목록을 따름, 쇼팽의 실제 작품인지 확인 안 됨",
+     "videos": [
+      {
+       "id": "_75hls6lluI",
+       "start": 0,
+       "part": "1. 조용한 겨울 (A Quiet Winter)",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "_75hls6lluI",
+       "start": 183,
+       "part": "2. 소리 없는 눈 (Silent Snowfall)",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "_75hls6lluI",
+       "start": 374,
+       "part": "3. 겨울의 고요 (Winter Serenity)",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "_75hls6lluI",
+       "start": 558,
+       "part": "4. 아침 서리 (Morning Frost)",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "_75hls6lluI",
+       "start": 736,
+       "part": "5. 눈 덮인 침묵 (Snowy Silence)",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "_75hls6lluI",
+       "start": 921,
+       "part": "6. 부드러운 바람 (A Gentle Breeze)",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "_75hls6lluI",
+       "start": 1079,
+       "part": "7. 겨울 햇살 (Winter Sunlight)",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "_75hls6lluI",
+       "start": 1259,
+       "part": "8. 얼어붙은 호수 (Frozen Lake)",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "_75hls6lluI",
+       "start": 1434,
+       "part": "9. 평화로운 아침 (A Peaceful Morning)",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "_75hls6lluI",
+       "start": 1602,
+       "part": "10. 겨울의 몽상 (Winter Reverie)",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "_75hls6lluI",
+       "start": 1792,
+       "part": "11. 눈 위의 발자국 (Snowy Footsteps)",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "_75hls6lluI",
+       "start": 1976,
+       "part": "12. 조용한 왈츠 (A Quiet Waltz)",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "_75hls6lluI",
+       "start": 2153,
+       "part": "13. 12월의 정적 (December Stillness)",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "_75hls6lluI",
+       "start": 2310,
+       "part": "14. 겨울의 우아함 (Winter's Grace)",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "_75hls6lluI",
+       "start": 2493,
+       "end": 2629,
+       "part": "15. 평온한 순간 (A Moment of Peace)",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schumann",
+   "name": "슈만",
+   "fullName": "로베르트 슈만",
+   "years": "1810–1856",
+   "country": "독일",
+   "works": [
+    {
+     "id": "schumann-kinderszenen",
+     "title": "어린이 정경",
+     "subtitle": "Op. 15, 7번이 ‘트로이메라이’",
+     "videos": [
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 1984,
+       "part": "1. 낯선 나라와 사람들",
+       "performer": "카를로 발차레티 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 2083,
+       "part": "2. 이상한 이야기",
+       "performer": "카를로 발차레티 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 2148,
+       "part": "3. 술래잡기",
+       "performer": "카를로 발차레티 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 4737,
+       "part": "4. 조르는 아이",
+       "performer": "카를로 발차레티 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 4783,
+       "part": "5. 만족",
+       "performer": "카를로 발차레티 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 4855,
+       "part": "6. 중요한 사건",
+       "performer": "카를로 발차레티 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 4904,
+       "part": "7. 트로이메라이 (꿈)",
+       "performer": "카를로 발차레티 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 13734,
+       "part": "8. 난롯가에서",
+       "performer": "카를로 발차레티 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 13787,
+       "part": "9. 목마의 기사",
+       "performer": "카를로 발차레티 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 13824,
+       "part": "10. 너무 진지하게",
+       "performer": "카를로 발차레티 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 13919,
+       "part": "11. 겁주기",
+       "performer": "카를로 발차레티 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 14009,
+       "part": "12. 잠드는 아이",
+       "performer": "카를로 발차레티 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 14119,
+       "part": "13. 시인은 말한다",
+       "performer": "카를로 발차레티 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "DyTpy8IzUrs",
+       "start": 3433,
+       "part": "7. 트로이메라이 (꿈)",
+       "performer": "연주자 확인 안 됨",
+       "title": "힐링클래식",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "schumann-pc",
+     "title": "피아노 협주곡 가단조",
+     "subtitle": "Op. 54",
+     "videos": [
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 2177,
+       "part": "1악장 알레그로 아페투오소",
+       "performer": "페터 마크 지휘, 스위스 이탈리아어권 오케스트라, 베네데토 루포",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 3122,
+       "part": "2악장 간주곡, 안단티노 그라치오소",
+       "performer": "페터 마크 지휘, 스위스 이탈리아어권 오케스트라, 베네데토 루포",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 3467,
+       "part": "3악장 알레그로 비바체",
+       "performer": "페터 마크 지휘, 스위스 이탈리아어권 오케스트라, 베네데토 루포",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "schumann-sym1",
+     "title": "교향곡 1번 ‘봄’",
+     "subtitle": "내림나장조, Op. 38",
+     "videos": [
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 8455,
+       "part": "1악장 안단테 운 포코 마에스토소, 알레그로 몰토 비바체",
+       "performer": "페테르 일레니 지휘, 부다페스트 스코어링 심포닉 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 9181,
+       "part": "2악장 라르게토",
+       "performer": "페테르 일레니 지휘, 부다페스트 스코어링 심포닉 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 9621,
+       "part": "3악장 스케르초, 몰토 비바체",
+       "performer": "페테르 일레니 지휘, 부다페스트 스코어링 심포닉 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 9963,
+       "part": "4악장 알레그로 아니마토 에 그라치오소",
+       "performer": "페테르 일레니 지휘, 부다페스트 스코어링 심포닉 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "schumann-kreisleriana",
+     "title": "크라이슬레리아나",
+     "subtitle": "Op. 16",
+     "videos": [
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 5319,
+       "part": "1. 매우 격하게",
+       "performer": "비르지니오 파바라나 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 5489,
+       "part": "2. 아주 그윽하게, 너무 빠르지 않게",
+       "performer": "비르지니오 파바라나 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 6066,
+       "part": "3. 매우 흥분하여",
+       "performer": "비르지니오 파바라나 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 6338,
+       "part": "4. 매우 느리게",
+       "performer": "비르지니오 파바라나 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 6568,
+       "part": "5. 매우 생기 있게",
+       "performer": "비르지니오 파바라나 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 6771,
+       "part": "6. 매우 느리게",
+       "performer": "비르지니오 파바라나 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 7032,
+       "part": "7. 매우 빠르게",
+       "performer": "비르지니오 파바라나 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 7178,
+       "part": "8. 빠르고 유희하듯",
+       "performer": "비르지니오 파바라나 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "schumann-arabeske",
+     "title": "아라베스크",
+     "subtitle": "Op. 18",
+     "videos": [
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 1557,
+       "part": "",
+       "performer": "비르지니오 파바라나 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "schumann-ps2",
+     "title": "피아노 소나타 2번",
+     "subtitle": "사단조, Op. 22",
+     "videos": [
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 12680,
+       "part": "1악장 가능한 한 빠르게",
+       "performer": "레이 펑 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 13048,
+       "part": "2악장 안단티노",
+       "performer": "레이 펑 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 13299,
+       "part": "3악장 스케르초, 매우 빠르고 뚜렷하게",
+       "performer": "레이 펑 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 13404,
+       "part": "4악장 론도, 프레스토",
+       "performer": "레이 펑 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "schumann-op73",
+     "title": "환상 소곡집 (첼로와 피아노)",
+     "subtitle": "Op. 73",
+     "videos": [
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 4093,
+       "part": "1. 부드럽게, 표정을 담아",
+       "performer": "이그나치 가이다모비치 (첼로), 야누시 그젤롱스카 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 4276,
+       "part": "2. 생기 있고 가볍게",
+       "performer": "이그나치 가이다모비치 (첼로), 야누시 그젤롱스카 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 4476,
+       "part": "3. 빠르고 열정적으로",
+       "performer": "이그나치 가이다모비치 (첼로), 야누시 그젤롱스카 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "schumann-op102",
+     "title": "민요풍의 5개 소품",
+     "subtitle": "Op. 102, 첼로와 피아노",
+     "videos": [
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 0,
+       "part": "1. 유머를 담아 (바니타스 바니타툼)",
+       "performer": "이그나치 가이다모비치 (첼로), 야누시 그젤롱스카 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 1287,
+       "part": "2. 느리게",
+       "performer": "이그나치 가이다모비치 (첼로), 야누시 그젤롱스카 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 5082,
+       "part": "3. 빠르지 않게, 풍부한 소리로",
+       "performer": "이그나치 가이다모비치 (첼로), 야누시 그젤롱스카 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 7400,
+       "part": "4. 너무 빠르지 않게",
+       "performer": "이그나치 가이다모비치 (첼로), 야누시 그젤롱스카 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 12497,
+       "part": "5. 힘차고 뚜렷하게",
+       "performer": "이그나치 가이다모비치 (첼로), 야누시 그젤롱스카 (피아노)",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "schumann-trio1",
+     "title": "피아노 3중주 1번",
+     "subtitle": "라단조, Op. 63",
+     "videos": [
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 10377,
+       "part": "1악장 힘과 열정을 담아",
+       "performer": "트리오 이탈리아노 (조반니 바티스타 리곤, 소니그 차케리안, 테오도라 캄파냐로)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 11229,
+       "part": "2악장 생기 있게, 너무 빠르지 않게",
+       "performer": "트리오 이탈리아노 (조반니 바티스타 리곤, 소니그 차케리안, 테오도라 캄파냐로)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 11563,
+       "part": "3악장 느리게, 그윽한 느낌으로",
+       "performer": "트리오 이탈리아노 (조반니 바티스타 리곤, 소니그 차케리안, 테오도라 캄파냐로)",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 11955,
+       "part": "4악장 불같이",
+       "performer": "트리오 이탈리아노 (조반니 바티스타 리곤, 소니그 차케리안, 테오도라 캄파냐로)",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "schumann-op86",
+     "title": "네 대의 호른과 오케스트라를 위한 콘체르트슈튀크",
+     "subtitle": "Op. 86",
+     "videos": [
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 198,
+       "part": "1악장 생기 있게",
+       "performer": "페터 마크 지휘, 스위스 이탈리아어권 오케스트라, 베네데토 루포",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 613,
+       "part": "2악장 로만체, 꽤 느리게",
+       "performer": "페터 마크 지휘, 스위스 이탈리아어권 오케스트라, 베네데토 루포",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 941,
+       "part": "3악장 매우 생기 있게",
+       "performer": "페터 마크 지휘, 스위스 이탈리아어권 오케스트라, 베네데토 루포",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "schumann-op92",
+     "title": "서주와 알레그로 아파시오나토",
+     "subtitle": "Op. 92, 피아노와 오케스트라",
+     "videos": [
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 7517,
+       "part": "1. 서주, 느리게",
+       "performer": "페터 마크 지휘, 스위스 이탈리아어권 오케스트라, 베네데토 루포",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "UqoQ1CZLox0",
+       "start": 7717,
+       "part": "2. 알레그로",
+       "performer": "페터 마크 지휘, 스위스 이탈리아어권 오케스트라, 베네데토 루포",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "liszt",
+   "name": "리스트",
+   "fullName": "프란츠 리스트",
+   "years": "1811–1886",
+   "country": "헝가리",
+   "works": [
+    {
+     "id": "liszt-campanella",
+     "title": "라 캄파넬라",
+     "subtitle": "파가니니 대연습곡 3번 S. 141",
+     "videos": [
+      {
+       "id": "VGXM76s43PI",
+       "start": 0,
+       "part": "",
+       "performer": "예브게니 키신 (피아노)",
+       "title": "Evgeny Kissin plays Liszt La Campanella",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "0-czNkyPQDA",
+       "start": 0,
+       "part": "",
+       "performer": "알리스 사라 오트 (피아노)",
+       "title": "Liszt - La Campanella — Alice Sara Ott",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "BuRMN-FSTa0",
+       "start": 0,
+       "part": "",
+       "performer": "윤디 리 (피아노)",
+       "title": "Liszt - Yundi Li - La Campanella",
+       "note": "",
+       "embed": true
+      }
+     ]
+    },
+    {
+     "id": "liszt-liebestraum3",
+     "title": "사랑의 꿈 3번",
+     "subtitle": "S. 541",
+     "videos": [
+      {
+       "id": "FZ651tNXp0Y",
+       "start": 0,
+       "part": "",
+       "performer": "카티아 부니아티슈빌리 (피아노)",
+       "title": "Khatia Buniatishvili plays Liebestraum No. 3 by Franz Liszt | Verbier Festival 2011",
+       "note": "2011년 베르비에 페스티벌, DW 채널",
+       "embed": true
+      },
+      {
+       "id": "lhW_tRmpLFs",
+       "start": 0,
+       "part": "",
+       "performer": "랑랑 (피아노)",
+       "title": "Lang Lang — Liszt's Liebestraum No. 3 on Steinway & Sons Spirio",
+       "note": "스타인웨이 채널",
+       "embed": true
+      },
+      {
+       "id": "DxNXyoQ38tE",
+       "start": 0,
+       "part": "",
+       "performer": "예브게니 키신 (피아노)",
+       "title": "Evgeny Kissin plays Liszt Liebestraum No. 3 on Liszt's original C. Bechstein piano",
+       "note": "리스트가 쓰던 피아노로 연주",
+       "embed": true
+      },
+      {
+       "id": "BBlYjZM4xsk",
+       "start": 0,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "BBlYjZM4xsk",
+       "start": 1254,
+       "part": "주제 (라몬 레온 에헤아 편곡)",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "liszt-hungarian2",
+     "title": "헝가리 랩소디 2번",
+     "subtitle": "S. 244/2",
+     "videos": [
+      {
+       "id": "DyTpy8IzUrs",
+       "start": 3814,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "힐링클래식",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "liszt-consolations",
+     "title": "위로",
+     "subtitle": "S. 172",
+     "videos": [
+      {
+       "id": "BBlYjZM4xsk",
+       "start": 270,
+       "part": "3번 내림라장조",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "BBlYjZM4xsk",
+       "start": 1386,
+       "part": "4번 내림라장조",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "liszt-romance",
+     "title": "로망스",
+     "subtitle": "S. 169",
+     "videos": [
+      {
+       "id": "BBlYjZM4xsk",
+       "start": 526,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "liszt-annees1",
+     "title": "순례의 해 1년: 스위스",
+     "subtitle": "S. 160",
+     "videos": [
+      {
+       "id": "BBlYjZM4xsk",
+       "start": 647,
+       "part": "2번 발렌슈타트 호숫가에서",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "BBlYjZM4xsk",
+       "start": 2283,
+       "part": "6번 오베르만의 골짜기 (발췌)",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "BBlYjZM4xsk",
+       "start": 797,
+       "part": "7번 목가",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "BBlYjZM4xsk",
+       "start": 974,
+       "part": "8번 향수",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "liszt-annees2",
+     "title": "순례의 해 2년: 이탈리아",
+     "subtitle": "S. 161",
+     "videos": [
+      {
+       "id": "BBlYjZM4xsk",
+       "start": 1543,
+       "part": "4번 페트라르카 소네트 제47번",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "BBlYjZM4xsk",
+       "start": 1892,
+       "part": "5번 페트라르카 소네트 제104번",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "liszt-etude9",
+     "title": "초월적 연습곡 9번 ‘회상’",
+     "subtitle": "S. 139",
+     "videos": [
+      {
+       "id": "BBlYjZM4xsk",
+       "start": 2775,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "strauss2",
+   "name": "요한 슈트라우스 2세",
+   "fullName": "요한 슈트라우스 2세",
+   "years": "1825–1899",
+   "country": "오스트리아",
+   "works": [
+    {
+     "id": "strauss2-blue-danube",
+     "title": "아름답고 푸른 도나우",
+     "subtitle": "Op. 314",
+     "videos": [
+      {
+       "id": "T8dt3bwVKaE",
+       "start": 3809,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brahms",
+   "name": "브람스",
+   "fullName": "요하네스 브람스",
+   "years": "1833–1897",
+   "country": "독일",
+   "works": [
+    {
+     "id": "brahms-sym4",
+     "title": "교향곡 4번",
+     "subtitle": "Op. 98",
+     "videos": [
+      {
+       "id": "uUV5K20xuN4",
+       "start": 0,
+       "part": "",
+       "performer": "카를로스 클라이버 지휘, 바이에른 방송교향악단",
+       "title": "Brahms Sinfonie Nr 4 in e-Moll op 98 Carlos Kleiber Bayerische Rundfunk",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "dRjenG2p72A",
+       "start": 0,
+       "part": "",
+       "performer": "베르나르트 하이팅크 지휘, 콘세르트헤바우 오케스트라",
+       "title": "Brahms - Symphony No.4 In E Minor, Op.98 - Bernard Haitink - Concertgebouw",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "0KBAy7M2w74",
+       "start": 0,
+       "part": "",
+       "performer": "카를 슈리히트 지휘, 빈 필하모닉",
+       "title": "Brahms: Symphony No. 4 / Schuricht · Wiener Philharmoniker",
+       "note": "",
+       "embed": true
+      }
+     ]
+    },
+    {
+     "id": "brahms-hungarian5",
+     "title": "헝가리 무곡 5번",
+     "subtitle": "WoO 1",
+     "videos": [
+      {
+       "id": "uiw7J-0gCoQ",
+       "start": 0,
+       "part": "",
+       "performer": "클라우디오 아바도 지휘, 빈 필하모닉",
+       "title": "HUNGARIAN DANCE No.5 (Brahms) - Wiener Philharmoniker/Claudio Abbado",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "Nzo3atXtm54",
+       "start": 0,
+       "part": "",
+       "performer": "헝가리 심포니 오케스트라 부다페스트",
+       "title": "Johannes Brahms -- Hungarian Dance No.5 - Hungarian Symphony Orchestra Budapest",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "bwl0G7wJNNA",
+       "start": 0,
+       "part": "",
+       "performer": "카라얀 지휘",
+       "title": "Brahms: Hungarian Dance No. 5 in F sharp minor, WoO 1 (Herbert von Karajan)",
+       "note": "악단은 영상 제목에 없음",
+       "embed": true
+      },
+      {
+       "id": "T8dt3bwVKaE",
+       "start": 4367,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tchaikovsky",
+   "name": "차이콥스키",
+   "fullName": "표트르 일리치 차이콥스키",
+   "years": "1840–1893",
+   "country": "러시아",
+   "works": [
+    {
+     "id": "tchaikovsky-pc1",
+     "title": "피아노 협주곡 1번",
+     "subtitle": "Op. 23",
+     "videos": [
+      {
+       "id": "ItSJ_woWnmk",
+       "start": 0,
+       "part": "",
+       "performer": "마르타 아르헤리치 (피아노), 샤를 뒤투아 지휘",
+       "title": "Tchaikovsky Piano Concerto No 1 FULL / Martha Argerich, piano - Charles Dutoit, conductor",
+       "note": "전곡. 악단은 영상 제목에 없음",
+       "embed": true
+      },
+      {
+       "id": "DvenFtOB4-s",
+       "start": 0,
+       "part": "",
+       "performer": "밴 클라이번 (피아노), RCA 빅터 심포니",
+       "title": "Van Cliburn & The RCA Victor Symphony Orchestra - Tchaikovsky's Piano Concerto No. 1 (Full Album)",
+       "note": "음반 전곡",
+       "embed": true
+      },
+      {
+       "id": "sitydYZnu0I",
+       "start": 0,
+       "part": "",
+       "performer": "안나 페도로바 (피아노)",
+       "title": "Anna Fedorova - Tchaikovsky Piano Concerto No 1",
+       "note": "악단은 영상 제목에 없음",
+       "embed": true
+      },
+      {
+       "id": "7_WWz2DSnT8",
+       "start": 0,
+       "part": "1악장 알레그로 논 트로포",
+       "performer": "연주자 확인 안 됨",
+       "title": "차이코프스키 최고의 작품",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "tchaikovsky-swan-lake",
+     "title": "백조의 호수",
+     "subtitle": "Op. 20",
+     "videos": [
+      {
+       "id": "GsYz7l0i0eY",
+       "start": 0,
+       "part": "",
+       "performer": "발레리 게르기예프 지휘",
+       "title": "Tchaikovsky “Swan Lake” Suite｜Gergiev",
+       "note": "모음곡. 악단은 영상 제목에 없음",
+       "embed": true
+      },
+      {
+       "id": "OSVSlddJMn8",
+       "start": 0,
+       "part": "",
+       "performer": "드미트리 필라토프 지휘, 모스크바 국립 심포니",
+       "title": "P.Tchaikovsky Suite from the ballet \"Swan Lake\" Moscow State Symphony Orchestra.D.Filatov conductor",
+       "note": "모음곡, 지휘자 채널",
+       "embed": true
+      },
+      {
+       "id": "9rJoB7y6Ncs",
+       "start": 0,
+       "part": "",
+       "performer": "키로프 발레단",
+       "title": "Tchaikovsky: Swan Lake - The Kirov Ballet",
+       "note": "발레 영상, 워너 클래식 채널. 전곡인지는 확인 못 함",
+       "embed": true
+      },
+      {
+       "id": "7_WWz2DSnT8",
+       "start": 4891,
+       "part": "백조들의 춤",
+       "performer": "연주자 확인 안 됨",
+       "title": "차이코프스키 최고의 작품",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "7_WWz2DSnT8",
+       "start": 5417,
+       "part": "왈츠 가장조",
+       "performer": "연주자 확인 안 됨",
+       "title": "차이코프스키 최고의 작품",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "7_WWz2DSnT8",
+       "start": 5871,
+       "part": "2막 정경",
+       "performer": "연주자 확인 안 됨",
+       "title": "차이코프스키 최고의 작품",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "tchaikovsky-nutcracker",
+     "title": "호두까기 인형",
+     "subtitle": "Op. 71",
+     "videos": [
+      {
+       "id": "JVp_IpNZE0I",
+       "start": 0,
+       "part": "",
+       "performer": "사이먼 래틀 지휘, 베를린 필하모닉",
+       "title": "Tchaikovksy: The Nutcracker (Complete)💂‍♂️🎄 Berlin Phil & Rattle 🎻 Visualizer - HQ Audio ✨ No Ads 🚫",
+       "note": "음악 전곡, 워너 클래식 채널",
+       "embed": true
+      },
+      {
+       "id": "GiEIe0ClGIM",
+       "start": 0,
+       "part": "",
+       "performer": "콘라트 판 알펜 지휘, 신포니아 로테르담",
+       "title": "Tchaikovsky Nutcracker Suite - Sinfonia Rotterdam/ Conrad van Alphen",
+       "note": "모음곡, 악단 채널",
+       "embed": true
+      },
+      {
+       "id": "0yVnPi-UrW4",
+       "start": 0,
+       "part": "",
+       "performer": "카라얀 지휘",
+       "title": "Tchaikovsky: Suite from The Nutcracker, Op. 71a (Herbert von Karajan)",
+       "note": "모음곡. 악단은 영상 제목에 없음",
+       "embed": true
+      },
+      {
+       "id": "xtLoaMfinbU",
+       "start": 0,
+       "part": "",
+       "performer": "마린스키 극장",
+       "title": "Tchaikovsky - The Nutcracker, Ballet in two acts | Mariinsky Theatre (HD 1080p)",
+       "note": "발레 전 2막, 유로아츠 채널",
+       "embed": false
+      },
+      {
+       "id": "T8dt3bwVKaE",
+       "start": 4526,
+       "part": "꽃의 왈츠",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "7_WWz2DSnT8",
+       "start": 4006,
+       "part": "작은 서곡",
+       "performer": "연주자 확인 안 됨",
+       "title": "차이코프스키 최고의 작품",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "7_WWz2DSnT8",
+       "start": 4213,
+       "part": "사탕 요정의 춤",
+       "performer": "연주자 확인 안 됨",
+       "title": "차이코프스키 최고의 작품",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "7_WWz2DSnT8",
+       "start": 4324,
+       "part": "꽃의 왈츠",
+       "performer": "연주자 확인 안 됨",
+       "title": "차이코프스키 최고의 작품",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "tchaikovsky-onegin",
+     "title": "예브게니 오네긴",
+     "subtitle": "오페라, Op. 24",
+     "videos": [
+      {
+       "id": "7_WWz2DSnT8",
+       "start": 536,
+       "part": "3막 폴로네즈",
+       "performer": "연주자 확인 안 됨",
+       "title": "차이코프스키 최고의 작품",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "tchaikovsky-sym6",
+     "title": "교향곡 6번 ‘비창’",
+     "subtitle": "나단조, Op. 74",
+     "videos": [
+      {
+       "id": "7_WWz2DSnT8",
+       "start": 840,
+       "part": "1악장 아다지오, 알레그로 논 트로포",
+       "performer": "연주자 확인 안 됨",
+       "title": "차이코프스키 최고의 작품",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "tchaikovsky-vc",
+     "title": "바이올린 협주곡",
+     "subtitle": "라장조, Op. 35",
+     "videos": [
+      {
+       "id": "7_WWz2DSnT8",
+       "start": 1995,
+       "part": "2악장 안단테",
+       "performer": "연주자 확인 안 됨",
+       "title": "차이코프스키 최고의 작품",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "tchaikovsky-marche-slave",
+     "title": "슬라브 행진곡",
+     "subtitle": "Op. 31",
+     "videos": [
+      {
+       "id": "7_WWz2DSnT8",
+       "start": 2406,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "차이코프스키 최고의 작품",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "tchaikovsky-1812",
+     "title": "1812년 서곡",
+     "subtitle": "Op. 49",
+     "videos": [
+      {
+       "id": "7_WWz2DSnT8",
+       "start": 3050,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "차이코프스키 최고의 작품",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "tchaikovsky-sleeping-beauty",
+     "title": "잠자는 숲속의 미녀",
+     "subtitle": "발레, Op. 66",
+     "videos": [
+      {
+       "id": "7_WWz2DSnT8",
+       "start": 4723,
+       "part": "서곡",
+       "performer": "연주자 확인 안 됨",
+       "title": "차이코프스키 최고의 작품",
+       "note": "",
+       "embed": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dvorak",
+   "name": "드보르자크",
+   "fullName": "안토닌 드보르자크",
+   "years": "1841–1904",
+   "country": "체코",
+   "works": [
+    {
+     "id": "dvorak-sym9",
+     "title": "신세계로부터",
+     "subtitle": "교향곡 9번 Op. 95",
+     "videos": [
+      {
+       "id": "jOofzffyDSA",
+       "start": 0,
+       "part": "",
+       "performer": "안드레스 오로스코 에스트라다 지휘, 프랑크푸르트 방송교향악단",
+       "title": "Dvořák: 9. Sinfonie (»Aus der Neuen Welt«) ∙ hr-Sinfonieorchester ∙ Andrés Orozco-Estrada",
+       "note": "악단 채널",
+       "embed": true
+      },
+      {
+       "id": "_9RT2nHD6CQ",
+       "start": 0,
+       "part": "",
+       "performer": "첼리비다케 지휘, 뮌헨 필하모닉",
+       "title": "Dvořák Symphony No 9 \"New World\" Celibidache, Münchner Philharmoniker, 1991",
+       "note": "1991년",
+       "embed": true
+      },
+      {
+       "id": "vvM2ftMo-BY",
+       "start": 0,
+       "part": "",
+       "performer": "카라얀 지휘",
+       "title": "Dvořák - Symphony No. 9 (Karajan, 1985)",
+       "note": "1985년. 악단은 영상 제목에 없음",
+       "embed": true
+      },
+      {
+       "id": "mXzN4CtcBDU",
+       "start": 5550,
+       "part": "1악장 아다지오, 알레그로 몰토",
+       "performer": "오트마르 주이트너 지휘, 베를린 슈타츠카펠레",
+       "title": "The Best of Dvořák",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "mXzN4CtcBDU",
+       "start": 6254,
+       "part": "2악장 라르고",
+       "performer": "오트마르 주이트너 지휘, 베를린 슈타츠카펠레",
+       "title": "The Best of Dvořák",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "mXzN4CtcBDU",
+       "start": 6934,
+       "part": "3악장 스케르초",
+       "performer": "오트마르 주이트너 지휘, 베를린 슈타츠카펠레",
+       "title": "The Best of Dvořák",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "mXzN4CtcBDU",
+       "start": 7405,
+       "part": "4악장 알레그로 콘 푸오코",
+       "performer": "오트마르 주이트너 지휘, 베를린 슈타츠카펠레",
+       "title": "The Best of Dvořák",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "dvorak-cello-concerto",
+     "title": "첼로 협주곡",
+     "subtitle": "Op. 104",
+     "videos": [
+      {
+       "id": "4T36hGccuvE",
+       "start": 0,
+       "part": "",
+       "performer": "재클린 뒤 프레 (첼로), 첼리비다케 지휘",
+       "title": "Dvorak Cello Concerto - Jacqueline du Pré & Celibidache (Live Stockholm 1967) [remastered by Fafner]",
+       "note": "1967년 스톡홀름 실황",
+       "embed": true
+      },
+      {
+       "id": "nJSlmoXpzfM",
+       "start": 0,
+       "part": "",
+       "performer": "므스티슬라프 로스트로포비치 (첼로)",
+       "title": "Dvorák - Concerto in B minor Op. 104 / Mstislav Rostropovich",
+       "note": "악단은 영상 제목에 없음",
+       "embed": true
+      },
+      {
+       "id": "FVKb3DwPFA8",
+       "start": 0,
+       "part": "",
+       "performer": "고티에 카퓌송 (첼로)",
+       "title": "Gautier Capuçon | Dvořák: Cello Concerto",
+       "note": "악단은 영상 제목에 없음",
+       "embed": true
+      },
+      {
+       "id": "fF9zI33Oass",
+       "start": 0,
+       "part": "",
+       "performer": "트룰스 뫼르크 (첼로)",
+       "title": "Truls Mørk: Dvorák Cello Concerto in B minor Op. 104, 1-3 mvt. - 26.01.11",
+       "note": "2011년 1~3악장. 악단은 영상 제목에 없음",
+       "embed": true
+      }
+     ]
+    },
+    {
+     "id": "dvorak-romantic-pieces",
+     "title": "네 개의 낭만적 소품",
+     "subtitle": "Op. 75 중 1~3번",
+     "videos": [
+      {
+       "id": "mXzN4CtcBDU",
+       "start": 0,
+       "part": "1. 알레그로 모데라토",
+       "performer": "길 샤론 (바이올린), 이디트 즈비 (피아노)",
+       "title": "The Best of Dvořák",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "mXzN4CtcBDU",
+       "start": 213,
+       "part": "2. 알레그로 마에스토소",
+       "performer": "길 샤론 (바이올린), 이디트 즈비 (피아노)",
+       "title": "The Best of Dvořák",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "mXzN4CtcBDU",
+       "start": 389,
+       "part": "3. 알레그로 아파시오나토",
+       "performer": "길 샤론 (바이올린), 이디트 즈비 (피아노)",
+       "title": "The Best of Dvořák",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "dvorak-waltz54-1",
+     "title": "왈츠 1번 가장조",
+     "subtitle": "Op. 54-1",
+     "videos": [
+      {
+       "id": "mXzN4CtcBDU",
+       "start": 557,
+       "part": "",
+       "performer": "멜라 테넨바움, 리처드 캡",
+       "title": "The Best of Dvořák",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "mXzN4CtcBDU",
+       "start": 912,
+       "part": "",
+       "performer": "이나 포로시나 (피아노)",
+       "title": "The Best of Dvořák",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "dvorak-humoresque-b138",
+     "title": "유모레스크 올림바장조",
+     "subtitle": "B. 138",
+     "videos": [
+      {
+       "id": "mXzN4CtcBDU",
+       "start": 769,
+       "part": "",
+       "performer": "이나 포로시나 (피아노)",
+       "title": "The Best of Dvořák",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "dvorak-czech-suite",
+     "title": "체코 모음곡",
+     "subtitle": "Op. 39",
+     "videos": [
+      {
+       "id": "mXzN4CtcBDU",
+       "start": 1114,
+       "part": "1. 전주곡 (목가)",
+       "performer": "테오도르 쿠차르 지휘, 야나체크 필하모닉",
+       "title": "The Best of Dvořák",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "mXzN4CtcBDU",
+       "start": 1308,
+       "part": "2. 폴카",
+       "performer": "테오도르 쿠차르 지휘, 야나체크 필하모닉",
+       "title": "The Best of Dvořák",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "mXzN4CtcBDU",
+       "start": 1619,
+       "part": "3. 소우세드스카 (미뉴에트)",
+       "performer": "테오도르 쿠차르 지휘, 야나체크 필하모닉",
+       "title": "The Best of Dvořák",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "dvorak-echo-of-songs",
+     "title": "노래의 메아리 (사이프러스)",
+     "subtitle": "현악 사중주 B. 152",
+     "videos": [
+      {
+       "id": "mXzN4CtcBDU",
+       "start": 1863,
+       "part": "1. 나는 아네, 내 사랑에",
+       "performer": "스타미츠 현악 사중주단",
+       "title": "The Best of Dvořák",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "mXzN4CtcBDU",
+       "start": 2107,
+       "part": "4. 사랑은 우리를 결코 이끌지 않으리",
+       "performer": "스타미츠 현악 사중주단",
+       "title": "The Best of Dvořák",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "mXzN4CtcBDU",
+       "start": 2466,
+       "part": "8. 깊은 숲속 빈터에서",
+       "performer": "스타미츠 현악 사중주단",
+       "title": "The Best of Dvořák",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "dvorak-poetic-pictures",
+     "title": "시적인 음화",
+     "subtitle": "Op. 85",
+     "videos": [
+      {
+       "id": "mXzN4CtcBDU",
+       "start": 2649,
+       "part": "1. 밤길",
+       "performer": "이나 포로시나 (피아노)",
+       "title": "The Best of Dvořák",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "mXzN4CtcBDU",
+       "start": 2961,
+       "part": "4. 봄 노래",
+       "performer": "이나 포로시나 (피아노)",
+       "title": "The Best of Dvořák",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "dvorak-silent-woods",
+     "title": "고요한 숲",
+     "subtitle": "‘보헤미아 숲에서’ Op. 68 중 5번",
+     "videos": [
+      {
+       "id": "mXzN4CtcBDU",
+       "start": 3190,
+       "part": "",
+       "performer": "발터 주스킨트 지휘, 세인트루이스 심포니, 자라 넬소바 (첼로)",
+       "title": "The Best of Dvořák",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "dvorak-romance",
+     "title": "로망스 바단조",
+     "subtitle": "Op. 11",
+     "videos": [
+      {
+       "id": "mXzN4CtcBDU",
+       "start": 3485,
+       "part": "",
+       "performer": "발터 주스킨트 지휘, 세인트루이스 심포니, 루지에로 리치 (바이올린)",
+       "title": "The Best of Dvořák",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "dvorak-carnival",
+     "title": "사육제 서곡",
+     "subtitle": "Op. 92",
+     "videos": [
+      {
+       "id": "mXzN4CtcBDU",
+       "start": 4076,
+       "part": "",
+       "performer": "테오도르 쿠차르 지휘, 야나체크 필하모닉",
+       "title": "The Best of Dvořák",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "dvorak-rondo",
+     "title": "첼로와 관현악을 위한 론도 사단조",
+     "subtitle": "Op. 94",
+     "videos": [
+      {
+       "id": "mXzN4CtcBDU",
+       "start": 4604,
+       "part": "",
+       "performer": "발터 주스킨트 지휘, 세인트루이스 심포니, 자라 넬소바 (첼로)",
+       "title": "The Best of Dvořák",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "dvorak-album-leaf",
+     "title": "앨범 한 장 내림마장조",
+     "subtitle": "B. 158",
+     "videos": [
+      {
+       "id": "mXzN4CtcBDU",
+       "start": 4972,
+       "part": "",
+       "performer": "이나 포로시나 (피아노)",
+       "title": "The Best of Dvořák",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "dvorak-lullaby",
+     "title": "자장가",
+     "subtitle": "B. 188",
+     "videos": [
+      {
+       "id": "mXzN4CtcBDU",
+       "start": 5018,
+       "part": "",
+       "performer": "이나 포로시나 (피아노)",
+       "title": "The Best of Dvořák",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "dvorak-dumka-furiant",
+     "title": "둠카와 푸리안트",
+     "subtitle": "Op. 12",
+     "videos": [
+      {
+       "id": "mXzN4CtcBDU",
+       "start": 5179,
+       "part": "1. 둠카",
+       "performer": "이나 포로시나 (피아노)",
+       "title": "The Best of Dvořák",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "dvorak-polka-e",
+     "title": "폴카 마장조",
+     "subtitle": "B. 3",
+     "videos": [
+      {
+       "id": "mXzN4CtcBDU",
+       "start": 5418,
+       "part": "",
+       "performer": "이나 포로시나 (피아노)",
+       "title": "The Best of Dvořák",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "dvorak-humoresque",
+     "title": "유모레스크",
+     "subtitle": "Op. 101-7 (번호는 짐작)",
+     "videos": [
+      {
+       "id": "T8dt3bwVKaE",
+       "start": 5090,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "smetana",
+   "name": "스메타나",
+   "fullName": "베드르지흐 스메타나",
+   "years": "1824–1884",
+   "country": "체코",
+   "works": [
+    {
+     "id": "smetana-moldau",
+     "title": "몰다우",
+     "subtitle": "‘나의 조국’ 중 제2곡",
+     "videos": [
+      {
+       "id": "W5jCAelYsR0",
+       "start": 0,
+       "part": "",
+       "performer": "아르농쿠르 지휘, 유럽 체임버 오케스트라",
+       "title": "Smetana: Má Vlast: Vltava (Die Moldau) / Harnoncourt / Chamber Orchestra of Europe / styriarte",
+       "note": "스티리아르테 축제 채널",
+       "embed": true
+      },
+      {
+       "id": "ojof821K41c",
+       "start": 0,
+       "part": "",
+       "performer": "카라얀 지휘, 베를린 필하모닉",
+       "title": "Smetana: Ma vlast - Vltava (The Moldau) - Herbert von Karajan, direttore; Berliner Philharmoniker",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "l4j9gqzYOoU",
+       "start": 0,
+       "part": "",
+       "performer": "라파엘 쿠벨리크 지휘",
+       "title": "Bedřich Smetana: Má vlast - II. Vltava (The Moldau) - Rafael Kubelik",
+       "note": "악단은 영상 제목에 없음",
+       "embed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grieg",
+   "name": "그리그",
+   "fullName": "에드바르 그리그",
+   "years": "1843–1907",
+   "country": "노르웨이",
+   "works": [
+    {
+     "id": "grieg-peer-gynt",
+     "title": "페르귄트 모음곡",
+     "subtitle": "1번 Op. 46 · 2번 Op. 55",
+     "videos": [
+      {
+       "id": "TkF8MnDzPCY",
+       "start": 0,
+       "part": "",
+       "performer": "카라얀 지휘, 빈 필하모닉",
+       "title": "E.Grieg Peer Gynt Suite #1,#2 [ H.V.Karajan Vienna-PO ] (1961)",
+       "note": "모음곡 1번과 2번, 1961년",
+       "embed": true
+      },
+      {
+       "id": "mv4cx3C3SZ4",
+       "start": 0,
+       "part": "",
+       "performer": "오토 타우스크 지휘, 림뷔르흐 심포니",
+       "title": "Grieg Peer Gynt Suite no.1 - Live - HD - Limburgs Symfonie Orkest olv. Otto Tausk",
+       "note": "모음곡 1번 실황, 방송사 채널",
+       "embed": true
+      },
+      {
+       "id": "PbGWTCXhBtA",
+       "start": 0,
+       "part": "",
+       "performer": "마르틴 마자네크 지휘, MUSO",
+       "title": "E. Grieg - Peer Gynt, Suite No. 1, Op. 46, Martin Mazánek, MUSO",
+       "note": "모음곡 1번",
+       "embed": true
+      },
+      {
+       "id": "DyTpy8IzUrs",
+       "start": 3592,
+       "part": "아침의 기분",
+       "performer": "연주자 확인 안 됨",
+       "title": "힐링클래식",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "T8dt3bwVKaE",
+       "start": 5288,
+       "part": "아침의 기분",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "grieg-pc",
+     "title": "피아노 협주곡",
+     "subtitle": "Op. 16",
+     "videos": [
+      {
+       "id": "zMq7sKePlQ0",
+       "start": 0,
+       "part": "",
+       "performer": "카티아 부니아티슈빌리 (피아노), 소키예프 지휘",
+       "title": "Khatia Buniatishvili - Grieg - Piano Concerto in A minor - Sokhiev",
+       "note": "악단은 영상 제목에 없음",
+       "embed": true
+      },
+      {
+       "id": "Kjx-AxpZUxQ",
+       "start": 0,
+       "part": "",
+       "performer": "율리아 피셔 (피아노)",
+       "title": "Edvard Grieg / Piano Concerto in Aminor,op.16 / Julia Fischer",
+       "note": "악단은 영상 제목에 없음",
+       "embed": true
+      },
+      {
+       "id": "uXfkuytttB0",
+       "start": 0,
+       "part": "",
+       "performer": "아르투르 루빈스타인 (피아노), 오먼디 지휘",
+       "title": "Grieg: Piano Concerto (1942) Rubinstein/Ormandy NEW MIX",
+       "note": "1942년. 악단은 영상 제목에 없음",
+       "embed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "elgar",
+   "name": "엘가",
+   "fullName": "에드워드 엘가",
+   "years": "1857–1934",
+   "country": "영국",
+   "works": [
+    {
+     "id": "elgar-salut-damour",
+     "title": "사랑의 인사",
+     "subtitle": "Op. 12",
+     "videos": [
+      {
+       "id": "T8dt3bwVKaE",
+       "start": 4928,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "debussy",
+   "name": "드뷔시",
+   "fullName": "클로드 드뷔시",
+   "years": "1862–1918",
+   "country": "프랑스",
+   "works": [
+    {
+     "id": "debussy-clair-de-lune",
+     "title": "달빛",
+     "subtitle": "베르가마스크 모음곡 제3곡",
+     "videos": [
+      {
+       "id": "fZrm9h3JRGs",
+       "start": 0,
+       "part": "",
+       "performer": "랑랑 (피아노)",
+       "title": "Lang Lang – Debussy: Suite bergamasque, L.75: III. Clair de lune",
+       "note": "도이치 그라모폰 채널",
+       "embed": true
+      },
+      {
+       "id": "kh0N1chVlZE",
+       "start": 0,
+       "part": "",
+       "performer": "조성진 (피아노)",
+       "title": "Debussy - Clair de lune [Seong-Jin Cho]",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "Ws4QlQklqR8",
+       "start": 0,
+       "part": "",
+       "performer": "메나헴 프레슬러 (피아노)",
+       "title": "Menahem Pressler - Clair de Lune - Debussy | Podium Witteman",
+       "note": "방송 프로그램 채널",
+       "embed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "satie",
+   "name": "사티",
+   "fullName": "에릭 사티",
+   "years": "1866–1925",
+   "country": "프랑스",
+   "works": [
+    {
+     "id": "satie-gymnopedie1",
+     "title": "짐노페디 1번",
+     "subtitle": "",
+     "videos": [
+      {
+       "id": "DyTpy8IzUrs",
+       "start": 2796,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "힐링클래식",
+       "note": "",
+       "embed": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rachmaninoff",
+   "name": "라흐마니노프",
+   "fullName": "세르게이 라흐마니노프",
+   "years": "1873–1943",
+   "country": "러시아",
+   "works": [
+    {
+     "id": "rachmaninoff-pc2",
+     "title": "피아노 협주곡 2번",
+     "subtitle": "Op. 18",
+     "videos": [
+      {
+       "id": "r9Ba3Z80gh0",
+       "start": 0,
+       "part": "",
+       "performer": "안나 페도로바 (피아노)",
+       "title": "Is This The Most Emotional Rachmaninoff 2 Ever? Anna Fedorova Live",
+       "note": "실황. 악단은 영상 제목에 없음",
+       "embed": true
+      },
+      {
+       "id": "oLiXNpZ-9iA",
+       "start": 0,
+       "part": "",
+       "performer": "엘렌 그리모 (피아노), 아바도 지휘, 루체른 페스티벌 오케스트라",
+       "title": "Hélène Grimaud - Claudio Abbado - Rachmaninov: Piano Concerto No.2 (Lucerne Festival Orchestra)",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "fjAsT-5D0fw",
+       "start": 0,
+       "part": "",
+       "performer": "카티아 부니아티슈빌리 (피아노)",
+       "title": "Rachmaninoff Piano Concerto No. 2. Khatia Buniatishvili's LEGENDARY Performance (Full Concerto)",
+       "note": "전곡. 악단은 영상 제목에 없음",
+       "embed": true
+      }
+     ]
+    },
+    {
+     "id": "rachmaninoff-vocalise",
+     "title": "보칼리제",
+     "subtitle": "Op. 34-14",
+     "videos": [
+      {
+       "id": "Uikwm6PLEvc",
+       "start": 0,
+       "part": "",
+       "performer": "안나 모포 (소프라노), 스토코프스키 지휘, 아메리칸 심포니",
+       "title": "Vocalise Op.34 No.14 (Rachmaninoff) - Anna Moffo, American Symphony Orchestra, Leopold Stokowski",
+       "note": "노래",
+       "embed": true
+      },
+      {
+       "id": "fW630zFA93Y",
+       "start": 0,
+       "part": "",
+       "performer": "키리 테 카나와 (소프라노)",
+       "title": "Dame Kiri Te Kanawa sings \"Vocalise\" - Rachmaninoff",
+       "note": "노래",
+       "embed": true
+      },
+      {
+       "id": "1wTEylWQfcM",
+       "start": 0,
+       "part": "",
+       "performer": "조슈아 벨 (바이올린)",
+       "title": "Joshua Bell - Rachmaninoff - Vocalise",
+       "note": "바이올린 연주",
+       "embed": true
+      }
+     ]
+    },
+    {
+     "id": "rachmaninoff-sym2",
+     "title": "교향곡 2번",
+     "subtitle": "마단조, Op. 27",
+     "videos": [
+      {
+       "id": "T8dt3bwVKaE",
+       "start": 5532,
+       "part": "3악장 아다지오",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stravinsky",
+   "name": "스트라빈스키",
+   "fullName": "이고르 스트라빈스키",
+   "years": "1882–1971",
+   "country": "러시아",
+   "works": [
+    {
+     "id": "stravinsky-rite",
+     "title": "봄의 제전",
+     "subtitle": "발레",
+     "videos": [
+      {
+       "id": "LxokaoE9qK8",
+       "start": 6553,
+       "part": "1부 1. 서주",
+       "performer": "필리프 조르당 지휘, 파리 국립 오페라 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 6745,
+       "part": "1부 2. 봄의 징조",
+       "performer": "필리프 조르당 지휘, 파리 국립 오페라 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 6935,
+       "part": "1부 3. 유괴의 의식",
+       "performer": "필리프 조르당 지휘, 파리 국립 오페라 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 7015,
+       "part": "1부 4. 봄의 윤무",
+       "performer": "필리프 조르당 지휘, 파리 국립 오페라 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 7237,
+       "part": "1부 5. 적대하는 부족들의 의식",
+       "performer": "필리프 조르당 지휘, 파리 국립 오페라 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 7352,
+       "part": "1부 6. 현자의 행렬",
+       "performer": "필리프 조르당 지휘, 파리 국립 오페라 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 7397,
+       "part": "1부 7. 현자",
+       "performer": "필리프 조르당 지휘, 파리 국립 오페라 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 7421,
+       "part": "1부 8. 대지의 춤",
+       "performer": "필리프 조르당 지휘, 파리 국립 오페라 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 7497,
+       "part": "2부 1. 서주",
+       "performer": "필리프 조르당 지휘, 파리 국립 오페라 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 7743,
+       "part": "2부 2. 처녀들의 신비한 원무",
+       "performer": "필리프 조르당 지휘, 파리 국립 오페라 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 7936,
+       "part": "2부 3. 선택된 처녀에 대한 찬미",
+       "performer": "필리프 조르당 지휘, 파리 국립 오페라 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 8030,
+       "part": "2부 4. 조상들의 초혼",
+       "performer": "필리프 조르당 지휘, 파리 국립 오페라 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 8078,
+       "part": "2부 5. 조상들의 의식",
+       "performer": "필리프 조르당 지휘, 파리 국립 오페라 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 8319,
+       "part": "2부 6. 희생의 춤",
+       "performer": "필리프 조르당 지휘, 파리 국립 오페라 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "stravinsky-firebird",
+     "title": "불새",
+     "subtitle": "발레 음악",
+     "videos": [
+      {
+       "id": "LxokaoE9qK8",
+       "start": 2027,
+       "part": "1. 서주",
+       "performer": "투간 소키예프 지휘, 툴루즈 카피톨 국립 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 2219,
+       "part": "2. 불새와 불새의 춤",
+       "performer": "투간 소키예프 지휘, 툴루즈 카피톨 국립 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 2236,
+       "part": "3. 불새의 변주",
+       "performer": "투간 소키예프 지휘, 툴루즈 카피톨 국립 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 2313,
+       "part": "4. 공주들의 호로보드 (론도)",
+       "performer": "투간 소키예프 지휘, 툴루즈 카피톨 국립 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 2627,
+       "part": "5. 카셰이 왕의 지옥의 춤",
+       "performer": "투간 소키예프 지휘, 툴루즈 카피톨 국립 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 2905,
+       "part": "6. 자장가",
+       "performer": "투간 소키예프 지휘, 툴루즈 카피톨 국립 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 3127,
+       "part": "7. 피날레",
+       "performer": "투간 소키예프 지휘, 툴루즈 카피톨 국립 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "stravinsky-petrushka",
+     "title": "페트루슈카",
+     "subtitle": "발레",
+     "videos": [
+      {
+       "id": "LxokaoE9qK8",
+       "start": 0,
+       "part": "1장 사육제 장터",
+       "performer": "알랭 롱바르 지휘, 보르도 아키텐 국립 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 578,
+       "part": "2장 페트루슈카의 방",
+       "performer": "알랭 롱바르 지휘, 보르도 아키텐 국립 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 826,
+       "part": "3장 무어인의 방",
+       "performer": "알랭 롱바르 지휘, 보르도 아키텐 국립 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 1211,
+       "part": "4장 저녁 무렵의 사육제 장터, 페트루슈카의 죽음",
+       "performer": "알랭 롱바르 지휘, 보르도 아키텐 국립 오케스트라",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "stravinsky-vc",
+     "title": "바이올린 협주곡 라장조",
+     "subtitle": "",
+     "videos": [
+      {
+       "id": "LxokaoE9qK8",
+       "start": 3327,
+       "part": "1악장 토카타",
+       "performer": "파트리샤 코파친스카야 (바이올린), 블라디미르 유롭스키 지휘, 런던 필하모닉",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 3655,
+       "part": "2악장 아리아 1",
+       "performer": "파트리샤 코파친스카야 (바이올린), 블라디미르 유롭스키 지휘, 런던 필하모닉",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 3914,
+       "part": "3악장 아리아 2",
+       "performer": "파트리샤 코파친스카야 (바이올린), 블라디미르 유롭스키 지휘, 런던 필하모닉",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 4212,
+       "part": "4악장 카프리치오",
+       "performer": "파트리샤 코파친스카야 (바이올린), 블라디미르 유롭스키 지휘, 런던 필하모닉",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "stravinsky-pulcinella",
+     "title": "풀치넬라",
+     "subtitle": "발레",
+     "videos": [
+      {
+       "id": "LxokaoE9qK8",
+       "start": 4567,
+       "part": "1. 서곡, 알레그로 모데라토",
+       "performer": "슈테판 잔덜링 지휘, 본머스 신포니에타",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 4691,
+       "part": "2. 세레나타 ‘Mentre l’erbetta’",
+       "performer": "이언 보스트리지 (테너), 슈테판 잔덜링 지휘, 본머스 신포니에타",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 4868,
+       "part": "3. 스케르치노, 알레그로",
+       "performer": "슈테판 잔덜링 지휘, 본머스 신포니에타",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 4979,
+       "part": "4. 알레그로",
+       "performer": "슈테판 잔덜링 지휘, 본머스 신포니에타",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 5051,
+       "part": "5. 안단티노",
+       "performer": "슈테판 잔덜링 지휘, 본머스 신포니에타",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 5143,
+       "part": "6. 알레그로",
+       "performer": "슈테판 잔덜링 지휘, 본머스 신포니에타",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "stravinsky-soldat",
+     "title": "병사 이야기",
+     "subtitle": "Histoire du soldat",
+     "videos": [
+      {
+       "id": "LxokaoE9qK8",
+       "start": 9102,
+       "part": "1부 병사의 행진",
+       "performer": "슐로모 민츠, 파스칼 모라게스, 세르조 아촐리니, 마르크 바우어, 다니엘 브레신스키, 뱅상 파스키에, 미셸 체루티",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 9209,
+       "part": "1부 시냇가의 작은 노래",
+       "performer": "슐로모 민츠, 파스칼 모라게스, 세르조 아촐리니, 마르크 바우어, 다니엘 브레신스키, 뱅상 파스키에, 미셸 체루티",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 9362,
+       "part": "1부 병사의 행진 (반복)",
+       "performer": "슐로모 민츠, 파스칼 모라게스, 세르조 아촐리니, 마르크 바우어, 다니엘 브레신스키, 뱅상 파스키에, 미셸 체루티",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 9468,
+       "part": "1부 파스토랄",
+       "performer": "슐로모 민츠, 파스칼 모라게스, 세르조 아촐리니, 마르크 바우어, 다니엘 브레신스키, 뱅상 파스키에, 미셸 체루티",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 9640,
+       "part": "1부 파스토랄 (이어서 끝까지)",
+       "performer": "슐로모 민츠, 파스칼 모라게스, 세르조 아촐리니, 마르크 바우어, 다니엘 브레신스키, 뱅상 파스키에, 미셸 체루티",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 9681,
+       "part": "1부 시냇가의 작은 노래 (이어서)",
+       "performer": "슐로모 민츠, 파스칼 모라게스, 세르조 아촐리니, 마르크 바우어, 다니엘 브레신스키, 뱅상 파스키에, 미셸 체루티",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 9731,
+       "part": "2부 병사의 행진 (반복)",
+       "performer": "슐로모 민츠, 파스칼 모라게스, 세르조 아촐리니, 마르크 바우어, 다니엘 브레신스키, 뱅상 파스키에, 미셸 체루티",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 9831,
+       "part": "2부 왕의 행진",
+       "performer": "슐로모 민츠, 파스칼 모라게스, 세르조 아촐리니, 마르크 바우어, 다니엘 브레신스키, 뱅상 파스키에, 미셸 체루티",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 9993,
+       "part": "2부 작은 음악회",
+       "performer": "슐로모 민츠, 파스칼 모라게스, 세르조 아촐리니, 마르크 바우어, 다니엘 브레신스키, 뱅상 파스키에, 미셸 체루티",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 10171,
+       "part": "2부 탱고",
+       "performer": "슐로모 민츠, 파스칼 모라게스, 세르조 아촐리니, 마르크 바우어, 다니엘 브레신스키, 뱅상 파스키에, 미셸 체루티",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 10307,
+       "part": "2부 왈츠",
+       "performer": "슐로모 민츠, 파스칼 모라게스, 세르조 아촐리니, 마르크 바우어, 다니엘 브레신스키, 뱅상 파스키에, 미셸 체루티",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 10418,
+       "part": "2부 래그타임",
+       "performer": "슐로모 민츠, 파스칼 모라게스, 세르조 아촐리니, 마르크 바우어, 다니엘 브레신스키, 뱅상 파스키에, 미셸 체루티",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 10541,
+       "part": "2부 악마의 춤",
+       "performer": "슐로모 민츠, 파스칼 모라게스, 세르조 아촐리니, 마르크 바우어, 다니엘 브레신스키, 뱅상 파스키에, 미셸 체루티",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 10620,
+       "part": "2부 작은 코랄",
+       "performer": "슐로모 민츠, 파스칼 모라게스, 세르조 아촐리니, 마르크 바우어, 다니엘 브레신스키, 뱅상 파스키에, 미셸 체루티",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 10670,
+       "part": "2부 악마의 노래",
+       "performer": "슐로모 민츠, 파스칼 모라게스, 세르조 아촐리니, 마르크 바우어, 다니엘 브레신스키, 뱅상 파스키에, 미셸 체루티",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 10711,
+       "part": "2부 큰 코랄",
+       "performer": "슐로모 민츠, 파스칼 모라게스, 세르조 아촐리니, 마르크 바우어, 다니엘 브레신스키, 뱅상 파스키에, 미셸 체루티",
+       "title": "",
+       "note": "",
+       "embed": null
+      },
+      {
+       "id": "LxokaoE9qK8",
+       "start": 10969,
+       "part": "2부 악마의 승리 행진",
+       "performer": "슐로모 민츠, 파스칼 모라게스, 세르조 아촐리니, 마르크 바우어, 다니엘 브레신스키, 뱅상 파스키에, 미셸 체루티",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "stravinsky-nightingale",
+     "title": "나이팅게일의 노래",
+     "subtitle": "교향시",
+     "videos": [
+      {
+       "id": "LxokaoE9qK8",
+       "start": 5253,
+       "part": "",
+       "performer": "에르네스트 부어 지휘, 남서독일 방송 교향악단",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "stravinsky-concertino",
+     "title": "콘체르티노",
+     "subtitle": "",
+     "videos": [
+      {
+       "id": "LxokaoE9qK8",
+       "start": 8728,
+       "part": "",
+       "performer": "피에르 불레즈, 앙상블 앵테르콩탱포랭",
+       "title": "",
+       "note": "",
+       "embed": null
+      }
+     ]
+    },
+    {
+     "id": "stravinsky-praeludium",
+     "title": "재즈 밴드를 위한 전주곡",
+     "subtitle": "Praeludium",
+     "videos": [
+      {
+       "id": "LxokaoE9qK8",
+       "start": 8617,
+       "part": "",
+       "performer": "크리스티안 예르비 지휘, MDR 라이프치히 방송 교향악단",
+       "title": "",
+       "note": "실황",
+       "embed": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
