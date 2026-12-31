@@ -194,7 +194,14 @@ body{padding-bottom:var(--dock,0px)}
 .vid.last .now-tag{display:block}
 .vid strong{display:block;line-height:1.45}
 .vid .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.vid .orig{color:var(--accent);-webkit-line-clamp:4}
+.vid .orig{color:var(--accent);-webkit-line-clamp:4;width:fit-content;max-width:100%;padding:3px 0;text-decoration:none;position:relative;z-index:1}
+.orig u{text-underline-offset:3px;text-decoration-thickness:1px}
+.orig:hover u{text-decoration-thickness:2px}
+/* 줄 안에 원제목 링크가 따로 있어 곡 이름만 단추로 두고, 단추가 눌리는 자리는 줄 전체로 넓힌다 */
+.vid>div.go{position:relative}
+.hit{display:block;width:100%;min-height:0;padding:0;border:0;border-radius:0;background:none;color:inherit;text-align:left;text-decoration:none;white-space:normal}
+.hit::after{content:"";position:absolute;inset:0}
+.hit:focus-visible{outline:none}.hit:focus-visible::after{outline:3px solid var(--accent);outline-offset:-3px}
 .tag{color:var(--accent);font-size:14px;font-weight:600}
 .tag.w{color:var(--warn)}
 dialog{border:1px solid var(--line);border-radius:14px;padding:24px;background:var(--card);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
@@ -11275,14 +11282,18 @@ function markLast(w,v){
 }
 /* 이 곡이 들어 있던 유튜브 영상의 원래 제목. SOURCES에 없으면 목록에 적힌 영상 제목 */
 const origin=v=>(SOURCES[v.id]||[])[0]||v.title;
+/* 원제목을 누르면 ‘유튜브 원본’에서 그 영상 자리로 간다. 돌아오면 보던 자리로 */
+let leftAt="";
+const toSource=v=>()=>{leftAt=here;jump={to:"#/sources",key:favKey({id:"source"},{id:v.id,start:0})}};
 /* 연주 한 줄. 즐겨찾기에서는 곡 이름(work)을 앞에 붙인다 */
 function videoRow(w,v,work,edit){
   const blocked=isBlocked(v),out=blocked||!inPage(),name=work?[work,v.part].filter(Boolean).join(", "):v.part||v.performer||v.title||"연주자 미상",on=!!playing&&playing.work===w.id&&same(playing.video,v),fav=isFav(w,v),k=favKey(w,v);
+  const hit=out?h("a",{class:"hit",href:watch(v),target:"_blank",rel:"noopener",onclick(){markLast(w,v);hush()}},h("strong",{},name)):h("button",{type:"button",class:"hit",onclick:()=>play(w,v)},h("strong",{},name));
   const inner=[h("img",{class:"thumb",alt:"",loading:"lazy",src:`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`,onerror(e){e.target.style.visibility="hidden"}}),
-    h("span",{class:"txt"},h("strong",{},name),origin(v)&&origin(v)!==name&&h("span",{class:"small t orig"},h("span",{class:"soft"},"유튜브 원제목 "),origin(v)),(work||v.part)&&v.performer&&h("span",{class:"soft small",style:"display:block"},v.performer),h("span",{class:"soft small len",style:"display:block"},lenText(v)),v.note&&h("span",{class:"soft small",style:"display:block"},v.note),
+    h("div",{class:"txt"},hit,origin(v)&&origin(v)!==name&&h("a",{class:"small t orig",href:"#/sources",onclick:toSource(v)},h("span",{class:"soft"},"유튜브 원제목 "),h("u",{},origin(v))),(work||v.part)&&v.performer&&h("span",{class:"soft small",style:"display:block"},v.performer),h("span",{class:"soft small len",style:"display:block"},lenText(v)),v.note&&h("span",{class:"soft small",style:"display:block"},v.note),
       blocked&&inPage()?h("span",{class:"tag"},"유튜브에서 열려요 ↗"):on?[h("span",{class:"tag"},"듣는 중"),h("span",{class:"prog"},h("i",{"aria-hidden":"true"},h("b",{})),h("span",{},""))]:h("span",{class:"tag now-tag"},"최근에 누른 곡"))];
   return h("li",{class:"row vid"+(on?" on":"")+(lastKey()===k?" last":"")+(found===k?" found":""),"data-key":k},
-    out?h("a",{class:"go",href:watch(v),target:"_blank",rel:"noopener",onclick(){markLast(w,v);hush()}},inner):h("button",{type:"button",class:"go",onclick:()=>play(w,v)},inner),
+    h("div",{class:"go"},inner),
     h("div",{class:"marks"},h("button",{type:"button",class:"star","data-fav":k,"aria-pressed":String(fav),"aria-label":name+" 즐겨찾기",onclick:()=>toggleFav(w,v)},fav?"★":"☆"),
       h("button",{type:"button",class:"pickb","data-lull":k,"aria-pressed":String(isLull(w,v)),"aria-label":name+" 자장가용",onclick:()=>toggleLull(w,v)},(isLull(w,v)?"✓ ":"+ ")+"자장가용"),
       h("button",{type:"button",class:"pickb why","data-why":k,"aria-label":name+" 설명 보기",onclick:()=>tellClip(w,v)},"설명"),
@@ -11318,7 +11329,7 @@ function sourceRow({id,from,who,many,w,v}){
     h("span",{class:"txt"},h("strong",{class:"t"},w.title),line(v.performer),h("span",{class:"soft small len",style:"display:block"},lenText(v)),many&&line(who.length>3?who.slice(0,3).join(", ")+" 등 작곡가 "+who.length+"명":who.join(", ")),
       blocked&&inPage()?h("span",{class:"tag"},"유튜브에서 열려요 ↗"):on?[h("span",{class:"tag"},"듣는 중"),h("span",{class:"prog"},h("i",{"aria-hidden":"true"},h("b",{})),h("span",{},""))]:h("span",{class:"tag now-tag"},"최근에 누른 영상"))];
   const link=x=>url(x.c,x.w),to=x=>()=>{jump={to:link(x),key:favKey(x.w,x.v)}};
-  return h("li",{class:"row vid"+(on?" on":"")+(lastKey()===k?" last":""),"data-key":k},
+  return h("li",{class:"row vid"+(on?" on":"")+(lastKey()===k?" last":"")+(found===k?" found":""),"data-key":k},
     blocked||!inPage()?h("a",{class:"go",href:watch(v),target:"_blank",rel:"noopener",onclick(){markLast(w,v);hush()}},inner):h("button",{type:"button",class:"go",onclick:()=>play(w,v)},inner),
     h("div",{class:"from"},h("div",{class:"links"},h("a",{href:watch(v),target:"_blank",rel:"noopener",onclick:hush,"aria-label":w.title+" 유튜브에서 열기"},"youtu.be/"+id+" ↗"),
       many?h("button",{type:"button","data-from":id,"aria-expanded":String(open),onclick(){openFrom[open?"delete":"add"](id);render();document.querySelector(`[data-from="${id}"]`).focus({preventScroll:true})}},(open?"▾":"▸")+" 가져온 곡 "+from.length+"개")
@@ -12156,7 +12167,7 @@ $("bClear").onclick=()=>{$("q").value="";findNow();$("bClear").hidden=true;$("q"
 /* 목록으로 돌아오면 보던 자리로 */
 const seen={};takeLink();let here=location.hash;
 addEventListener("scroll",()=>{if(location.hash===here)seen[here]=scrollY},{passive:true});
-addEventListener("hashchange",e=>{sorting=false;if($("dlg").open&&$("dlg").querySelector(".tell"))closeDlg();takeLink();if(secret()&&route().quiz!=="play")stop();here=location.hash;found=jump&&jump.to===here?jump.key:"";const back=route().find||route().src||(new URL(e.oldURL).hash||"#/").startsWith((here||"#/").replace(/\/?$/,"/"));const y=back&&seen[here]||0;render();scrollTo(0,y);land()});
+addEventListener("hashchange",e=>{sorting=false;if($("dlg").open&&$("dlg").querySelector(".tell"))closeDlg();takeLink();if(secret()&&route().quiz!=="play")stop();here=location.hash;found=jump&&jump.to===here?jump.key:"";const back=route().find||route().src||here===leftAt&&new URL(e.oldURL).hash==="#/sources"||(new URL(e.oldURL).hash||"#/").startsWith((here||"#/").replace(/\/?$/,"/"));const y=back&&seen[here]||0;render();scrollTo(0,y);land()});
 addEventListener("storage",e=>{if(e.key==="classical.favs"&&e.newValue){if(mergeFavs({}))render()}
   if(e.key==="classical.bank"&&e.newValue&&mergeBank({}))render();
   if(e.key==="classical.lull"&&e.newValue&&mergeLull({}))render();
