@@ -190,6 +190,7 @@ body{padding-bottom:var(--dock,0px)}
 .vid.last .now-tag{display:block}
 .vid strong{display:block;line-height:1.45}
 .vid .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vid .orig{color:var(--accent);-webkit-line-clamp:4}
 .tag{color:var(--accent);font-size:14px;font-weight:600}
 .tag.w{color:var(--warn)}
 dialog{border:1px solid var(--line);border-radius:14px;padding:24px;background:var(--card);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
@@ -10696,11 +10697,13 @@ function markLast(w,v){
   const k=favKey(w,v);LS.set("last",k);
   for(const e of document.querySelectorAll(".vid"))e.classList.toggle("last",e.dataset.key===k);
 }
+/* 이 곡이 들어 있던 유튜브 영상의 원래 제목. SOURCES에 없으면 목록에 적힌 영상 제목 */
+const origin=v=>(SOURCES[v.id]||[])[0]||v.title;
 /* 연주 한 줄. 즐겨찾기에서는 곡 이름(work)을 앞에 붙인다 */
 function videoRow(w,v,work,edit){
   const blocked=isBlocked(v),out=blocked||!inPage(),name=work?[work,v.part].filter(Boolean).join(", "):v.part||v.performer||v.title||"연주자 미상",on=!!playing&&playing.work===w.id&&same(playing.video,v),fav=isFav(w,v),k=favKey(w,v);
   const inner=[h("img",{class:"thumb",alt:"",loading:"lazy",src:`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`,onerror(e){e.target.style.visibility="hidden"}}),
-    h("span",{class:"txt"},h("strong",{},name),(work||v.part)&&v.performer&&h("span",{class:"soft small",style:"display:block"},v.performer),h("span",{class:"soft small len",style:"display:block"},lenText(v)),v.performer&&v.title&&h("span",{class:"soft small t"},v.title),v.note&&h("span",{class:"soft small",style:"display:block"},v.note),
+    h("span",{class:"txt"},h("strong",{},name),origin(v)&&origin(v)!==name&&h("span",{class:"small t orig"},h("span",{class:"soft"},"유튜브 원제목 "),origin(v)),(work||v.part)&&v.performer&&h("span",{class:"soft small",style:"display:block"},v.performer),h("span",{class:"soft small len",style:"display:block"},lenText(v)),v.note&&h("span",{class:"soft small",style:"display:block"},v.note),
       blocked&&inPage()?h("span",{class:"tag"},"유튜브에서 열려요 ↗"):on?[h("span",{class:"tag"},"듣는 중"),h("span",{class:"prog"},h("i",{"aria-hidden":"true"},h("b",{})),h("span",{},""))]:h("span",{class:"tag now-tag"},"최근에 누른 곡"))];
   return h("li",{class:"row vid"+(on?" on":"")+(lastKey()===k?" last":"")+(found===k?" found":""),"data-key":k},
     out?h("a",{class:"go",href:watch(v),target:"_blank",rel:"noopener",onclick(){markLast(w,v);hush()}},inner):h("button",{type:"button",class:"go",onclick:()=>play(w,v)},inner),
@@ -10881,7 +10884,7 @@ let volUi=null;
 /* SOURCES: 원본 영상의 유튜브 제목, 채널, 길이(초), 페이지 안 재생을 막아 두었으면 true (2026-12-31에 유튜브에서 읽음).
    목록(videos)에 영상 제목이 없는 것과 여러 곡을 가져온 영상만 적는다. 없으면 목록에 적힌 제목이 나온다 */
 const SOURCES={
-"kmEmwafLMJ4":["The Best of Haydn"],
+"kmEmwafLMJ4":["The Best of Haydn","HALIDONMUSIC"],
 "UyftAxRQ6zA":["The Best of Monteverdi","HALIDONMUSIC",8911],
 "T8dt3bwVKaE":["역대 가장 위대한 작곡가 Top 20 최고의 명곡 모음","달빛위버 Moonbeam Weaver",6407],
 "oIAGYUCCDfE":["Handel Greatest Works for Keyboard: Piano and Harpsichord","HALIDONMUSIC",6088],
@@ -10895,7 +10898,7 @@ const SOURCES={
 "BBlYjZM4xsk":["Liszt - 12 Beautiful Romantic Piano Masterpieces | 432Hz","Painted Classical Atelier",3525],
 "LxokaoE9qK8":["The Best of Stravinsky | Modernist Masterpieces: Rite of Spring, Petrushka, Firebird","HALIDONMUSIC",11109],
 "tGA1v6gZj1s":["50 Best of Bach","HALIDONMUSIC",12175],
-"DyTpy8IzUrs":["한국인이 좋아하는 클래식 명곡 베스트 15곡 🎧 마음을 위로해주는 클래식 모음","쉼, 🎧 Soothing Echo",4620],
+"DyTpy8IzUrs":["한국인이 좋아하는 클래식 명곡 베스트 15곡 🎧 마음을 위로해주는 클래식 모음🎧 힐링 클래식｜수면 클래식 명곡｜베토벤,쇼팽,모차르트,바흐,사티,슈베르트,슈만,그리그,리스트","쉼, 🎧 Soothing Echo",4620],
 "JHW857NQ8vc":["The Best of Vivaldi","HALIDONMUSIC",8864],
 "Rb0UmrCXxVA":["The Best of Mozart","HALIDONMUSIC",6961],
 "7_WWz2DSnT8":["The Best of Tchaikovsky","HALIDONMUSIC",6050],
@@ -11313,7 +11316,7 @@ function search(cs,ws){
       const work=[...who,w.title,w.subtitle];
       put("work",[w.title,w.subtitle],who,{c,w});memo(w.id,work,{c,w});
       for(const v of w.videos){
-        const own=[v.part,v.performer,v.title,v.note];
+        const own=[v.part,v.performer,origin(v),v.note];
         put("clip",own,work,{c,w,v});memo(favKey(w,v),[...work,...own],{c,w,v});
       }
       const n=noteData&&noteData.works[w.id];
@@ -11359,7 +11362,7 @@ function viewFind(cs,text){
     part("work","곡",x=>go(x,[h("span",{class:"nm"},lit(x.w.title,ws)),soft(lit([x.c.name,x.w.subtitle].filter(Boolean).join(", "),ws))])),
     part("memo","내 멘트",x=>go(x,[h("span",{class:"said"},"✎ ",lit(x.s,ws)),soft(where(x))])),
     part("clip","연주",x=>go(x,[h("strong",{},lit(x.v.part||x.v.performer||x.v.title||"연주자 미상",ws)),soft(lit([x.c.name,x.w.title].join(", "),ws)),
-      [x.v.part&&x.v.performer,(x.v.part||x.v.performer)&&x.v.title,x.v.note].filter(Boolean).map(s=>soft(lit(s,ws)))])),
+      [x.v.part&&x.v.performer,(x.v.part||x.v.performer)&&origin(x.v),x.v.note].filter(Boolean).map(s=>soft(lit(s,ws)))])),
     part("note","설명",x=>go(x,[h("strong",{},lit(x.c.name+", "+x.w.title,ws)),tag(lit(x.t,ws)),soft(lit(x.s,ws,true))],()=>x.v?tellClip(x.w,x.v):tellWork(x.w))),
     noteFail&&h("div",{class:"notice warn keep"},h("p",{},"설명 글을 불러오지 못해서 거기서는 찾지 못했어요."),h("button",{type:"button",onclick(){loadNotes();render()}},"다시 시도")),
     !total&&(noteData||noteFail)&&h("p",{class:"empty"},"낱말을 줄이거나 다른 말로 찾아 보세요.")].filter(Boolean));
