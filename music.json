@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T23:05:00.000Z",
+ "updatedAt": "2026-12-31T14:47:23.000Z",
  "composers": [
   {
    "id": "monteverdi",
@@ -6856,6 +6856,186 @@
        "title": "",
        "note": "",
        "embed": null
+      }
+     ]
+    },
+    {
+     "id": "brahms-sym1",
+     "title": "교향곡 1번",
+     "subtitle": "다단조, Op. 68",
+     "videos": [
+      {
+       "id": "DLeLNUeFSUQ",
+       "start": 367,
+       "part": "2악장 안단테 소스테누토",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
+      }
+     ]
+    },
+    {
+     "id": "brahms-sym2",
+     "title": "교향곡 2번",
+     "subtitle": "라장조, Op. 73",
+     "videos": [
+      {
+       "id": "DLeLNUeFSUQ",
+       "start": 2197,
+       "part": "3악장 알레그레토 그라치오소",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
+      }
+     ]
+    },
+    {
+     "id": "brahms-sym3",
+     "title": "교향곡 3번",
+     "subtitle": "바장조, Op. 90",
+     "videos": [
+      {
+       "id": "DLeLNUeFSUQ",
+       "start": 0,
+       "part": "3악장 포코 알레그레토",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
+      }
+     ]
+    },
+    {
+     "id": "brahms-violin-concerto",
+     "title": "바이올린 협주곡",
+     "subtitle": "라장조, Op. 77",
+     "videos": [
+      {
+       "id": "DLeLNUeFSUQ",
+       "start": 6402,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "세 악장 전체",
+       "embed": true
+      }
+     ]
+    },
+    {
+     "id": "brahms-clarinet-quintet",
+     "title": "클라리넷 5중주",
+     "subtitle": "나단조, Op. 115",
+     "videos": [
+      {
+       "id": "DLeLNUeFSUQ",
+       "start": 883,
+       "part": "1악장 알레그로",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
+      }
+     ]
+    },
+    {
+     "id": "brahms-piano-quartet3",
+     "title": "피아노 4중주 3번 ‘베르테르’",
+     "subtitle": "다단조, Op. 60",
+     "videos": [
+      {
+       "id": "DLeLNUeFSUQ",
+       "start": 1679,
+       "part": "3악장 안단테",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
+      }
+     ]
+    },
+    {
+     "id": "brahms-string-quintet1",
+     "title": "현악 5중주 1번",
+     "subtitle": "바장조, Op. 88",
+     "videos": [
+      {
+       "id": "DLeLNUeFSUQ",
+       "start": 2500,
+       "part": "1악장 알레그로 논 트로포 마 콘 브리오",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "DLeLNUeFSUQ",
+       "start": 3052,
+       "part": "2악장 그라베 에드 아파시오나토",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "DLeLNUeFSUQ",
+       "start": 3671,
+       "part": "3악장 알레그로 에네르지코, 프레스토",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
+      }
+     ]
+    },
+    {
+     "id": "brahms-cello-sonata1",
+     "title": "첼로 소나타 1번",
+     "subtitle": "마단조, Op. 38",
+     "videos": [
+      {
+       "id": "DLeLNUeFSUQ",
+       "start": 4000,
+       "part": "1악장 알레그로 논 트로포",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "DLeLNUeFSUQ",
+       "start": 4897,
+       "part": "2악장 알레그레토 콰시 메누에토",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
+      }
+     ]
+    },
+    {
+     "id": "brahms-string-quartet2",
+     "title": "현악 4중주 2번",
+     "subtitle": "가단조, Op. 51-2",
+     "videos": [
+      {
+       "id": "DLeLNUeFSUQ",
+       "start": 5247,
+       "part": "1악장 알레그로 논 트로포",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "DLeLNUeFSUQ",
+       "start": 5835,
+       "part": "2악장 안단테 모데라토",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
       }
      ]
     }
