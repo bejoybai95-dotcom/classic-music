@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T22:16:54.000Z",
+ "updatedAt": "2026-12-31T22:28:45.000Z",
  "composers": [
   {
    "id": "monteverdi",
@@ -4279,6 +4279,31 @@
    ]
   },
   {
+   "id": "gossec",
+   "name": "고섹",
+   "fullName": "프랑수아조제프 고섹",
+   "years": "1734–1829",
+   "country": "프랑스",
+   "works": [
+    {
+     "id": "gossec-gavotte",
+     "title": "가보트",
+     "subtitle": "라장조, 오페라 ‘로진’ 중",
+     "videos": [
+      {
+       "id": "n3iYIQz9uAs",
+       "start": 2426,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "boccherini",
    "name": "보케리니",
    "fullName": "루이지 보케리니",
@@ -4717,6 +4742,15 @@
        "title": "",
        "note": "",
        "embed": null
+      },
+      {
+       "id": "n3iYIQz9uAs",
+       "start": 1152,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
       }
      ]
     }
@@ -5648,6 +5682,15 @@
        "title": "모차르트 최고의 작품",
        "note": "",
        "embed": null
+      },
+      {
+       "id": "n3iYIQz9uAs",
+       "start": 2898,
+       "part": "2악장 아다지오",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
       }
      ]
     },
@@ -5936,6 +5979,15 @@
        "title": "",
        "note": "",
        "embed": null
+      },
+      {
+       "id": "n3iYIQz9uAs",
+       "start": 0,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
       }
      ]
     },
@@ -5984,6 +6036,15 @@
        "title": "",
        "note": "",
        "embed": null
+      },
+      {
+       "id": "n3iYIQz9uAs",
+       "start": 765,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
       }
      ]
     },
@@ -6348,6 +6409,15 @@
        "title": "",
        "note": "",
        "embed": null
+      },
+      {
+       "id": "n3iYIQz9uAs",
+       "start": 3546,
+       "part": "4악장 주제와 변주 (피아노 오중주)",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
       }
      ]
     },
@@ -6937,6 +7007,22 @@
        "embed": null
       }
      ]
+    },
+    {
+     "id": "schubert-staendchen-d957",
+     "title": "세레나데",
+     "subtitle": "가곡집 ‘백조의 노래’ D. 957 중 4번",
+     "videos": [
+      {
+       "id": "n3iYIQz9uAs",
+       "start": 1366,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
+      }
+     ]
     }
    ]
   },
@@ -7062,6 +7148,15 @@
        "title": "힐링클래식",
        "note": "",
        "embed": null
+      },
+      {
+       "id": "n3iYIQz9uAs",
+       "start": 2194,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
       }
      ]
     },
@@ -7472,6 +7567,15 @@
        "title": "힐링클래식",
        "note": "",
        "embed": null
+      },
+      {
+       "id": "n3iYIQz9uAs",
+       "start": 1748,
+       "part": "7. 트로이메라이 (꿈)",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
       }
      ]
     },
@@ -7970,6 +8074,15 @@
        "title": "",
        "note": "",
        "embed": null
+      },
+      {
+       "id": "n3iYIQz9uAs",
+       "start": 1942,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
       }
      ]
     },
@@ -8606,6 +8719,15 @@
        "title": "차이코프스키 최고의 작품",
        "note": "",
        "embed": null
+      },
+      {
+       "id": "n3iYIQz9uAs",
+       "start": 3278,
+       "part": "2막 정경",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
       }
      ]
     },
@@ -9224,6 +9346,31 @@
        "title": "",
        "note": "",
        "embed": null
+      },
+      {
+       "id": "n3iYIQz9uAs",
+       "start": 937,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
+      }
+     ]
+    },
+    {
+     "id": "dvorak-serenade-strings",
+     "title": "현을 위한 세레나데",
+     "subtitle": "마장조, Op. 22",
+     "videos": [
+      {
+       "id": "n3iYIQz9uAs",
+       "start": 2544,
+       "part": "2악장 왈츠",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
       }
      ]
     }
@@ -9266,6 +9413,31 @@
        "performer": "라파엘 쿠벨리크 지휘",
        "title": "Bedřich Smetana: Má vlast - II. Vltava (The Moldau) - Rafael Kubelik",
        "note": "악단은 영상 제목에 없음",
+       "embed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "massenet",
+   "name": "마스네",
+   "fullName": "쥘 마스네",
+   "years": "1842–1912",
+   "country": "프랑스",
+   "works": [
+    {
+     "id": "massenet-thais",
+     "title": "타이스의 명상곡",
+     "subtitle": "오페라 ‘타이스’ 중",
+     "videos": [
+      {
+       "id": "n3iYIQz9uAs",
+       "start": 3996,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
        "embed": true
       }
      ]
@@ -9328,6 +9500,15 @@
        "title": "",
        "note": "",
        "embed": null
+      },
+      {
+       "id": "n3iYIQz9uAs",
+       "start": 4237,
+       "part": "아침의 기분",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
       }
      ]
     },
@@ -9548,6 +9729,47 @@
        "title": "",
        "note": "",
        "embed": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kreisler",
+   "name": "크라이슬러",
+   "fullName": "프리츠 크라이슬러",
+   "years": "1875–1962",
+   "country": "오스트리아",
+   "works": [
+    {
+     "id": "kreisler-liebesfreud",
+     "title": "사랑의 기쁨",
+     "subtitle": "‘옛 빈의 춤 노래’ 중 1번",
+     "videos": [
+      {
+       "id": "n3iYIQz9uAs",
+       "start": 562,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
+      }
+     ]
+    },
+    {
+     "id": "kreisler-schon-rosmarin",
+     "title": "아름다운 로즈마린",
+     "subtitle": "‘옛 빈의 춤 노래’ 중 3번",
+     "videos": [
+      {
+       "id": "n3iYIQz9uAs",
+       "start": 3434,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
       }
      ]
     }
