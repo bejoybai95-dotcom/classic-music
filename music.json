@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T22:28:45.000Z",
+ "updatedAt": "2026-12-31T22:32:45.000Z",
  "composers": [
   {
    "id": "monteverdi",
@@ -1316,6 +1316,15 @@
        "title": "",
        "note": "",
        "embed": null
+      },
+      {
+       "id": "5cZvgfeN4rk",
+       "start": 283,
+       "part": "",
+       "performer": "메타모르포제 현악 오케스트라, 파벨 류보무드로프",
+       "title": "Top 30 Bach | Famous Classical Music Pieces",
+       "note": "",
+       "embed": true
       }
      ]
     },
@@ -1404,6 +1413,60 @@
        "title": "50 Best of Bach",
        "note": "",
        "embed": null
+      },
+      {
+       "id": "5cZvgfeN4rk",
+       "start": 3826,
+       "part": "1. 프렐류드",
+       "performer": "마시밀리아노 마르티넬리 (첼로)",
+       "title": "Top 30 Bach | Famous Classical Music Pieces",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "5cZvgfeN4rk",
+       "start": 4006,
+       "part": "2. 알르망드",
+       "performer": "마시밀리아노 마르티넬리 (첼로)",
+       "title": "Top 30 Bach | Famous Classical Music Pieces",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "5cZvgfeN4rk",
+       "start": 4262,
+       "part": "3. 쿠랑트",
+       "performer": "마시밀리아노 마르티넬리 (첼로)",
+       "title": "Top 30 Bach | Famous Classical Music Pieces",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "5cZvgfeN4rk",
+       "start": 4416,
+       "part": "4. 사라반드",
+       "performer": "마시밀리아노 마르티넬리 (첼로)",
+       "title": "Top 30 Bach | Famous Classical Music Pieces",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "5cZvgfeN4rk",
+       "start": 4596,
+       "part": "5. 미뉴에트 1·2",
+       "performer": "마시밀리아노 마르티넬리 (첼로)",
+       "title": "Top 30 Bach | Famous Classical Music Pieces",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "5cZvgfeN4rk",
+       "start": 4779,
+       "part": "6. 지그",
+       "performer": "마시밀리아노 마르티넬리 (첼로)",
+       "title": "Top 30 Bach | Famous Classical Music Pieces",
+       "note": "",
+       "embed": true
       }
      ]
     },
@@ -1501,6 +1564,15 @@
        "title": "50 Best of Bach",
        "note": "",
        "embed": null
+      },
+      {
+       "id": "5cZvgfeN4rk",
+       "start": 7776,
+       "part": "아리아",
+       "performer": "루크 포크너 (피아노)",
+       "title": "Top 30 Bach | Famous Classical Music Pieces",
+       "note": "",
+       "embed": true
       }
      ]
     },
@@ -1517,6 +1589,15 @@
        "title": "50 Best of Bach",
        "note": "",
        "embed": null
+      },
+      {
+       "id": "5cZvgfeN4rk",
+       "start": 633,
+       "part": "",
+       "performer": "메타모르포제 현악 오케스트라, 파벨 류보무드로프",
+       "title": "Top 30 Bach | Famous Classical Music Pieces",
+       "note": "",
+       "embed": true
       }
      ]
     },
@@ -1533,6 +1614,31 @@
        "title": "50 Best of Bach",
        "note": "",
        "embed": null
+      },
+      {
+       "id": "5cZvgfeN4rk",
+       "start": 0,
+       "part": "",
+       "performer": "메타모르포제 현악 오케스트라, 파벨 류보무드로프",
+       "title": "Top 30 Bach | Famous Classical Music Pieces",
+       "note": "",
+       "embed": true
+      }
+     ]
+    },
+    {
+     "id": "bach-prelude-c",
+     "title": "전주곡 다장조",
+     "subtitle": "평균율 1권 1번 BWV 846",
+     "videos": [
+      {
+       "id": "5cZvgfeN4rk",
+       "start": 7642,
+       "part": "",
+       "performer": "루크 포크너 (피아노)",
+       "title": "Top 30 Bach | Famous Classical Music Pieces",
+       "note": "",
+       "embed": true
       }
      ]
     },
@@ -1549,6 +1655,15 @@
        "title": "50 Best of Bach",
        "note": "",
        "embed": null
+      },
+      {
+       "id": "5cZvgfeN4rk",
+       "start": 4883,
+       "part": "",
+       "performer": "Mr & Mrs Cello 편곡 (첼로 2대)",
+       "title": "Top 30 Bach | Famous Classical Music Pieces",
+       "note": "",
+       "embed": true
       }
      ]
     },
@@ -1619,6 +1734,15 @@
        "title": "50 Best of Bach",
        "note": "",
        "embed": null
+      },
+      {
+       "id": "5cZvgfeN4rk",
+       "start": 5752,
+       "part": "1. 서곡",
+       "performer": "주세페 란체타 지휘, 피렌체 실내 오케스트라, 안드레아스 블라우 (플루트)",
+       "title": "Top 30 Bach | Famous Classical Music Pieces",
+       "note": "",
+       "embed": true
       }
      ]
     },
@@ -1635,6 +1759,15 @@
        "title": "50 Best of Bach",
        "note": "",
        "embed": null
+      },
+      {
+       "id": "5cZvgfeN4rk",
+       "start": 5245,
+       "part": "1악장 알레그로",
+       "performer": "메타모르포제 현악 오케스트라, 파벨 류보무드로프, 스타니슬라프 솔로비예프",
+       "title": "Top 30 Bach | Famous Classical Music Pieces",
+       "note": "",
+       "embed": true
       }
      ]
     },
@@ -1685,6 +1818,33 @@
        "title": "50 Best of Bach",
        "note": "",
        "embed": null
+      },
+      {
+       "id": "5cZvgfeN4rk",
+       "start": 2517,
+       "part": "1악장 알레그로",
+       "performer": "주세페 란체타 지휘, 피렌체 실내 오케스트라",
+       "title": "Top 30 Bach | Famous Classical Music Pieces",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "5cZvgfeN4rk",
+       "start": 3158,
+       "part": "2악장 아페투오소",
+       "performer": "주세페 란체타 지휘, 피렌체 실내 오케스트라",
+       "title": "Top 30 Bach | Famous Classical Music Pieces",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "5cZvgfeN4rk",
+       "start": 3496,
+       "part": "3악장 알레그로",
+       "performer": "주세페 란체타 지휘, 피렌체 실내 오케스트라",
+       "title": "Top 30 Bach | Famous Classical Music Pieces",
+       "note": "",
+       "embed": true
       }
      ]
     },
@@ -1719,6 +1879,33 @@
        "title": "50 Best of Bach",
        "note": "",
        "embed": null
+      },
+      {
+       "id": "5cZvgfeN4rk",
+       "start": 1561,
+       "part": "1악장 알레그로",
+       "performer": "주세페 란체타 지휘, 피렌체 실내 오케스트라",
+       "title": "Top 30 Bach | Famous Classical Music Pieces",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "5cZvgfeN4rk",
+       "start": 1993,
+       "part": "2악장 안단테",
+       "performer": "주세페 란체타 지휘, 피렌체 실내 오케스트라",
+       "title": "Top 30 Bach | Famous Classical Music Pieces",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "5cZvgfeN4rk",
+       "start": 2212,
+       "part": "3악장 프레스토",
+       "performer": "주세페 란체타 지휘, 피렌체 실내 오케스트라",
+       "title": "Top 30 Bach | Famous Classical Music Pieces",
+       "note": "",
+       "embed": true
       }
      ]
     },
@@ -1753,6 +1940,33 @@
        "title": "50 Best of Bach",
        "note": "",
        "embed": null
+      },
+      {
+       "id": "5cZvgfeN4rk",
+       "start": 890,
+       "part": "1악장",
+       "performer": "주세페 란체타 지휘, 피렌체 실내 오케스트라",
+       "title": "Top 30 Bach | Famous Classical Music Pieces",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "5cZvgfeN4rk",
+       "start": 1248,
+       "part": "2악장 아다지오",
+       "performer": "주세페 란체타 지휘, 피렌체 실내 오케스트라",
+       "title": "Top 30 Bach | Famous Classical Music Pieces",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "5cZvgfeN4rk",
+       "start": 1274,
+       "part": "3악장 알레그로",
+       "performer": "주세페 란체타 지휘, 피렌체 실내 오케스트라",
+       "title": "Top 30 Bach | Famous Classical Music Pieces",
+       "note": "",
+       "embed": true
       }
      ]
     },
@@ -1886,6 +2100,67 @@
      ]
     },
     {
+     "id": "bach-partita2",
+     "title": "파르티타 2번",
+     "subtitle": "다단조, BWV 826",
+     "videos": [
+      {
+       "id": "5cZvgfeN4rk",
+       "start": 6215,
+       "part": "1. 신포니아",
+       "performer": "베네데타 이아르델라 (피아노)",
+       "title": "Top 30 Bach | Famous Classical Music Pieces",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "5cZvgfeN4rk",
+       "start": 6499,
+       "part": "2. 알르망드",
+       "performer": "베네데타 이아르델라 (피아노)",
+       "title": "Top 30 Bach | Famous Classical Music Pieces",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "5cZvgfeN4rk",
+       "start": 6799,
+       "part": "3. 쿠랑트",
+       "performer": "베네데타 이아르델라 (피아노)",
+       "title": "Top 30 Bach | Famous Classical Music Pieces",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "5cZvgfeN4rk",
+       "start": 6943,
+       "part": "4. 사라반드",
+       "performer": "베네데타 이아르델라 (피아노)",
+       "title": "Top 30 Bach | Famous Classical Music Pieces",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "5cZvgfeN4rk",
+       "start": 7169,
+       "part": "5. 론도",
+       "performer": "베네데타 이아르델라 (피아노)",
+       "title": "Top 30 Bach | Famous Classical Music Pieces",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "5cZvgfeN4rk",
+       "start": 7268,
+       "part": "6. 카프리치오",
+       "performer": "베네데타 이아르델라 (피아노)",
+       "title": "Top 30 Bach | Famous Classical Music Pieces",
+       "note": "",
+       "embed": true
+      }
+     ]
+    },
+    {
      "id": "bach-prelude-siloti",
      "title": "전주곡 마단조 (질로티 편곡)",
      "subtitle": "평균율 1권 BWV 855",
@@ -1898,6 +2173,15 @@
        "title": "50 Best of Bach",
        "note": "",
        "embed": null
+      },
+      {
+       "id": "5cZvgfeN4rk",
+       "start": 7466,
+       "part": "",
+       "performer": "베네데타 이아르델라 (피아노)",
+       "title": "Top 30 Bach | Famous Classical Music Pieces",
+       "note": "",
+       "embed": true
       }
      ]
     },
