@@ -99,11 +99,13 @@ ul{list-style:none;margin:0;padding:0}
 .empty{padding:28px 0}
 .empty .btn{margin-top:14px}
 /* 플레이창은 화면 아래에 작게 붙어 있고, 그 위로 목록이 그대로 움직인다. 영상은 유튜브가 정한 최소 크기(200px)보다 작게 하지 않는다 */
-.marks{flex:0 0 52px;display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:6px 0}
+.marks{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:6px 4px}
 .marks .star{flex:0 0 44px;min-height:44px}
 .pickb{min-height:44px;padding:0;font-size:13px;font-weight:600;color:var(--soft)}
 .marks .why{color:var(--accent)}
-@media(min-width:700px){.marks{flex:0 0 auto;flex-direction:row;align-items:center;gap:6px;padding:6px 4px}.pickb{min-width:58px}}
+.marks .pickb{min-width:58px;padding:0 10px}
+/* 좁은 화면에서는 단추 넷이 곡 이름을 밀어내지 않게 곡 아래에 한 줄로 놓는다 */
+@media(max-width:699px){.vid>.go{flex-basis:100%}.marks{flex:1 0 100%;padding:0 4px 4px}.marks .pickb{flex:1 1 auto;padding:0 6px}}
 .head-h{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
 .why{color:var(--accent);font-weight:600}
 .tell h2{margin:0 0 4px;outline:0}
@@ -10772,7 +10774,7 @@ function useWeb(){
 }
 function askWeb(){
   dialog(h("h2",{},"웹 목록으로 바꿀까요?"),
-    h("p",{},"이 기기에서 직접 고치고 올리지 않은 내용은 없어져요. 즐겨찾기와 멘트, ‘유튜브 원본’에서 삭제한 영상은 그대로예요."),
+    h("p",{},"이 기기에서 직접 고치고 올리지 않은 내용은 없어져요. 즐겨찾기와 자장가용 체크, 멘트, ‘유튜브 원본’에서 삭제한 영상은 그대로예요."),
     h("p",{class:"soft",style:"margin-top:8px"},"고친 내용을 남겨 두려면 먼저 ‘저장’에서 파일로 받아 두세요."),
     h("div",{class:"acts end"},h("button",{type:"button",onclick:closeDlg},"취소"),h("button",{type:"button",class:"main",onclick(){closeDlg();useWeb()}},"웹 목록으로 바꾸기")));
 }
@@ -10905,6 +10907,25 @@ function setBank(keys,on){
   if(on&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
   syncSoon();
 }
+/* 자장가용. 즐겨찾기와 같은 방식으로 따로 둔다. 둘은 서로 영향을 주지 않는다 */
+let lull=packFavs(favMap(LS.get("lull")));
+const isLull=(w,v)=>lull.t[favKey(w,v)]>0;
+function mergeLull(t){
+  const was=JSON.stringify(lull.t),now=joinFavs(joinFavs(lull.t,favMap(LS.get("lull"))),t);
+  if(JSON.stringify(now)===was)return false;
+  lull=packFavs(now);storageOk=LS.set("lull",now);return true;
+}
+function setLull(keys,on){
+  mergeLull(Object.fromEntries(keys.map(k=>[k,(on?1:-1)*Math.max(Date.now(),Math.abs(lull.t[k]||0)+1)])));
+  if(on&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+  syncSoon();
+}
+function toggleLull(w,v){
+  const on=isLull(w,v),k=favKey(w,v);
+  setLull([k],!on);render();
+  toast(on?"자장가용에서 뺐어요.":"자장가용으로 체크했어요. 첫 화면의 ‘자장가용’에 모여요.",on&&(()=>{setLull([k],true);render()}));
+  const b=document.querySelector(`[data-lull="${k}"]`);if(b)b.focus({preventScroll:true});
+}
 /* 내 한 줄 멘트. 목록과 따로 두어 웹 목록으로 바꿔도 남는다. 이름은 작곡가 id, 작품 id, 또는 즐겨찾기와 같은 연주 이름이다.
    s: 글(지웠으면 빈 글), t: 마지막으로 쓴 시각. 합칠 때 멘트마다 더 나중 것을 따른다 */
 const MEMOKEY=/^[\w-]+(\/[\w-]{11}@\d+)?$/,MEMOMAX=100;
@@ -10934,9 +10955,9 @@ function toggleFav(w,v){
 /* 즐겨찾기 자동 보관. 페이지를 고쳐 올려도 건드리지 않도록 저장소의 data 가지에 따로 둔다.
    열쇠가 있으면 읽고 쓰고, 없으면 읽기만 한다 */
 const KEEP={branch:"data",path:"favorites.json"};
-const readKept=text=>{const d=JSON.parse(text);if(!d||typeof d.favorites!=="object"||!d.favorites||Array.isArray(d.favorites))throw Error("보관된 즐겨찾기를 읽지 못했어요.");return{t:favMap(d.favorites),order:readOrder(d.order),bank:favMap(d.quiz),gone:goneMap(d.gone)}};
+const readKept=text=>{const d=JSON.parse(text);if(!d||typeof d.favorites!=="object"||!d.favorites||Array.isArray(d.favorites))throw Error("보관된 즐겨찾기를 읽지 못했어요.");return{t:favMap(d.favorites),order:readOrder(d.order),bank:favMap(d.quiz),lull:favMap(d.lullaby),gone:goneMap(d.gone)}};
 /* kept, keptOrder: 마지막으로 확인한 보관 파일의 별표와 순서. 아직 못 읽었으면 kept가 null */
-let kept=null,keptOrder=readOrder(),keptBank={},syncing=null,syncAgain=false,syncTimer=0,syncState="",syncError="";
+let kept=null,keptOrder=readOrder(),keptBank={},keptLull={},syncing=null,syncAgain=false,syncTimer=0,syncState="",syncError="";
 /* 멘트 보관. 저장소가 공개라 누구나 볼 수 있으므로, 직접 ‘다른 기기에서도 보기’를 켠 기기에서만 올린다. 읽기는 모든 기기에서 한다.
    예전 페이지를 열어 둔 기기가 즐겨찾기를 보관할 때 지우지 않도록 파일을 따로 쓴다 */
 const MEMOFILE="memos.json",readKeptMemos=text=>{const d=JSON.parse(text);if(!d||typeof d.memos!=="object"||!d.memos||Array.isArray(d.memos))throw Error("보관된 멘트를 읽지 못했어요.");return readMemos(d.memos)};
@@ -10967,15 +10988,15 @@ async function readData(repo,path,read){
 }
 async function pullFavs(repo){
   const d=await readData(repo,KEEP.path,readKept);
-  if(d){kept=d.t;keptOrder=d.order;keptBank=d.bank;mergeFavs(d.t);mergeBank(d.bank);takeOrder(d.order);mergeGone(d.gone)}
+  if(d){kept=d.t;keptOrder=d.order;keptBank=d.bank;keptLull=d.lull;mergeFavs(d.t);mergeBank(d.bank);mergeLull(d.lull);takeOrder(d.order);mergeGone(d.gone)}
 }
 async function pushFavs(cfg){
   for(let left=3;;){
-    const file=await gh(cfg,`/contents/${KEEP.path}?ref=${KEEP.branch}&t=${Date.now()}`),{t:there,order:thereOrder,bank:thereBank,gone:thereGone}=file?readKept(dec(file.content)):{t:{},order:readOrder(),bank:{},gone:{}};
-    mergeFavs(there);takeOrder(thereOrder);mergeBank(thereBank);mergeGone(thereGone);kept=there;keptOrder=thereOrder;keptBank=thereBank;
-    const mine=favs.t,mineOrder=order,mineBank=bank.t,mineGone=gone;
-    if(file&&Object.keys(mine).every(k=>mine[k]===there[k])&&mineOrder.at===thereOrder.at&&Object.keys(mineBank).every(k=>mineBank[k]===thereBank[k])&&Object.keys(mineGone).every(k=>mineGone[k]===thereGone[k]))return;
-    try{await gh(cfg,"/contents/"+KEEP.path,{method:"PUT",body:JSON.stringify({message:"즐겨찾기 보관",content:enc(JSON.stringify({version:1,favorites:mine,...(mineOrder.at?{order:mineOrder}:{}),...(Object.keys(mineBank).length?{quiz:mineBank}:{}),...(Object.keys(mineGone).length?{gone:mineGone}:{})},null,1)),branch:KEEP.branch,...(file?{sha:file.sha}:{})})});kept=mine;keptOrder=mineOrder;keptBank=mineBank;return}
+    const file=await gh(cfg,`/contents/${KEEP.path}?ref=${KEEP.branch}&t=${Date.now()}`),{t:there,order:thereOrder,bank:thereBank,lull:thereLull,gone:thereGone}=file?readKept(dec(file.content)):{t:{},order:readOrder(),bank:{},lull:{},gone:{}};
+    mergeFavs(there);takeOrder(thereOrder);mergeBank(thereBank);mergeLull(thereLull);mergeGone(thereGone);kept=there;keptOrder=thereOrder;keptBank=thereBank;keptLull=thereLull;
+    const mine=favs.t,mineOrder=order,mineBank=bank.t,mineLull=lull.t,mineGone=gone;
+    if(file&&Object.keys(mine).every(k=>mine[k]===there[k])&&mineOrder.at===thereOrder.at&&Object.keys(mineBank).every(k=>mineBank[k]===thereBank[k])&&Object.keys(mineLull).every(k=>mineLull[k]===thereLull[k])&&Object.keys(mineGone).every(k=>mineGone[k]===thereGone[k]))return;
+    try{await gh(cfg,"/contents/"+KEEP.path,{method:"PUT",body:JSON.stringify({message:"즐겨찾기 보관",content:enc(JSON.stringify({version:1,favorites:mine,...(mineOrder.at?{order:mineOrder}:{}),...(Object.keys(mineBank).length?{quiz:mineBank}:{}),...(Object.keys(mineLull).length?{lullaby:mineLull}:{}),...(Object.keys(mineGone).length?{gone:mineGone}:{})},null,1)),branch:KEEP.branch,...(file?{sha:file.sha}:{})})});kept=mine;keptOrder=mineOrder;keptBank=mineBank;keptLull=mineLull;return}
     catch(e){if(!e.busy||!--left)throw e}
   }
 }
@@ -10983,7 +11004,7 @@ function syncFavs(){
   clearTimeout(syncTimer);syncTimer=0;
   if(syncing){syncAgain=true;return syncing}
   return syncing=(async()=>{
-    const cfg=LS.get("github"),repo=cfg&&cfg.repo||guessRepo(),look=()=>JSON.stringify([memos,favs.t,order,bank.t,gone,syncState,syncError,kept,keptOrder,keptBank]),was=look();
+    const cfg=LS.get("github"),repo=cfg&&cfg.repo||guessRepo(),look=()=>JSON.stringify([memos,favs.t,order,bank.t,lull.t,gone,syncState,syncError,kept,keptOrder,keptBank,keptLull]),was=look();
     do{
       syncAgain=false;
       try{if(cfg&&cfg.token){await pushFavs(cfg);syncState="kept"}else{syncState="";if(repo)await pullFavs(repo)}syncError=""}
@@ -11020,7 +11041,7 @@ function toast(msg,undo){
 function route(){
   const[c,w]=location.hash.replace(/^#\/?/,"").split("/").map(x=>{try{return decodeURIComponent(x)}catch{return ""}});
   const composer=shown().find(x=>x.id===c);
-  return{src:c==="sources",find:c==="search",text:c==="search"&&w||"",quiz:c==="quiz"&&(w==="pick"?"pick":"play"),fav:c==="favorites"||!!composer&&w==="favorites",composer,work:composer&&composer.works.find(x=>x.id===w)};
+  return{src:c==="sources",lull:c==="lullaby",find:c==="search",text:c==="search"&&w||"",quiz:c==="quiz"&&(w==="pick"?"pick":"play"),fav:c==="favorites"||!!composer&&w==="favorites",composer,work:composer&&composer.works.find(x=>x.id===w)};
 }
 const url=(c,w)=>"#/"+c.id+(w?"/"+w.id:"");
 /* arr: 화면에 보이는 줄, real: 지운 영상의 것까지 든 원래 목록 */
@@ -11046,15 +11067,15 @@ function life(years){
 function render(){
   if(drag){drag.late=true;return}
   starts=null;
-  const{composer:c,work:w,fav,quiz:q,find,text,src}=route(),cs=shown();
-  qz=null;$("bEdit").hidden=!!q||find||src;$("find").hidden=!!q&&!!quiz;showText(text);
-  document.title=(q?"듣고 맞히기 | ":fav?"즐겨찾기 | ":find?"찾기 | ":src?"유튜브 원본 | ":"")+(w?w.title+" · "+c.name+" | ":c?c.name+" | ":"")+"클래식 음악 듣기";
+  const{composer:c,work:w,fav,quiz:q,find,text,src,lull:sleepy}=route(),cs=shown();
+  qz=null;$("bEdit").hidden=!!q||find||src||sleepy;$("find").hidden=!!q&&!!quiz;showText(text);
+  document.title=(q?"듣고 맞히기 | ":fav?"즐겨찾기 | ":sleepy?"자장가용 | ":find?"찾기 | ":src?"유튜브 원본 | ":"")+(w?w.title+" · "+c.name+" | ":c?c.name+" | ":"")+"클래식 음악 듣기";
   const busy=fav&&!c?sorting:editing;
   $("bEdit").textContent=busy?"고치기 끝":"고치기";$("bEdit").setAttribute("aria-pressed",busy);$("bEdit").className=busy?"main":"";
   $("cols").className="cols"+(c?" two":" home");
   $("side").replaceChildren(...(c?cs.map(x=>h("a",{href:url(x),"aria-current":x===c?"page":null},x.name)):[]));
   renderNotice();
-  if(find)viewFind(cs,text);else if(src)viewSources();else if(q==="pick")viewPick(cs);else if(q)viewQuiz();else if(fav)viewFavorites(c,cs);else if(!c)viewHome(cs);else if(!w)viewComposer(c);else viewWork(c,w);
+  if(find)viewFind(cs,text);else if(src)viewSources();else if(sleepy)viewLull(cs);else if(q==="pick")viewPick(cs);else if(q)viewQuiz();else if(fav)viewFavorites(c,cs);else if(!c)viewHome(cs);else if(!w)viewComposer(c);else viewWork(c,w);
 }
 function renderNotice(){
   const n=$("notice");n.replaceChildren();
@@ -11065,14 +11086,14 @@ function renderNotice(){
     h("button",{type:"button",onclick:askWeb},"웹 목록으로 바꾸기"),
     h("button",{type:"button",onclick(){state.base=published.updatedAt;conflict=false;persist();render()}},"그냥 두기"));
   else if(state.dirty&&editing)box("","고친 내용은 이 기기에 자동으로 저장됐어요. 다른 기기에서도 보려면 올려 주세요.",h("button",{type:"button",onclick:openSave},"다른 기기에도 올리기"),h("button",{type:"button",onclick:askWeb},"웹 목록으로 바꾸기"));
-  else if(state.dirty&&!route().composer&&!route().fav&&!route().quiz&&!route().find&&!route().src)box("",`이 기기에서 고친 목록이 보이고 있어요(${sizeText(state.data)}). 웹 목록은 ${sizeText(published)}이에요.`,h("button",{type:"button",onclick:askWeb},"웹 목록으로 바꾸기"));
+  else if(state.dirty&&!route().composer&&!route().fav&&!route().quiz&&!route().find&&!route().src&&!route().lull)box("",`이 기기에서 고친 목록이 보이고 있어요(${sizeText(state.data)}). 웹 목록은 ${sizeText(published)}이에요.`,h("button",{type:"button",onclick:askWeb},"웹 목록으로 바꾸기"));
 }
 const homeHead=()=>h("div",{class:"top"},h("h1",{},"누구의 음악을 들을까요?"),h("p",{class:"soft"},"작곡가를 고르면 곡이 나와요."));
 const composerHead=c=>h("div",{class:"top"},h("a",{class:"back",href:"#/"},"← 작곡가 목록"),h("h1",{},c.name),h("p",{class:"soft"},[c.fullName,c.years,c.country].filter(Boolean).join(", ")),memoBtn(c.id,c.name));
-function tabs(c,fav,quiz,src){
-  const n=c?favCount(c):shown().reduce((a,x)=>a+favCount(x),0),base=c?url(c):"#";
+function tabs(c,fav,quiz,src,sleepy){
+  const z=c?0:everySong().filter(x=>isLull(x.w,x.v)).length,n=c?favCount(c):shown().reduce((a,x)=>a+favCount(x),0),base=c?url(c):"#";
   const t=(on,href,text)=>h("a",{href,"aria-current":on?"page":null},text);
-  return h("nav",{class:"tabs","aria-label":"보기"},t(!fav&&!quiz&&!src,c?base:"#/",c?"모든 곡":"작곡가"),t(fav,base+"/favorites","★ 즐겨찾기"+(n?" "+n:"")),!c&&t(quiz,"#/quiz","듣고 맞히기"),!c&&t(src,"#/sources","유튜브 원본"));
+  return h("nav",{class:"tabs","aria-label":"보기"},t(!fav&&!quiz&&!src&&!sleepy,c?base:"#/",c?"모든 곡":"작곡가"),t(fav,base+"/favorites","★ 즐겨찾기"+(n?" "+n:"")),!c&&t(sleepy,"#/lullaby","☾ 자장가용"+(z?" "+z:"")),!c&&t(quiz,"#/quiz","듣고 맞히기"),!c&&t(src,"#/sources","유튜브 원본"));
 }
 /* 기기마다 즐겨찾기 개수가 다를 때 까닭을 알려 준다: 곡 목록이 달라 안 보이거나, 이 기기에만 있거나 */
 const keysIn=d=>new Set(d.composers.flatMap(c=>c.works.flatMap(w=>w.videos.map(v=>favKey(w,v)))));
@@ -11124,6 +11145,21 @@ function viewFavorites(c,cs){
   /* 순서를 바꾸는 동안에는 안내가 위에 끼어들어 줄이 밀리지 않게 아래에 둔다 */
   $("list")[!sort&&(syncState==="failed"||syncState!=="kept"&&(d.mine+d.off||d.moved))?"prepend":"append"](keepNote());
   if(!sort)$("list").prepend(hiddenNote()||"");
+}
+/* 자장가용으로 체크한 곡만 작곡가 순서로 모아 듣는다 */
+function viewLull(cs){
+  const all=songs();
+  $("head").replaceChildren(h("div",{class:"top"},h("h1",{},"자장가용 음악"),h("p",{class:"soft"},"잠들 때 들으려고 체크한 곡이에요. 즐겨찾기와는 따로 모여요.")),tabs(null,false,false,false,true));
+  $("list").replaceChildren(hiddenNote(lull.keys,"자장가용")||"",...(all.length?[playChoice(),
+    h("div",{class:"favacts"},h("button",{type:"button",class:"main",onclick:playAll},"▶ 처음부터 이어 듣기")),
+    ...cs.map(x=>[x,all.filter(y=>y.c===x)]).filter(g=>g[1].length).map(([x,g])=>h("section",{class:"group"},h("h2",{},h("a",{href:url(x)},x.name)),h("ul",{class:"list"},g.map(y=>videoRow(y.w,y.v,y.w.title)))))]:
+    [h("div",{class:"empty"},h("p",{},"아직 자장가용으로 체크한 곡이 없어요."),h("p",{class:"soft"},"곡에 들어가 별표 옆의 ‘자장가용’을 누르면 여기에 모여요."))]),lullNote());
+}
+function lullNote(){
+  const on=Object.keys(keptLull).filter(k=>keptLull[k]>0&&liveKey(k)).length;
+  if(syncState==="kept")return h("p",{class:"small soft keep"},"✓ 자동 보관이 켜져 있어요. 인터넷에 보관된 자장가용: "+on+"개");
+  if(syncState==="failed")return h("div",{class:"notice warn"},h("p",{},"자장가용 체크를 인터넷에 보관하지 못했어요. "+syncError+" 이 브라우저에는 남아 있어요."),h("button",{type:"button",onclick(){syncFavs()}},"다시 시도"),h("button",{type:"button",onclick:openKeep},"열쇠 다시 넣기"));
+  return h("div",{class:"notice"},h("p",{},"이 기기는 자동 보관이 꺼져 있어서, 여기서 한 체크는 이 브라우저에만 남아요. 켜면 다른 기기에서도 보여요."),h("button",{type:"button",onclick:openKeep},"자동 보관 켜기"));
 }
 /* ---------- 즐겨찾기 순서 바꾸기 ---------- */
 /* drag: 지금 끌고 있는 줄. 끄는 동안에는 화면을 새로 그리지 않고 놓을 때 한 번에 그린다 */
@@ -11248,6 +11284,7 @@ function videoRow(w,v,work,edit){
   return h("li",{class:"row vid"+(on?" on":"")+(lastKey()===k?" last":"")+(found===k?" found":""),"data-key":k},
     out?h("a",{class:"go",href:watch(v),target:"_blank",rel:"noopener",onclick(){markLast(w,v);hush()}},inner):h("button",{type:"button",class:"go",onclick:()=>play(w,v)},inner),
     h("div",{class:"marks"},h("button",{type:"button",class:"star","data-fav":k,"aria-pressed":String(fav),"aria-label":name+" 즐겨찾기",onclick:()=>toggleFav(w,v)},fav?"★":"☆"),
+      h("button",{type:"button",class:"pickb","data-lull":k,"aria-pressed":String(isLull(w,v)),"aria-label":name+" 자장가용",onclick:()=>toggleLull(w,v)},(isLull(w,v)?"✓ ":"+ ")+"자장가용"),
       h("button",{type:"button",class:"pickb why","data-why":k,"aria-label":name+" 설명 보기",onclick:()=>tellClip(w,v)},"설명"),
       !blocked&&h("button",{type:"button",class:"pickb","data-bank":k,"aria-pressed":String(inBank(w,v)),"aria-label":name+" 시험에 내기",onclick:()=>toggleBank(w,v)},(inBank(w,v)?"✓ ":"+ ")+"시험")),edit,memoBtn(k,work?name:[w.title,v.part||v.performer].filter(Boolean).join(", ")));
 }
@@ -11293,10 +11330,10 @@ function sourceRow({id,from,who,many,w,v}){
 function askGone({id,from,w}){
   const works=[...new Set(from.map(x=>raw(x.w)))],empty=works.filter(w=>w.videos.every(v=>v.id===id||isGone(v.id))).length;
   const last=[...new Set(from.map(x=>raw(x.c)))].filter(c=>c.works.every(w=>w.videos.length&&w.videos.every(v=>v.id===id||isGone(v.id)))).map(c=>c.name);
-  const stars=from.filter(x=>isFav(x.w,x.v)).length,asks=from.filter(x=>inBank(x.w,x.v)).length,cfg=LS.get("github");
+  const stars=from.filter(x=>isFav(x.w,x.v)).length,asks=from.filter(x=>inBank(x.w,x.v)).length,naps=from.filter(x=>isLull(x.w,x.v)).length,cfg=LS.get("github");
   dialog(h("h2",{},"이 영상을 삭제할까요?"),h("p",{},h("strong",{},w.title)),
-    h("p",{style:"margin-top:12px"},"이 영상에서 가져온 ",h("strong",{},"클립 "+from.length+"개"),"가 곡 화면, 즐겨찾기, 듣고 맞히기, 찾기에서 모두 빠져요."),
-    stars+asks>0&&h("p",{},"그 가운데 "+[stars&&"즐겨찾기한 클립이 "+stars+"개",asks&&"시험에 담은 클립이 "+asks+"개"].filter(Boolean).join(", ")+" 있어요."),
+    h("p",{style:"margin-top:12px"},"이 영상에서 가져온 ",h("strong",{},"클립 "+from.length+"개"),"가 곡 화면, 즐겨찾기, 자장가용, 듣고 맞히기, 찾기에서 모두 빠져요."),
+    stars+asks+naps>0&&h("p",{},"그 가운데 "+[stars&&"즐겨찾기한 클립이 "+stars+"개",naps&&"자장가용 클립이 "+naps+"개",asks&&"시험에 담은 클립이 "+asks+"개"].filter(Boolean).join(", ")+" 있어요."),
     empty>0&&h("p",{},"다른 영상이 없는 곡 "+empty+"개는 곡 목록에서도 빠져요."+(last.length?" 남는 곡이 없는 작곡가("+last.join(", ")+")도 작곡가 목록에서 빠져요.":"")),
     h("p",{class:"soft",style:"margin-top:8px"},(empty<works.length?"다른 영상에서 가져온 연주는 그대로 남아요. ":"")+"삭제한 영상은 이 화면 맨 아래에서 언제든 되살릴 수 있어요."),
     !(cfg&&cfg.token)&&h("p",{class:"soft",style:"margin-top:8px"},"이 기기는 자동 보관이 꺼져 있어서 이 기기에서만 빠져요."),
@@ -11312,7 +11349,7 @@ function viewSources(){
   const all=sources(),out=sources(everySong(state.data.composers).filter(x=>isGone(x.v.id))).sort((a,b)=>gone[b.id]-gone[a.id]),group=(title,list)=>list.length>0&&h("section",{class:"group"},h("h2",{},title+" ",h("span",{class:"count"},list.length+"개")),h("ul",{class:"list"},list.map(sourceRow)));
   $("head").replaceChildren(h("div",{class:"top"},h("h1",{},"유튜브 원본 영상"),h("p",{class:"soft"},"이 페이지의 곡을 가져온 유튜브 영상 "+all.length+"개예요. 누르면 영상을 처음부터 끝까지 이어서 들어요.")),tabs(null,false,false,true));
   $("list").replaceChildren(playChoice(),...[group("여러 곡을 가져온 영상",all.filter(x=>x.many)),group("한 곡만 가져온 영상",all.filter(x=>!x.many)),
-    out.length>0&&h("section",{class:"group"},h("h2",{},"삭제한 영상 ",h("span",{class:"count"},out.length+"개")),h("p",{class:"soft small"},"되살리면 클립과 즐겨찾기가 그대로 돌아와요."),h("ul",{class:"list"},out.map(goneRow)))].filter(Boolean));
+    out.length>0&&h("section",{class:"group"},h("h2",{},"삭제한 영상 ",h("span",{class:"count"},out.length+"개")),h("p",{class:"soft small"},"되살리면 클립과 즐겨찾기, 자장가용 체크가 그대로 돌아와요."),h("ul",{class:"list"},out.map(goneRow)))].filter(Boolean));
 }
 
 /* 페이지 안의 유튜브는 이 브라우저의 유튜브 로그인을 따른다. 계정은 구글 화면에서 직접 고르게 한다 */
@@ -11368,8 +11405,9 @@ new ResizeObserver(fit).observe($("player"));
 const hush=()=>{if(yt&&ytOk)yt.pauseVideo()};
 /* 지금 화면에 보이는 곡들을 보이는 차례대로. 즐겨찾기는 직접 정한 순서가 있으면 그것을 따른다 */
 function songs(){
-  const{composer:c,work:w,fav,src}=route();
+  const{composer:c,work:w,fav,src,lull:sleepy}=route();
   if(src)return sources().map(x=>({w:x.w,v:x.v}));
+  if(sleepy)return everySong().filter(x=>isLull(x.w,x.v));
   if(!fav)return w?w.videos.map(v=>({w,v})):[];
   const all=(c?[c]:shown()).flatMap(x=>x.works.flatMap(w=>w.videos.filter(v=>isFav(w,v)).map(v=>({c:x,w,v}))));
   return order.keys.length?inOrder(all):all;
@@ -11377,7 +11415,7 @@ function songs(){
 /* 곡이 끝나면 늘 다음 곡으로 이어진다. 다른 화면으로 옮겨 가도 곡을 튼 화면(place)의 차례를 따르고,
    듣고 맞히기에서만 이어지지 않는다 */
 LS.del("cont");
-const place=()=>route().quiz?"quiz":route().fav?"fav":"work";
+const place=()=>route().quiz?"quiz":route().fav?"fav":route().lull?"lull":"work";
 const alive=q=>!isGone(q.v.id)&&(q.v.all||state.data.composers.some(c=>c.works.some(w=>w.id===q.w.id&&w.videos.some(v=>same(v,q.v)))));
 function near(d){
   for(let i=playing.i+d;playing.queue[i];i+=d)if(!skips(playing.queue[i].v)&&alive(playing.queue[i]))return i;
@@ -12000,6 +12038,7 @@ function editVideo(w,v){
     if(v&&!same(v,nv)&&lastKey()===favKey(w,v))LS.set("last",favKey(w,nv));
     if(v&&!same(v,nv)&&order.keys.includes(favKey(w,v)))setOrder([...new Set(order.keys.map(k=>k===favKey(w,v)?favKey(w,nv):k))]);
     if(v&&inBank(w,v)&&!same(v,nv)){setBank([favKey(w,v)],false);setBank([favKey(w,nv)],true)}
+    if(v&&isLull(w,v)&&!same(v,nv)){setLull([favKey(w,v)],false);setLull([favKey(w,nv)],true)}
     if(v&&isFav(w,v)&&!same(v,nv)){setFavs([favKey(w,v)],false);setFavs([favKey(w,nv)],true)}
     if(v&&memoOf(favKey(w,v))&&!same(v,nv)){const s=memoOf(favKey(w,v));setMemo(favKey(w,v),"");setMemo(favKey(w,nv),s)}
     if(!end)delete nv.end;
@@ -12060,10 +12099,10 @@ function openKeep(){
     catch(e){say(e.message);go.disabled=false;go.textContent="켜기"}
   }},"켜기");
   dialog(h("h2",{},"즐겨찾기 자동 보관"),
-    h("p",{},"켜 두면 별표나 듣는 순서, ‘다른 기기에서도 보기’를 켠 멘트를 바꿀 때마다 인터넷(GitHub)에도 저절로 보관돼요. 브라우저를 바꾸거나 기록을 지워도 이 페이지를 열면 다시 나와요."),
+    h("p",{},"켜 두면 별표나 자장가용 체크, 듣는 순서, ‘다른 기기에서도 보기’를 켠 멘트를 바꿀 때마다 인터넷(GitHub)에도 저절로 보관돼요. 브라우저를 바꾸거나 기록을 지워도 이 페이지를 열면 다시 나와요."),
     h("p",{},"별표를 누르는 앱마다 한 번씩 열쇠를 넣으면 돼요. 보기만 할 기기에는 필요 없어요."),
     h("h3",{},"열쇠 만들기"),keyHelp(repo),h("label",{},"열쇠",token),
-    h("p",{class:"small soft",style:"margin-top:10px"},"열쇠는 이 브라우저에만 저장되고 1년 뒤에 끝나요. 여럿이 쓰는 컴퓨터에서는 넣지 마세요. 공개 저장소라 어떤 곡을 즐겨찾기했는지는 누구나 볼 수 있어요."),msg,
+    h("p",{class:"small soft",style:"margin-top:10px"},"열쇠는 이 브라우저에만 저장되고 1년 뒤에 끝나요. 여럿이 쓰는 컴퓨터에서는 넣지 마세요. 공개 저장소라 어떤 곡을 즐겨찾기하거나 자장가용으로 체크했는지는 누구나 볼 수 있어요."),msg,
     h("div",{class:"acts end"},h("button",{type:"button",onclick:closeDlg},"닫기"),go));
 }
 function openSave(){
@@ -12086,13 +12125,13 @@ function openSave(){
   };
   const up=h("button",{type:"button",class:"main","data-up":true,onclick:()=>send(false),onforce:()=>send(true)},"올리기");
   const file=h("input",{type:"file",accept:".json,application/json",hidden:true,async onchange(){
-    let d=null,m={};try{const raw=JSON.parse(await file.files[0].text());d=clean(raw);m=readMemos(raw.memos)}catch{}
+    let d=null,m={},naps=[];try{const raw=JSON.parse(await file.files[0].text());d=clean(raw);m=readMemos(raw.memos);naps=Object.keys(asMap(raw.lullaby,1)).filter(k=>!lull.keys.includes(k))}catch{}
     file.value="";
     if(!d)return say("이 파일은 음악 목록 파일이 아니에요.");
-    const add=Object.keys(asMap(d.favorites,1)).filter(k=>!favs.keys.includes(k));closeDlg();if(add.length)setFavs(add,true);mergeMemos(m);if(LS.get("memoShare"))syncSoon();change(()=>{state.data=d});toast("파일의 목록을 불러왔어요.",()=>{state=undoData;if(add.length)setFavs(add,false);persist();render()});
+    const add=Object.keys(asMap(d.favorites,1)).filter(k=>!favs.keys.includes(k));closeDlg();if(add.length)setFavs(add,true);if(naps.length)setLull(naps,true);mergeMemos(m);if(LS.get("memoShare"))syncSoon();change(()=>{state.data=d});toast("파일의 목록을 불러왔어요.",()=>{state=undoData;if(add.length)setFavs(add,false);if(naps.length)setLull(naps,false);persist();render()});
   }});
   dialog(h("h2",{},"저장"),
-    h("p",{},storageOk?"고친 내용과 즐겨찾기, 멘트는 이 기기에 자동으로 저장돼요. 새로고침해도 남아 있어요.":"이 브라우저가 저장을 막고 있어요. 파일로 받아 두세요."),
+    h("p",{},storageOk?"고친 내용과 즐겨찾기, 자장가용 체크, 멘트는 이 기기에 자동으로 저장돼요. 새로고침해도 남아 있어요.":"이 브라우저가 저장을 막고 있어요. 파일로 받아 두세요."),
     h("div",{class:"acts"},h("button",{type:"button",onclick:openKeep},"즐겨찾기 자동 보관")),
     h("h3",{},"고친 목록을 다른 기기에서도 보기"),h("p",{},"GitHub에 올리면 같은 웹 주소를 여는 모든 기기에서 보여요. 보기만 할 기기에는 열쇠가 필요 없어요."),
     h("label",{},"저장소",repo),h("label",{},"열쇠(토큰)",token),
@@ -12101,7 +12140,7 @@ function openSave(){
     h("div",{class:"acts"},up,cfg.token&&h("button",{type:"button",onclick(){LS.del("github");token.value="";syncState=syncError="";render();toast("이 기기에서 열쇠를 지웠어요.")}},"열쇠 지우기")),
     h("h3",{},"파일로 보관하기"),h("p",{},"파일로 받아 두었다가 다른 기기에서 불러올 수도 있어요."),
     h("div",{class:"acts"},h("button",{type:"button",onclick(){
-      const a=h("a",{href:URL.createObjectURL(new Blob([JSON.stringify({...state.data,favorites:favs.keys,memos},null,1)],{type:"application/json"})),download:"클래식음악목록-"+new Date().toLocaleDateString("sv")+".json"});
+      const a=h("a",{href:URL.createObjectURL(new Blob([JSON.stringify({...state.data,favorites:favs.keys,lullaby:lull.keys,memos},null,1)],{type:"application/json"})),download:"클래식음악목록-"+new Date().toLocaleDateString("sv")+".json"});
       a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}},"파일로 받기"),h("button",{type:"button",onclick:()=>file.click()},"파일 불러오기"),file),
     h("h3",{},"광고 없이 듣기"),h("p",{},"유튜브 프리미엄인데 광고가 나오거나, 즐겨찾기를 다른 브라우저로 옮길 때 보세요."),
     h("div",{class:"acts"},h("button",{type:"button",onclick:openAds},"방법 보기")),
@@ -12120,6 +12159,7 @@ addEventListener("scroll",()=>{if(location.hash===here)seen[here]=scrollY},{pass
 addEventListener("hashchange",e=>{sorting=false;if($("dlg").open&&$("dlg").querySelector(".tell"))closeDlg();takeLink();if(secret()&&route().quiz!=="play")stop();here=location.hash;found=jump&&jump.to===here?jump.key:"";const back=route().find||route().src||(new URL(e.oldURL).hash||"#/").startsWith((here||"#/").replace(/\/?$/,"/"));const y=back&&seen[here]||0;render();scrollTo(0,y);land()});
 addEventListener("storage",e=>{if(e.key==="classical.favs"&&e.newValue){if(mergeFavs({}))render()}
   if(e.key==="classical.bank"&&e.newValue&&mergeBank({}))render();
+  if(e.key==="classical.lull"&&e.newValue&&mergeLull({}))render();
   if(e.key==="classical.gone"&&e.newValue&&mergeGone({}))render();
   if(e.key==="classical.memos"&&e.newValue&&mergeMemos({})&&!$("dlg").open)render();
   if(e.key==="classical.order"&&e.newValue&&takeOrder(readOrder()))render();
