@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
 <title>클래식 음악 듣기</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23155c4b'/%3E%3Cpath d='M13 22V8l10-2v13' fill='none' stroke='white' stroke-width='2.4'/%3E%3Cellipse cx='10.5' cy='22' rx='3.4' ry='2.6' fill='white'/%3E%3Cellipse cx='20.5' cy='19.5' rx='3.4' ry='2.6' fill='white'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
 <style>
-:root{--bg:#f2f5f3;--card:#fff;--ink:#15211d;--soft:#53635d;--line:#d3dcd7;--accent:#155c4b;--on:#fff;--tint:#dfebe6;--warn:#9a3412;--warnbg:#fdeee6;
+:root{--bg:#000;--card:#131a17;--ink:#e8efec;--soft:#a0b1aa;--line:#2c3a34;--accent:#7fcdb5;--on:#0c1a15;--tint:#1a2b25;--warn:#fdba8c;--warnbg:#3a2218;
 --name:"Gowun Batang","Nanum Myeongjo",AppleMyungjo,Batang,serif;--body:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif}
-@media(prefers-color-scheme:dark){:root{--bg:#101714;--card:#18221e;--ink:#e8efec;--soft:#a0b1aa;--line:#2c3a34;--accent:#7fcdb5;--on:#0c1a15;--tint:#20342d;--warn:#fdba8c;--warnbg:#3a2218}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
@@ -192,7 +192,7 @@ body{padding-bottom:var(--dock,0px)}
 .vid .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tag{color:var(--accent);font-size:14px;font-weight:600}
 .tag.w{color:var(--warn)}
-dialog{border:0;border-radius:14px;padding:24px;background:var(--card);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+dialog{border:1px solid var(--line);border-radius:14px;padding:24px;background:var(--card);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
 dialog::backdrop{background:rgba(5,15,11,.55)}
 dialog h2{font-size:23px;margin-bottom:12px}
 dialog h3{font-size:17px;margin:24px 0 6px}
