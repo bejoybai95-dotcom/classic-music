@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T14:47:23.000Z",
+ "updatedAt": "2026-12-31T14:57:08.000Z",
  "composers": [
   {
    "id": "monteverdi",
@@ -610,6 +610,642 @@
        "title": "",
        "note": "",
        "embed": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telemann",
+   "name": "텔레만",
+   "fullName": "게오르크 필리프 텔레만",
+   "years": "1681–1767",
+   "country": "독일",
+   "works": [
+    {
+     "id": "telemann-wassermusik",
+     "title": "수상 음악 ‘함부르크의 밀물과 썰물’",
+     "subtitle": "관현악 모음곡 다장조, TWV 55:C3",
+     "videos": [
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 646,
+       "part": "1. 서곡",
+       "performer": "알프레도 베르나르디니 지휘, 앙상블 제피로",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 1116,
+       "part": "2. 사라반드 (잠자는 테티스)",
+       "performer": "알프레도 베르나르디니 지휘, 앙상블 제피로",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 1269,
+       "part": "3. 부레 (깨어나는 테티스)",
+       "performer": "알프레도 베르나르디니 지휘, 앙상블 제피로",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 1378,
+       "part": "4. 루르 (사랑에 빠진 넵투누스)",
+       "performer": "알프레도 베르나르디니 지휘, 앙상블 제피로",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 1483,
+       "part": "5. 가보트 (사랑에 빠진 암피트리테)",
+       "performer": "알프레도 베르나르디니 지휘, 앙상블 제피로",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 1537,
+       "part": "6. 아를키나드 (장난치는 트리톤)",
+       "performer": "알프레도 베르나르디니 지휘, 앙상블 제피로",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 1627,
+       "part": "7. 폭풍을 일으키는 아이올로스",
+       "performer": "알프레도 베르나르디니 지휘, 앙상블 제피로",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 1750,
+       "part": "8. 미뉴에트 (상쾌한 제피로스)",
+       "performer": "알프레도 베르나르디니 지휘, 앙상블 제피로",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 1924,
+       "part": "9. 지그 (밀물과 썰물)",
+       "performer": "알프레도 베르나르디니 지휘, 앙상블 제피로",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 1991,
+       "part": "10. 카나리 (유쾌한 뱃사람들)",
+       "performer": "알프레도 베르나르디니 지휘, 앙상블 제피로",
+       "title": "",
+       "note": "",
+       "embed": true
+      }
+     ]
+    },
+    {
+     "id": "telemann-violin-concerto-b1",
+     "title": "바이올린 협주곡 내림나장조",
+     "subtitle": "TWV 51:B1, 피젠델에게 바친 곡",
+     "videos": [
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 2080,
+       "part": "1악장 라르고",
+       "performer": "드미트리 신콥스키 (바이올린), 일 포모 도로",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 2294,
+       "part": "2악장 비바체",
+       "performer": "드미트리 신콥스키 (바이올린), 일 포모 도로",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 2500,
+       "part": "3악장 셈프레 피아노",
+       "performer": "드미트리 신콥스키 (바이올린), 일 포모 도로",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 2713,
+       "part": "4악장 알레그로",
+       "performer": "드미트리 신콥스키 (바이올린), 일 포모 도로",
+       "title": "",
+       "note": "",
+       "embed": true
+      }
+     ]
+    },
+    {
+     "id": "telemann-gamba-sonata-d",
+     "title": "비올라 다 감바 소나타 라장조",
+     "subtitle": "TWV 40:1, 첼로 독주 편곡",
+     "videos": [
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 0,
+       "part": "2악장 쿠랑트, 알레그로 비바체",
+       "performer": "크리스티앙피에르 라 마르카 (첼로)",
+       "title": "",
+       "note": "네 악장 가운데 2악장. 유튜브에는 악장 이름이 없어 음반 정보로 확인",
+       "embed": true
+      }
+     ]
+    },
+    {
+     "id": "telemann-trio-d10",
+     "title": "트리오 소나타 라단조",
+     "subtitle": "TWV 42:d10, 리코더와 바이올린",
+     "videos": [
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 107,
+       "part": "1악장 알레그로",
+       "performer": "앙상블 피츠윌리엄",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 246,
+       "part": "2악장 아다지오",
+       "performer": "앙상블 피츠윌리엄",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 372,
+       "part": "3악장 알레그로",
+       "performer": "앙상블 피츠윌리엄",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 538,
+       "part": "4악장 프레스토",
+       "performer": "앙상블 피츠윌리엄",
+       "title": "",
+       "note": "",
+       "embed": true
+      }
+     ]
+    },
+    {
+     "id": "telemann-concerto4-h3",
+     "title": "4중 협주곡 나단조",
+     "subtitle": "TWV 43:h3, 플루트, 비올라 다 감바, 바순",
+     "videos": [
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 2910,
+       "part": "1악장 아다지오",
+       "performer": "크리스토프 쿠앵 (비올라 다 감바), 리모주 바로크 앙상블",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 3119,
+       "part": "2악장 비바체",
+       "performer": "크리스토프 쿠앵 (비올라 다 감바), 리모주 바로크 앙상블",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 3316,
+       "part": "3악장 안단테",
+       "performer": "크리스토프 쿠앵 (비올라 다 감바), 리모주 바로크 앙상블",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 3411,
+       "part": "4악장 프레스토",
+       "performer": "크리스토프 쿠앵 (비올라 다 감바), 리모주 바로크 앙상블",
+       "title": "",
+       "note": "",
+       "embed": true
+      }
+     ]
+    },
+    {
+     "id": "telemann-concerto3-f14",
+     "title": "3중 협주곡 바장조",
+     "subtitle": "TWV 42:F14, 리코더와 호른",
+     "videos": [
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 3516,
+       "part": "1악장 알레그로 모데라토",
+       "performer": "세바스티앵 마르크 (리코더), 피에르 앙타이, 르 콩세르 프랑세",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 3669,
+       "part": "2악장 루르",
+       "performer": "세바스티앵 마르크 (리코더), 피에르 앙타이, 르 콩세르 프랑세",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 3782,
+       "part": "3악장 미뉴에트 빠르기로",
+       "performer": "세바스티앵 마르크 (리코더), 피에르 앙타이, 르 콩세르 프랑세",
+       "title": "",
+       "note": "",
+       "embed": true
+      }
+     ]
+    },
+    {
+     "id": "telemann-fantasia1",
+     "title": "무반주 플루트 환상곡 1번",
+     "subtitle": "가장조, TWV 40:2, 리코더 연주",
+     "videos": [
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 3951,
+       "part": "",
+       "performer": "세바스티앵 마르크 (리코더)",
+       "title": "",
+       "note": "비바체, 알레그로",
+       "embed": true
+      }
+     ]
+    },
+    {
+     "id": "telemann-fantasia5",
+     "title": "무반주 플루트 환상곡 5번",
+     "subtitle": "원래 다장조, TWV 40:6, 리코더로 바장조 연주",
+     "videos": [
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 4152,
+       "part": "",
+       "performer": "세바스티앵 마르크 (리코더)",
+       "title": "",
+       "note": "프레스토, 알레그로, 알레그로",
+       "embed": true
+      }
+     ]
+    },
+    {
+     "id": "telemann-concerto4-c2",
+     "title": "4중 협주곡 다장조",
+     "subtitle": "TWV 43:C2, 플루트, 비올라 다 감바, 바순",
+     "videos": [
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 4424,
+       "part": "1악장 그라베",
+       "performer": "크리스토프 쿠앵 (비올라 다 감바), 리모주 바로크 앙상블",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 4639,
+       "part": "2악장 알레그로",
+       "performer": "크리스토프 쿠앵 (비올라 다 감바), 리모주 바로크 앙상블",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 4800,
+       "part": "3악장 라르고",
+       "performer": "크리스토프 쿠앵 (비올라 다 감바), 리모주 바로크 앙상블",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 4924,
+       "part": "4악장 비바체",
+       "performer": "크리스토프 쿠앵 (비올라 다 감바), 리모주 바로크 앙상블",
+       "title": "",
+       "note": "",
+       "embed": true
+      }
+     ]
+    },
+    {
+     "id": "telemann-trio-g5",
+     "title": "트리오 소나타 사단조",
+     "subtitle": "TWV 42:g5, 오보에와 바이올린, ‘음악 연습’ 중",
+     "videos": [
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 5073,
+       "part": "1악장 메스토",
+       "performer": "앙상블 피츠윌리엄",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 5242,
+       "part": "2악장 알레그로",
+       "performer": "앙상블 피츠윌리엄",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 5382,
+       "part": "3악장 안단테, 라르고, 안단테",
+       "performer": "앙상블 피츠윌리엄",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 5609,
+       "part": "4악장 비바체",
+       "performer": "앙상블 피츠윌리엄",
+       "title": "",
+       "note": "",
+       "embed": true
+      }
+     ]
+    },
+    {
+     "id": "telemann-harpsichord-solo6",
+     "title": "하프시코드 독주곡 다장조",
+     "subtitle": "‘음악 연습’ 독주 6번, TWV 32",
+     "videos": [
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 5712,
+       "part": "1. 라르고",
+       "performer": "앙상블 피츠윌리엄",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 5847,
+       "part": "2. 알르망드",
+       "performer": "앙상블 피츠윌리엄",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 5973,
+       "part": "3. 루르",
+       "performer": "앙상블 피츠윌리엄",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 6073,
+       "part": "4. 코렌테",
+       "performer": "앙상블 피츠윌리엄",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 6164,
+       "part": "5. 미뉴에트 1, 2",
+       "performer": "앙상블 피츠윌리엄",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 6260,
+       "part": "6. 지그",
+       "performer": "앙상블 피츠윌리엄",
+       "title": "",
+       "note": "",
+       "embed": true
+      }
+     ]
+    },
+    {
+     "id": "telemann-trio-a6",
+     "title": "트리오 소나타 가단조",
+     "subtitle": "TWV 42:a6, 리코더와 오보에",
+     "videos": [
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 6353,
+       "part": "1악장 라르고",
+       "performer": "세바스티앵 마르크 (리코더), 피에르 앙타이, 르 콩세르 프랑세",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 6510,
+       "part": "2악장 알레그로",
+       "performer": "세바스티앵 마르크 (리코더), 피에르 앙타이, 르 콩세르 프랑세",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 6605,
+       "part": "3악장 칸타빌레, 그라치오소",
+       "performer": "세바스티앵 마르크 (리코더), 피에르 앙타이, 르 콩세르 프랑세",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 6776,
+       "part": "4악장 알레그로",
+       "performer": "세바스티앵 마르크 (리코더), 피에르 앙타이, 르 콩세르 프랑세",
+       "title": "",
+       "note": "",
+       "embed": true
+      }
+     ]
+    },
+    {
+     "id": "telemann-recorder-c2",
+     "title": "리코더 소나타 다장조",
+     "subtitle": "TWV 41:C2",
+     "videos": [
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 6955,
+       "part": "1악장 칸타빌레",
+       "performer": "세바스티앵 마르크 (리코더), 피에르 앙타이 (하프시코드)",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 7045,
+       "part": "2악장 알레그로",
+       "performer": "세바스티앵 마르크 (리코더), 피에르 앙타이 (하프시코드)",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 7161,
+       "part": "3악장 그라베",
+       "performer": "세바스티앵 마르크 (리코더), 피에르 앙타이 (하프시코드)",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 7268,
+       "part": "4악장 비바체",
+       "performer": "세바스티앵 마르크 (리코더), 피에르 앙타이 (하프시코드)",
+       "title": "",
+       "note": "",
+       "embed": true
+      }
+     ]
+    },
+    {
+     "id": "telemann-sonata4-g12",
+     "title": "4중 소나타 사장조",
+     "subtitle": "TWV 43:G12, 플루트와 비올라 다 감바 두 대",
+     "videos": [
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 7395,
+       "part": "1악장 돌체",
+       "performer": "크리스토프 쿠앵 (비올라 다 감바), 리모주 바로크 앙상블",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 7599,
+       "part": "2악장 알레그로",
+       "performer": "크리스토프 쿠앵 (비올라 다 감바), 리모주 바로크 앙상블",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 7825,
+       "part": "3악장 소아베",
+       "performer": "크리스토프 쿠앵 (비올라 다 감바), 리모주 바로크 앙상블",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 8047,
+       "part": "4악장 비바체",
+       "performer": "크리스토프 쿠앵 (비올라 다 감바), 리모주 바로크 앙상블",
+       "title": "",
+       "note": "",
+       "embed": true
+      }
+     ]
+    },
+    {
+     "id": "telemann-concerto4-a3",
+     "title": "4중 협주곡 가단조",
+     "subtitle": "TWV 43:a3, 리코더, 오보에, 바이올린",
+     "videos": [
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 8338,
+       "part": "1악장 아다지오",
+       "performer": "앙상블 피츠윌리엄",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 8519,
+       "part": "2악장 알레그로",
+       "performer": "앙상블 피츠윌리엄",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 8623,
+       "part": "3악장 아다지오",
+       "performer": "앙상블 피츠윌리엄",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "6oRMnxFVYbA",
+       "start": 8718,
+       "part": "4악장 비바체",
+       "performer": "앙상블 피츠윌리엄",
+       "title": "",
+       "note": "",
+       "embed": true
       }
      ]
     }
