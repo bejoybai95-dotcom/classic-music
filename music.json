@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T00:27:27.000Z",
+ "updatedAt": "2027-01-01T00:30:01.000Z",
  "composers": [
   {
    "id": "monteverdi",
@@ -6490,6 +6490,15 @@
        "performer": "연주자 확인 안 됨",
        "title": "",
        "note": "화면에 해설 자막, 긴 곡은 일부만 나옴",
+       "embed": true
+      },
+      {
+       "id": "9uUpVausz9U",
+       "start": 0,
+       "part": "비창 소나타 2악장(설명영상)",
+       "performer": "김선욱 등 (해설: 안인모)",
+       "title": "🎹비창 소나타 2악장, 외로운 밤 나를 어루만져주는 베토벤의 목소리 | 피아니스트 10인 연주 비교 | 안인모 클래식 해설 (ft. 김선욱 Sun Wook Kim)",
+       "note": "10분 30초부터 2악장 전체 연주가 나와요.",
        "embed": true
       }
      ]
