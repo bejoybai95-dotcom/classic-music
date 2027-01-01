@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T05:00:11.000Z",
+ "updatedAt": "2027-01-01T05:01:53.000Z",
  "composers": [
   {
    "id": "monteverdi",
@@ -7086,6 +7086,58 @@
        "title": "",
        "note": "",
        "embed": null
+      }
+     ]
+    },
+    {
+     "id": "schubert-erlkoenig",
+     "title": "마왕",
+     "subtitle": "가곡 D. 328, 괴테의 시",
+     "videos": [
+      {
+       "id": "CVnan-LEEpE",
+       "start": 0,
+       "part": "",
+       "performer": "디트리히 피셔디스카우 (바리톤), 제럴드 무어 (피아노)",
+       "title": "Schubert: Erlkönig, D. 328",
+       "note": "음반 음원",
+       "embed": true
+      },
+      {
+       "id": "lTbmRwP7YCY",
+       "start": 0,
+       "part": "",
+       "performer": "이안 보스트리지 (테너), 로저 비뇰스 (피아노)",
+       "title": "Schubert - \"Erlkönig\" (Ian Bostridge & Roger Vignoles) | Théâtre du Châtelet (2002)",
+       "note": "2002년 파리 샤틀레 극장 공연",
+       "embed": true
+      },
+      {
+       "id": "jZxzz-N3oxM",
+       "start": 0,
+       "part": "",
+       "performer": "필리프 슬라이 (베이스바리톤), 마리아 풀러 (피아노)",
+       "title": "Der Erlkönig: Franz Schubert, Philippe Sly: Bass-Baritone, Maria Fuller: piano",
+       "note": "성악가 채널",
+       "embed": true
+      },
+      {
+       "id": "JS91p-vmSf0",
+       "start": 0,
+       "part": "",
+       "performer": "대니얼 노먼 (테너), 숄토 카이노크 (피아노)",
+       "title": "Franz Schubert: Erlkönig",
+       "note": "노래 내용을 그린 영상이 함께 나와요",
+       "embed": true
+      },
+      {
+       "id": "tgfmLln8zjg",
+       "start": 0,
+       "part": "마왕(설명영상)",
+       "performer": "노래한 사람 확인 안 됨 (해설: 클래식타벅스)",
+       "title": "어린 영혼을 빼앗는 마왕의 이야기로 만든 노래 '슈베르트 마왕'",
+       "note": "곡의 일부를 들려주며 설명해요. 곡 전체가 나오지는 않아요.",
+       "embed": true
       }
      ]
     },
