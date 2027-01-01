@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T14:40:00.000Z",
+ "updatedAt": "2027-01-01T14:50:00.000Z",
  "composers": [
   {
    "id": "monteverdi",
@@ -3032,6 +3032,15 @@
      "title": "울게 하소서",
      "subtitle": "오페라 ‘리날도’ HWV 7 중, Lascia ch'io pianga",
      "videos": [
+      {
+       "id": "eBBd425-zHw",
+       "start": 0,
+       "part": "",
+       "performer": "조수미 (소프라노), 안드레이 비니쉔코 (피아노)",
+       "title": "조수미 l 헨델, 오페라 '리날도' 울게 하소서(G.Händel, Lascia ch'io pianga from Opera 'Rinaldo') Sop. SuMi Jo",
+       "note": "2015년 예술의전당 실황, TV예술무대",
+       "embed": true
+      },
       {
        "id": "oIAGYUCCDfE",
        "start": 3073,
