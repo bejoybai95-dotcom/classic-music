@@ -11818,12 +11818,18 @@ const isFav=(w,v)=>favs.t[favKey(w,v)]>0;
 /* 즐겨찾기를 듣는 순서. keys가 비어 있으면 작곡가 순서를 따른다. at: 마지막으로 바꾼 시각. 기기끼리는 더 나중 것을 따른다 */
 const readOrder=o=>{const at=o&&Number.isFinite(o.at)&&o.at>0?o.at:0;return{at,keys:at&&Array.isArray(o.keys)?[...new Set(o.keys.filter(k=>FAVKEY.test(k)))]:[]}};
 let order=readOrder(LS.get("order"));
-function putOrder(o){order=o;storageOk=LS.set("order",o);requeue()}
+function putOrder(o){order=o;storageOk=LS.set("order",o);requeue("fav")}
 const setOrder=keys=>{putOrder({at:Math.max(Date.now(),order.at+1),keys});syncSoon()};
-/* ‘랜덤으로’ 섞은 차례. 섞지 않았으면 null. 직접 정한 순서(order)는 건드리지 않고 이 기기에만 둔다 */
-const readMix=a=>Array.isArray(a)&&a.length?a.filter(k=>FAVKEY.test(k)):null;
-let mix=readMix(LS.get("mix"));
-function setMix(keys){mix=keys;if(keys)storageOk=LS.set("mix",keys);else LS.del("mix");requeue()}
+/* ‘랜덤으로’ 섞은 차례를 목록(place)마다 따로 둔다. 원래 순서는 건드리지 않고 이 기기에만 기억한다.
+   예전에는 즐겨찾기 것만 mix에 두었으므로 한 번 옮겨 온다 */
+const readMixes=o=>Object.fromEntries(Object.entries(o&&typeof o==="object"?o:{}).map(([id,a])=>[id,Array.isArray(a)?a.filter(k=>FAVKEY.test(k)):[]]).filter(x=>x[1].length));
+let mixes=readMixes(LS.get("mixes")||{fav:LS.get("mix")});
+/* 곡 화면을 고치는 동안에는 순서 단추가 맞게 움직이도록 원래 순서를 보여 준다 */
+const mixOf=id=>editing&&id.startsWith("work/")?null:mixes[id]||null;
+function setMix(id,keys){
+  if(keys)mixes[id]=keys;else delete mixes[id];
+  storageOk=LS.set("mixes",mixes);LS.del("mix");requeue(id);
+}
 /* 다른 곳의 순서가 더 나중 것이면 따른다. 바뀌었으면 true */
 function takeOrder(o){
   const saved=readOrder(LS.get("order")),best=[saved,o].reduce((a,b)=>b.at>a.at?b:a,order);
@@ -11864,22 +11870,34 @@ const shown=()=>state.data.composers.filter(c=>!c.works.length||!c.works.every(w
 /* 모든 별표의 차례. 이 기기의 목록에 없어 안 보이는 별표도 자리를 지킨다. 순서를 정한 뒤 새로 누른 별표는 누른 차례대로 맨 뒤에 온다 */
 function orderKeys(){
   const age=(a,b)=>favs.t[a]-favs.t[b]||(a<b?-1:1);
-  const first=mix||(order.keys.length?order.keys:[...keysIn(state.data)].filter(k=>favs.t[k]>0)),has=new Set(first);
+  const first=order.keys.length?order.keys:[...keysIn(state.data)].filter(k=>favs.t[k]>0),has=new Set(first);
   return[...first,...favs.keys.filter(k=>!has.has(k)).sort(age)];
 }
-function inOrder(list){
-  const at=new Map(orderKeys().map((k,i)=>[k,i])),n=x=>at.get(favKey(x.w,x.v))??1e9;
+const keyOf=x=>favKey(x.w,x.v);
+/* 곡 화면에서는 섞어도 설명영상이 연주보다 먼저 온다 */
+function talkAhead(id,keys){
+  if(!id.startsWith("work/"))return keys;
+  const talk=k=>TALK.on.t[k]>0;return[...keys.filter(talk),...keys.filter(k=>!talk(k))];
+}
+/* 목록의 차례. 섞은 뒤에 새로 들어온 곡은 맨 뒤에 온다 */
+function rankKeys(id){
+  const base=id==="fav"||id.startsWith("fav/")?orderKeys():id==="sources"?sources().map(keyOf):everySong().filter(x=>!id.startsWith("work/")||id==="work/"+x.w.id).map(keyOf);
+  const mix=mixOf(id),has=new Set(mix);
+  return talkAhead(id,mix?[...mix,...base.filter(k=>!has.has(k))]:base);
+}
+function inOrder(list,id){
+  const at=new Map(rankKeys(id).map((k,i)=>[k,i])),n=x=>at.get(favKey(x.w,x.v))??1e9;
   return[...list].sort((a,b)=>n(a)-n(b));
 }
 /* k를 ref 바로 앞이나 뒤로 옮긴다 */
 function moveFav(k,ref,after){
   const keys=orderKeys().filter(x=>x!==k);keys.splice(keys.indexOf(ref)+(after?1:0),0,k);setOrder(keys);
 }
-/* 즐겨찾기를 듣는 중에 순서가 바뀌면 다음 곡도 새 순서를 따른다 */
-function requeue(){
-  if(!playing||playing.place!=="fav")return;
+/* 듣고 있는 목록(id)의 순서가 바뀌면 다음 곡도 새 순서를 따른다. 직접 정한 즐겨찾기 순서는 작곡가마다의 즐겨찾기에도 쓰인다 */
+function requeue(id){
+  if(!playing||playing.place!==id&&!(id==="fav"&&playing.place.startsWith("fav/")))return;
   const now=playing.queue[playing.i];
-  playing.queue=inOrder(playing.queue);playing.i=playing.queue.indexOf(now);
+  playing.queue=inOrder(playing.queue,playing.place);playing.i=playing.queue.indexOf(now);
   if(ui&&!ui.held){panel();show(0);tick()}
 }
 /* 다른 곳의 별표를 이 기기의 것과 합친다. 바뀐 것이 있으면 true */
@@ -12117,7 +12135,7 @@ function keptDiff(){
 }
 /* 이 기기의 별표와 순서를 보관 파일과 똑같이 바꾼다. 이 기기에서만 켜거나 빼거나 옮긴 것은 버리고, 되돌릴 수 있다 */
 function useKept(){
-  const old=favs,was=order,mixed=mix,put=(f,o,m)=>{favs=f;storageOk=LS.set("favs",favs);setMix(m);putOrder(o);render()};
+  const old=favs,was=order,mixed=mixOf("fav"),put=(f,o,m)=>{favs=f;storageOk=LS.set("favs",favs);setMix("fav",m);putOrder(o);render()};
   put(packFavs({...kept}),keptOrder,null);
   toast("보관된 즐겨찾기와 똑같이 맞췄어요.",()=>put(old,was,mixed));
 }
@@ -12142,11 +12160,10 @@ function keepNote(){
 }
 function viewFavorites(c,cs){
   $("head").replaceChildren(c?composerHead(c):homeHead(),tabs(c,true));
-  const all=songs(),mine=!c&&order.keys.length>0,flat=!c&&!!mix||mine,sort=sorting&&!c&&all.length>1;
+  const all=songs(),mine=!c&&order.keys.length>0,flat=!!mixOf(place())||mine,sort=sorting&&!c&&all.length>1;
   const rows=list=>h("ul",{class:"list"},list);
   $("list").replaceChildren(...(sort?[sortBar(mine),rows(all.map(sortRow))]:all.length?[playChoice(),
-    h("div",{class:"favacts"},h("button",{type:"button",class:"main",onclick:playAll},"▶ 처음부터 이어 듣기"),!c&&all.length>1&&[h("button",{type:"button",id:"bSort",onclick:()=>setSorting(true)},"⇅ 순서 바꾸기"),h("button",{type:"button",id:"bMix",onclick:mixUp},"⇄ 랜덤으로"),
-      mix&&h("button",{type:"button",onclick:unmix},"원래 순서로")]),
+    h("div",{class:"favacts"},h("button",{type:"button",class:"main",onclick:playAll},"▶ 처음부터 이어 듣기"),!c&&all.length>1&&h("button",{type:"button",id:"bSort",onclick:()=>setSorting(true)},"⇅ 순서 바꾸기"),mixButtons(all.length)),
     ...(c||flat?[rows(all.map(x=>videoRow(x.w,x.v,(c?"":x.c.name+", ")+x.w.title)))]:
       cs.map(x=>[x,all.filter(y=>y.c===x)]).filter(g=>g[1].length).map(([x,g])=>h("section",{class:"group"},h("h2",{},h("a",{href:url(x)+"/favorites"},x.name)),rows(g.map(y=>videoRow(y.w,y.v,y.w.title))))))]:
     [h("div",{class:"empty"},h("p",{},c?"아직 "+c.name+"의 즐겨찾기가 없어요.":"아직 즐겨찾기가 없어요."),h("p",{class:"soft"},"곡에 들어가 연주 옆의 별표(☆)를 누르면 여기에 모여요."))]));
@@ -12160,8 +12177,8 @@ function viewMood(m,cs){
   const all=songs();
   $("head").replaceChildren(h("div",{class:"top"},h("h1",{},m.title),h("p",{class:"soft"},m.say+" 즐겨찾기와는 따로 모여요.")),tabs(null,false,false,false,m));
   $("list").replaceChildren(hiddenNote(m.on.keys,m.name)||"",...(all.length?[playChoice(),
-    h("div",{class:"favacts"},h("button",{type:"button",class:"main",onclick:playAll},"▶ 처음부터 이어 듣기")),
-    ...cs.map(x=>[x,all.filter(y=>y.c===x)]).filter(g=>g[1].length).map(([x,g])=>h("section",{class:"group"},h("h2",{},h("a",{href:url(x)},x.name)),h("ul",{class:"list"},g.map(y=>videoRow(y.w,y.v,y.w.title)))))]:
+    h("div",{class:"favacts"},h("button",{type:"button",class:"main",onclick:playAll},"▶ 처음부터 이어 듣기"),mixButtons(all.length)),
+    ...mixOf(m.id)?[h("ul",{class:"list"},all.map(x=>videoRow(x.w,x.v,x.c.name+", "+x.w.title)))]:cs.map(x=>[x,all.filter(y=>y.c===x)]).filter(g=>g[1].length).map(([x,g])=>h("section",{class:"group"},h("h2",{},h("a",{href:url(x)},x.name)),h("ul",{class:"list"},g.map(y=>videoRow(y.w,y.v,y.w.title)))))]:
     [h("div",{class:"empty"},h("p",{},"아직 "+m.name+"으로 체크한 음악이 없어요."),h("p",{class:"soft"},"곡에 들어가 별표 옆의 ‘"+m.button+"’ 단추를 누르면 여기에 모여요."))]),moodNote(m));
 }
 function moodNote(m){
@@ -12175,18 +12192,22 @@ function moodNote(m){
 let sorting=false,drag=null;
 function setSorting(on){
   /* 섞은 차례를 고치면 직접 정한 순서가 덮이므로, 원래 순서로 돌아와서 고친다 */
-  if(on&&mix){setMix(null);toast("섞기 전 순서로 돌아왔어요. 여기서 순서를 바꾸세요.")}
+  if(on&&mixOf("fav")){setMix("fav",null);toast("섞기 전 순서로 돌아왔어요. 여기서 순서를 바꾸세요.")}
   sorting=on;render();scrollTo(0,0);const b=document.querySelector(on?".sortbar .main":"#bSort");if(b)b.focus({preventScroll:true});
 }
-/* 누를 때마다 새로 섞는다. 즐겨찾기를 듣는 중이면 지금 곡을 맨 앞에 두어 나머지가 빠짐없이 이어지게 한다 */
+/* 이어 듣는 목록마다 놓는 단추. n: 서로 자리를 바꿀 수 있는 곡의 수 */
+const mixButtons=n=>n>1&&[h("button",{type:"button",id:"bMix",onclick:mixUp},"⇄ 랜덤으로"),mixOf(place())&&h("button",{type:"button",id:"bUnmix",onclick:unmix},"원래 순서로")];
+/* 누를 때마다 새로 섞는다. 이 목록을 듣는 중이면 지금 곡을 맨 앞에 두어 나머지가 빠짐없이 이어지게 한다 */
 function mixUp(){
-  const was=songs().map(x=>favKey(x.w,x.v)),now=playing&&playing.place==="fav"?favKey(playing.queue[playing.i].w,playing.queue[playing.i].v):"";
-  const deal=()=>{const a=shuffle(was);return was.includes(now)?[now,...a.filter(k=>k!==now)]:a};
+  const id=place(),was=songs().map(keyOf),now=playing&&playing.place===id?keyOf(playing.queue[playing.i]):"";
+  const deal=()=>{const a=shuffle(was);return talkAhead(id,was.includes(now)?[now,...a.filter(k=>k!==now)]:a)};
   let keys=deal();for(let n=0;n<20&&keys.join()===was.join();n++)keys=deal();
-  setMix(keys);render();toast("순서를 새로 섞었어요.");$("bMix").focus({preventScroll:true});
+  const same=keys.join()===was.join();
+  if(!same){setMix(id,keys);render()}
+  toast(same?"지금 곡 말고 섞을 곡이 하나뿐이라 순서가 그대로예요.":"순서를 새로 섞었어요.");$("bMix").focus({preventScroll:true});
 }
 function unmix(){
-  const old=mix;setMix(null);render();toast("섞기 전 순서로 되돌렸어요.",()=>{setMix(old);render()});$("bMix").focus({preventScroll:true});
+  const id=place(),old=mixOf(id);setMix(id,null);render();toast("섞기 전 순서로 되돌렸어요.",()=>{setMix(id,old);render()});$("bMix").focus({preventScroll:true});
 }
 function sortBar(mine){
   return h("div",{class:"sortbar"},h("p",{class:"small"},"≡를 잡고 끌거나 ▲▼를 누르세요. 바로 저장돼요."),
@@ -12322,8 +12343,9 @@ function viewWork(c,w){
   $("head").replaceChildren(h("div",{class:"top"},h("a",{class:"back",href:url(c)},"← "+c.name+"의 곡"),h("div",{class:"head-h"},h("h1",{},w.title),h("button",{type:"button",class:"why",id:"bWhy","aria-label":w.title+" 설명 보기",onclick:()=>tellWork(w)},"설명")),h("p",{class:"soft"},w.subtitle),memoBtn(w.id,w.title)));
   /* 순서 단추는 설명영상끼리, 연주끼리만 바꾼다 */
   const row=(v,i,group)=>videoRow(w,v,"",tools(group,()=>raw(w).videos,i,v.part||v.performer||v.title||"연주자 미상",()=>editVideo(w,v)));
+  const id=place(),groups=talkFirst(w),sets=mixOf(id)?groups.map(g=>inOrder(g.map(v=>({w,v})),id).map(x=>x.v)):groups;
   $("list").replaceChildren(
-    w.videos.length?h("div",{},playChoice(),h("ul",{class:"list"},talkFirst(w).map(g=>g.map(row)))):h("div",{class:"empty"},h("p",{},"아직 확인된 영상이 없어요."),
+    w.videos.length?h("div",{},playChoice(),!editing&&groups.some(g=>g.length>1)&&h("div",{class:"favacts"},mixButtons(w.videos.length)),h("ul",{class:"list"},sets.map(g=>g.map(row)))):h("div",{class:"empty"},h("p",{},"아직 확인된 영상이 없어요."),
       h("a",{class:"btn",target:"_blank",rel:"noopener",href:"https://www.youtube.com/results?search_query="+encodeURIComponent(c.name+" "+w.title)},"유튜브에서 찾아보기 ↗")),
     addBtn("영상 추가",()=>editVideo(w))||"");
 }
@@ -12377,9 +12399,9 @@ function goneRow({id,from,w,v}){
     h("button",{type:"button","data-back":id,"aria-label":w.title+" 되살리기",onclick(){setGone(id,false);render();toast("클립 "+from.length+"개를 되살렸어요.",()=>{setGone(id,true);render()})}},"되살리기"));
 }
 function viewSources(){
-  const all=sources(),out=sources(everySong(state.data.composers).filter(x=>isGone(x.v.id))).sort((a,b)=>gone[b.id]-gone[a.id]),group=(title,list)=>list.length>0&&h("section",{class:"group"},h("h2",{},title+" ",h("span",{class:"count"},list.length+"개")),h("ul",{class:"list"},list.map(sourceRow)));
+  const all=songs(),out=sources(everySong(state.data.composers).filter(x=>isGone(x.v.id))).sort((a,b)=>gone[b.id]-gone[a.id]),group=(title,list)=>list.length>0&&h("section",{class:"group"},h("h2",{},title+" ",h("span",{class:"count"},list.length+"개")),h("ul",{class:"list"},list.map(sourceRow)));
   $("head").replaceChildren(h("div",{class:"top"},h("h1",{},"유튜브 원본 영상"),h("p",{class:"soft"},"이 페이지의 곡을 가져온 유튜브 영상 "+all.length+"개예요. 누르면 영상을 처음부터 끝까지 이어서 들어요.")),tabs(null,false,false,true));
-  $("list").replaceChildren(playChoice(),...[group("여러 곡을 가져온 영상",all.filter(x=>x.many)),group("한 곡만 가져온 영상",all.filter(x=>!x.many)),
+  $("list").replaceChildren(playChoice(),h("div",{class:"favacts"},mixButtons(all.length)||""),...[...mixOf("sources")?[group("섞은 영상",all)]:[group("여러 곡을 가져온 영상",all.filter(x=>x.many)),group("한 곡만 가져온 영상",all.filter(x=>!x.many))],
     out.length>0&&h("section",{class:"group"},h("h2",{},"삭제한 영상 ",h("span",{class:"count"},out.length+"개")),h("p",{class:"soft small"},"되살리면 클립과 즐겨찾기, 자장가용, 흥겨운 곡, 설명영상 체크가 그대로 돌아와요."),h("ul",{class:"list"},out.map(goneRow)))].filter(Boolean));
 }
 
@@ -12434,19 +12456,17 @@ const fit=()=>document.documentElement.style.setProperty("--dock",(document.body
 new ResizeObserver(fit).observe($("player"));
 /* 유튜브를 새 창으로 열 때 두 소리가 겹치지 않게 멈춘다 */
 const hush=()=>{if(yt&&ytOk)yt.pauseVideo()};
-/* 지금 화면에 보이는 곡들을 보이는 차례대로. 즐겨찾기는 섞은 차례나 직접 정한 순서가 있으면 그것을 따른다 */
+/* 지금 화면에 보이는 곡들을 보이는 차례대로. 섞은 차례가 있으면 그것을, 즐겨찾기는 직접 정한 순서도 따른다 */
 function songs(){
-  const{composer:c,work:w,fav,src,mood}=route();
-  if(src)return sources().map(x=>({w:x.w,v:x.v}));
-  if(mood)return everySong().filter(x=>isMood(mood,x.w,x.v));
-  if(!fav)return w?talkFirst(w).flat().map(v=>({w,v})):[];
-  const all=(c?[c]:shown()).flatMap(x=>x.works.flatMap(w=>w.videos.filter(v=>isFav(w,v)).map(v=>({c:x,w,v}))));
-  return mix||order.keys.length?inOrder(all):all;
+  const{composer:c,work:w,fav,src,mood}=route(),id=place();
+  const all=src?sources():mood?everySong().filter(x=>isMood(mood,x.w,x.v)):fav?everySong(c?[c]:shown()).filter(x=>isFav(x.w,x.v)):w?talkFirst(w).flat().map(v=>({w,v})):[];
+  return mixOf(id)||fav&&order.keys.length?inOrder(all,id):all;
 }
 /* 곡이 끝나면 늘 다음 곡으로 이어진다. 다른 화면으로 옮겨 가도 곡을 튼 화면(place)의 차례를 따르고,
    듣고 맞히기에서만 이어지지 않는다 */
 LS.del("cont");
-const place=()=>route().quiz?"quiz":route().fav?"fav":route().mood?route().mood.id:"work";
+/* 목록마다의 이름. 섞은 차례도 이 이름으로 기억한다 */
+function place(){const{quiz:q,src,mood,fav,composer:c,work:w}=route();return q?"quiz":src?"sources":mood?mood.id:fav?"fav"+(c?"/"+c.id:""):"work/"+(w?w.id:"")}
 const alive=q=>!isGone(q.v.id)&&(q.v.all||state.data.composers.some(c=>c.works.some(w=>w.id===q.w.id&&w.videos.some(v=>same(v,q.v)))));
 function near(d){
   for(let i=playing.i+d;playing.queue[i];i+=d)if(!skips(playing.queue[i].v)&&alive(playing.queue[i]))return i;
@@ -13078,7 +13098,7 @@ function editVideo(w,v){
     if(v&&same(playing&&playing.video,v)&&!same(v,nv))stop();
     if(v&&!same(v,nv)&&lastKey()===favKey(w,v))LS.set("last",favKey(w,nv));
     if(v&&!same(v,nv)&&order.keys.includes(favKey(w,v)))setOrder([...new Set(order.keys.map(k=>k===favKey(w,v)?favKey(w,nv):k))]);
-    if(v&&!same(v,nv)&&mix&&mix.includes(favKey(w,v)))setMix([...new Set(mix.map(k=>k===favKey(w,v)?favKey(w,nv):k))]);
+    if(v&&!same(v,nv))for(const[id,keys]of Object.entries(mixes))if(keys.includes(favKey(w,v)))setMix(id,[...new Set(keys.map(k=>k===favKey(w,v)?favKey(w,nv):k))]);
     if(v&&inBank(w,v)&&!same(v,nv)){setBank([favKey(w,v)],false);setBank([favKey(w,nv)],true)}
     if(v&&!same(v,nv))for(const m of MOODS)if(isMood(m,w,v)){setMood(m,[favKey(w,v)],false);setMood(m,[favKey(w,nv)],true)}
     if(v&&isFav(w,v)&&!same(v,nv)){setFavs([favKey(w,v)],false);setFavs([favKey(w,nv)],true)}
