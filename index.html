@@ -12315,11 +12315,15 @@ function videoRow(w,v,work,edit){
       h("button",{type:"button",class:"pickb why","data-why":k,"aria-label":name+" 설명 보기",onclick:()=>tellClip(w,v)},"설명"),
       !blocked&&h("button",{type:"button",class:"pickb","data-bank":k,"aria-pressed":String(inBank(w,v)),"aria-label":name+" 시험에 내기",onclick:()=>toggleBank(w,v)},(inBank(w,v)?"✓ ":"+ ")+"시험")),edit,memoBtn(k,work?name:joined(w.title,v.part||v.performer)));
 }
+/* 곡 화면에서는 설명영상으로 체크한 것을 연주보다 먼저 보여 준다. 목록에 적힌 순서는 바꾸지 않고 보여 줄 때만 나눈다 */
+const TALK=MOODS.find(m=>m.id==="talk");
+const talkFirst=w=>[w.videos.filter(v=>isMood(TALK,w,v)),w.videos.filter(v=>!isMood(TALK,w,v))];
 function viewWork(c,w){
   $("head").replaceChildren(h("div",{class:"top"},h("a",{class:"back",href:url(c)},"← "+c.name+"의 곡"),h("div",{class:"head-h"},h("h1",{},w.title),h("button",{type:"button",class:"why",id:"bWhy","aria-label":w.title+" 설명 보기",onclick:()=>tellWork(w)},"설명")),h("p",{class:"soft"},w.subtitle),memoBtn(w.id,w.title)));
-  const row=(v,i)=>videoRow(w,v,"",tools(w.videos,()=>raw(w).videos,i,v.part||v.performer||v.title||"연주자 미상",()=>editVideo(w,v)));
+  /* 순서 단추는 설명영상끼리, 연주끼리만 바꾼다 */
+  const row=(v,i,group)=>videoRow(w,v,"",tools(group,()=>raw(w).videos,i,v.part||v.performer||v.title||"연주자 미상",()=>editVideo(w,v)));
   $("list").replaceChildren(
-    w.videos.length?h("div",{},playChoice(),h("ul",{class:"list"},w.videos.map(row))):h("div",{class:"empty"},h("p",{},"아직 확인된 영상이 없어요."),
+    w.videos.length?h("div",{},playChoice(),h("ul",{class:"list"},talkFirst(w).map(g=>g.map(row)))):h("div",{class:"empty"},h("p",{},"아직 확인된 영상이 없어요."),
       h("a",{class:"btn",target:"_blank",rel:"noopener",href:"https://www.youtube.com/results?search_query="+encodeURIComponent(c.name+" "+w.title)},"유튜브에서 찾아보기 ↗")),
     addBtn("영상 추가",()=>editVideo(w))||"");
 }
@@ -12435,7 +12439,7 @@ function songs(){
   const{composer:c,work:w,fav,src,mood}=route();
   if(src)return sources().map(x=>({w:x.w,v:x.v}));
   if(mood)return everySong().filter(x=>isMood(mood,x.w,x.v));
-  if(!fav)return w?w.videos.map(v=>({w,v})):[];
+  if(!fav)return w?talkFirst(w).flat().map(v=>({w,v})):[];
   const all=(c?[c]:shown()).flatMap(x=>x.works.flatMap(w=>w.videos.filter(v=>isFav(w,v)).map(v=>({c:x,w,v}))));
   return mix||order.keys.length?inOrder(all):all;
 }
