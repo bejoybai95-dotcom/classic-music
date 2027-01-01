@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T05:01:53.000Z",
+ "updatedAt": "2027-01-01T05:10:00.000Z",
  "composers": [
   {
    "id": "monteverdi",
@@ -8152,6 +8152,50 @@
        "title": "",
        "note": "",
        "embed": false
+      }
+     ]
+    },
+    {
+     "id": "chopin-etudes",
+     "title": "에튀드 (연습곡집)",
+     "subtitle": "피아노 연습곡 24곡, Op. 10과 Op. 25",
+     "videos": [
+      {
+       "id": "vzXkrzfnqxI",
+       "start": 0,
+       "end": 3531,
+       "part": "Op. 10과 Op. 25 전곡",
+       "performer": "즐라타 초치에바 (피아노)",
+       "title": "Chopin: 24 Études & 24 Preludes | Complete Solo Piano",
+       "note": "음반 음원. 뒤에 이어지는 전주곡은 빼고 에튀드만 나와요.",
+       "embed": true
+      },
+      {
+       "id": "94EhAxjKBmg",
+       "start": 0,
+       "part": "Op. 10과 Op. 25 전곡",
+       "performer": "뱌체슬라프 그랴즈노프 (피아노)",
+       "title": "F. CHOPIN - Etudes op. 10 & 25 + encores - V. Gryaznov. Live recital, part 2",
+       "note": "2012년 모스크바 음악원 공연. 끝에 앙코르 곡이 이어져요.",
+       "embed": true
+      },
+      {
+       "id": "81ldf-l3-Bg",
+       "start": 0,
+       "part": "Op. 10 전곡",
+       "performer": "루이 로르티 (피아노)",
+       "title": "Chopin: Etudes, Op. 10 (Louis Lortie)",
+       "note": "베네치아 라 페니체 극장 공연",
+       "embed": true
+      },
+      {
+       "id": "vf6qj0cLq6g",
+       "start": 0,
+       "part": "에튀드(설명영상)",
+       "performer": "에드워드 니먼 (피아노), 해설: 클래식타벅스",
+       "title": "어려운 곡의 대명사! 쇼팽 에튀드 1탄",
+       "note": "Op. 10의 1번과 2번을 조금씩 들려주며 설명해요. 곡 전체가 나오지는 않아요.",
+       "embed": true
       }
      ]
     },
