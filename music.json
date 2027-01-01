@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T04:57:14.000Z",
+ "updatedAt": "2027-01-01T05:00:11.000Z",
  "composers": [
   {
    "id": "monteverdi",
@@ -6803,6 +6803,31 @@
        "title": "",
        "note": "",
        "embed": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "paganini",
+   "name": "파가니니",
+   "fullName": "니콜로 파가니니",
+   "years": "1782–1840",
+   "country": "이탈리아",
+   "works": [
+    {
+     "id": "paganini-caprices",
+     "title": "24개의 카프리스",
+     "subtitle": "무반주 바이올린을 위한, Op.1",
+     "videos": [
+      {
+       "id": "FgX1m6QZl8E",
+       "start": 0,
+       "part": "카프리스(설명영상)",
+       "performer": "연주자 확인 안 됨 (해설: 클래식타벅스)",
+       "title": "파가니니 카프리스는 얼마나 어려울까?",
+       "note": "곡의 일부를 들려주며 설명해요. 곡 전체가 나오지는 않아요.",
+       "embed": true
       }
      ]
     }
