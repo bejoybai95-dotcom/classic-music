@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T00:30:01.000Z",
+ "updatedAt": "2027-01-01T03:52:13.000Z",
  "composers": [
   {
    "id": "monteverdi",
@@ -6549,6 +6549,15 @@
        "performer": "연주자 확인 안 됨",
        "title": "",
        "note": "화면에 해설 자막, 긴 곡은 일부만 나옴",
+       "embed": true
+      },
+      {
+       "id": "nzVzMliH3Rs",
+       "start": 0,
+       "part": "황제 1악장(설명영상)",
+       "performer": "임윤찬 (해설: 배쌤에 미쳐)",
+       "title": "[내안의 클래식] 왜 베토벤의 '황제'는 명곡일까? | 임윤찬 · 베토벤 '황제' 1악장 해설 및 감상(Yunchan Lim, Beethoven \"Emperor\")",
+       "note": "안토니오 파파노 지휘, 베르비에 페스티벌 오케스트라 (2024년 공연)",
        "embed": true
       }
      ]
