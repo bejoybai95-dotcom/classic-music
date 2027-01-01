@@ -250,7 +250,7 @@ details li{margin-bottom:8px}
 <dialog id="dlg"></dialog>
 <script type="application/json" id="initial">{
  "version": 1,
- "updatedAt": "2027-01-01T03:52:13.000Z",
+ "updatedAt": "2027-01-01T03:54:51.000Z",
  "composers": [
   {
    "id": "monteverdi",
@@ -9979,6 +9979,15 @@ details li{margin-bottom:8px}
        "title": "",
        "note": "화면에 해설 자막, 긴 곡은 일부만 나옴",
        "embed": true
+      },
+      {
+       "id": "jWYRlJ4LJtE",
+       "start": 0,
+       "part": "신세계로부터 1악장(설명영상)",
+       "performer": "듀페이지 심포니 오케스트라 (해설: 클래식타벅스)",
+       "title": "드보르작 교향곡 ‘신세계로부터’ [클래식설명서]",
+       "note": "5분 43초부터 1악장을 들으며 설명해요. 곡 전체가 나오지는 않아요.",
+       "embed": true
       }
      ]
     },
@@ -11756,7 +11765,7 @@ function setBank(keys,on){
 const MOODS=[
   {id:"lull",path:"lullaby",name:"자장가용",button:"자장가용",icon:"☾",title:"자장가용 음악",say:"잠들 때 들으려고 체크한 곡이에요."},
   {id:"lively",path:"lively",name:"흥겨운 곡",button:"흥겨운",icon:"♪",title:"흥겨운 음악",say:"신나게 들으려고 체크한 곡이에요."},
-  {id:"talk",path:"talk",name:"설명영상",button:"설명영상",icon:"✎",title:"설명영상",say:"음악을 해설해 주는 영상으로 체크한 것만 모았어요.",first:["beethoven-pathetique/9uUpVausz9U@0","beethoven-pc5/nzVzMliH3Rs@0"]}
+  {id:"talk",path:"talk",name:"설명영상",button:"설명영상",icon:"✎",title:"설명영상",say:"음악을 해설해 주는 영상으로 체크한 것만 모았어요.",first:["beethoven-pathetique/9uUpVausz9U@0","beethoven-pc5/nzVzMliH3Rs@0","dvorak-sym9/jWYRlJ4LJtE@0"]}
 ];
 for(const m of MOODS){m.on=packFavs(joinFavs(favMap(LS.get(m.id)),asMap(m.first,1)));m.kept={}}
 const isMood=(m,w,v)=>m.on.t[favKey(w,v)]>0;
@@ -12353,6 +12362,7 @@ let volUi=null;
 /* SOURCES: 원본 영상의 유튜브 제목, 채널, 길이(초), 페이지 안 재생을 막아 두었으면 true (2026-12-31에 유튜브에서 읽음).
    목록(videos)에 영상 제목이 없는 것과 여러 곡을 가져온 영상만 적는다. 없으면 목록에 적힌 제목이 나온다 */
 const SOURCES={
+"jWYRlJ4LJtE":["드보르작 교향곡 ‘신세계로부터’ [클래식설명서]","클래식타벅스",675],
 "nzVzMliH3Rs":["[내안의 클래식] 왜 베토벤의 '황제'는 명곡일까? | 임윤찬 · 베토벤 '황제' 1악장 해설 및 감상(Yunchan Lim, Beethoven \"Emperor\")","배쌤에 미쳐 Beseme Micho",1219],
 "9uUpVausz9U":["🎹비창 소나타 2악장, 외로운 밤 나를 어루만져주는 베토벤의 목소리 | 피아니스트 10인 연주 비교 | 안인모 클래식 해설 (ft. 김선욱 Sun Wook Kim)","안인모의 클래식이 알고싶다",960],
 "fTif9oWeWbA":["해설이 있는 어디선가 들어본 클래식 65곡","어들클래식",8550],
@@ -12385,7 +12395,7 @@ const SOURCES={
 /* LOUD: 유튜브가 적어 둔 영상별 소리 크기(데시벨, 2026-12-30에 읽음). 0보다 큰 것은 유튜브가 0으로 낮춰 튼다.
    손대지 않은 영상은 모두 EVEN 크기로 들리게 줄인다. EVEN보다 작은 영상은 키울 수 없어 100% 그대로 둔다.
    값이 없는 영상은 가운데쯤인 -6으로 여긴다 */
-const EVEN=-10,LOUD={"nzVzMliH3Rs":-0.4,"9uUpVausz9U":-4.1,"fTif9oWeWbA":-1.9,"n3iYIQz9uAs":3.7,"5cZvgfeN4rk":-4,"0-czNkyPQDA":-7.2,"6oRMnxFVYbA":-7.7,"0KBAy7M2w74":-6.4,"0LrYPof8Law":-0.5,"0yVnPi-UrW4":-4.9,"1AtOPiG5jyk":-6.9,"1prweT95Mo0":-2.7,"1wTEylWQfcM":-3.1,"2-QV_I-xseA":-6.4,"2tVmjN1y0Ek":0,"4EiaJb4J-18":-9.6,"4T36hGccuvE":-6.5,"5Npa3G98Xlo":-0.5,"7_WWz2DSnT8":-5.1,"8SWap6pTyWg":-9.6,"9BQK9DwhZtQ":-15.1,"9jCxdjcXuGE":1.6,"9rJoB7y6Ncs":-11.1,"BBlYjZM4xsk":-5.9,"BuRMN-FSTa0":-0.3,"CM0W98t9KSU":-11.5,"D2fwllex39o":-0.6,"DD6HeCQrAoo":-10.4,"DLeLNUeFSUQ":-6.8,"Dp2SJN4UiE4":-8.7,"DvenFtOB4-s":-4,"DxNXyoQ38tE":-3.5,"DyTpy8IzUrs":-1.2,"E2j-frfK-yg":-5.7,"ERV8gVfdDjw":-4.9,"FVKb3DwPFA8":-8.9,"FZ651tNXp0Y":-10.2,"GPfgGGJbggI":-8,"GXjhc8EbY4I":-5.6,"GZqDbg7arV0":-6.1,"GiEIe0ClGIM":-9.3,"GsYz7l0i0eY":-11.4,"H4fvGF9WLZA":2.3,"HljSXSm6v9M":-8.9,"Hn0IS-vlwCI":-7.9,"Ic8gqPgO57c":1.6,"Idb4IDuIxjI":-3.6,"IsBbNHAHQF4":-13.5,"ItSJ_woWnmk":-2.4,"JHW857NQ8vc":-0.5,"JS9hS-PW8Rg":-3.8,"JVp_IpNZE0I":-5.3,"Kjx-AxpZUxQ":-2.3,"KyIgrmJzTlA":-7.4,"LxokaoE9qK8":-6.3,"MGdxK4JpYO4":-7.4,"MHFuaaGpGKQ":-7.9,"MHYribQS-Ew":1.7,"MK79MKfNG5U":-1.5,"Nzo3atXtm54":-6.5,"OSVSlddJMn8":-1.7,"PbGWTCXhBtA":-3,"Q3X5ZpLNILI":-11.9,"RKcAAA1O2sc":-1.7,"Rb0UmrCXxVA":-2.9,"SCBlfDF1F_4":-9.8,"T8dt3bwVKaE":-1,"TMGrBzkbvPk":-5.7,"TkF8MnDzPCY":-8.2,"UJgdmDQAhRQ":-8.7,"Uikwm6PLEvc":-4.1,"UqoQ1CZLox0":-9.2,"UyftAxRQ6zA":-9.8,"VGXM76s43PI":-9.7,"VmFmAvwO1pE":-5.8,"W5jCAelYsR0":-4.7,"Ws4QlQklqR8":-10.4,"XybMQdOJh4U":-15.3,"YGRO05WcNDk":-9.5,"_75hls6lluI":-1.7,"_9RT2nHD6CQ":-4.1,"b5vBJHhAlfk":-4.6,"bwl0G7wJNNA":-1.4,"cyDUuEXK1KY":-8.2,"dRjenG2p72A":-5.8,"f9C3_y0wnQY":-5.9,"fF9zI33Oass":-9.3,"fW630zFA93Y":-7.3,"fZrm9h3JRGs":-10,"fjAsT-5D0fw":-9.4,"fuPrcnpIRx8":-4.7,"jOofzffyDSA":-2,"jSAihapttP4":-2.4,"k5Hr-uiDyP8":-5.3,"kh0N1chVlZE":-13,"kmsHL_nF5GQ":-17,"l4j9gqzYOoU":-5.9,"lhW_tRmpLFs":-1.7,"mGQLXRTl3Z0":-5.9,"mXzN4CtcBDU":-9.5,"mv4cx3C3SZ4":-7.8,"mwOreo6zABU":-5.8,"nJSlmoXpzfM":-13.2,"oIAGYUCCDfE":-7,"oLiXNpZ-9iA":-11.1,"oc1cWDAHOPo":-6,"ojof821K41c":-3.2,"osNCjIjhRWk":-8,"p8bZ7vm4_6M":-8.6,"pCx5g4FnAXU":-18,"rOjHhS5MtvA":-2.9,"sBydUC6GhNI":-7.1,"sitydYZnu0I":-10,"tGA1v6gZj1s":-4.8,"uUV5K20xuN4":-3,"uWnKMzAedK4":-2.2,"uXfkuytttB0":-5.7,"uiw7J-0gCoQ":-1.8,"uqkX70Ba5vQ":0.1,"vvM2ftMo-BY":-5.7,"wnaP7oiu9B8":-9.9,"xP_5n772ySk":-3.8,"yt2Dmg4ebh8":-3.4,"zMq7sKePlQ0":-3.7,"zucBfXpCA6s":-3.3,"zzE-kVadtNw":-13.4};
+const EVEN=-10,LOUD={"jWYRlJ4LJtE":-6.7,"nzVzMliH3Rs":-0.4,"9uUpVausz9U":-4.1,"fTif9oWeWbA":-1.9,"n3iYIQz9uAs":3.7,"5cZvgfeN4rk":-4,"0-czNkyPQDA":-7.2,"6oRMnxFVYbA":-7.7,"0KBAy7M2w74":-6.4,"0LrYPof8Law":-0.5,"0yVnPi-UrW4":-4.9,"1AtOPiG5jyk":-6.9,"1prweT95Mo0":-2.7,"1wTEylWQfcM":-3.1,"2-QV_I-xseA":-6.4,"2tVmjN1y0Ek":0,"4EiaJb4J-18":-9.6,"4T36hGccuvE":-6.5,"5Npa3G98Xlo":-0.5,"7_WWz2DSnT8":-5.1,"8SWap6pTyWg":-9.6,"9BQK9DwhZtQ":-15.1,"9jCxdjcXuGE":1.6,"9rJoB7y6Ncs":-11.1,"BBlYjZM4xsk":-5.9,"BuRMN-FSTa0":-0.3,"CM0W98t9KSU":-11.5,"D2fwllex39o":-0.6,"DD6HeCQrAoo":-10.4,"DLeLNUeFSUQ":-6.8,"Dp2SJN4UiE4":-8.7,"DvenFtOB4-s":-4,"DxNXyoQ38tE":-3.5,"DyTpy8IzUrs":-1.2,"E2j-frfK-yg":-5.7,"ERV8gVfdDjw":-4.9,"FVKb3DwPFA8":-8.9,"FZ651tNXp0Y":-10.2,"GPfgGGJbggI":-8,"GXjhc8EbY4I":-5.6,"GZqDbg7arV0":-6.1,"GiEIe0ClGIM":-9.3,"GsYz7l0i0eY":-11.4,"H4fvGF9WLZA":2.3,"HljSXSm6v9M":-8.9,"Hn0IS-vlwCI":-7.9,"Ic8gqPgO57c":1.6,"Idb4IDuIxjI":-3.6,"IsBbNHAHQF4":-13.5,"ItSJ_woWnmk":-2.4,"JHW857NQ8vc":-0.5,"JS9hS-PW8Rg":-3.8,"JVp_IpNZE0I":-5.3,"Kjx-AxpZUxQ":-2.3,"KyIgrmJzTlA":-7.4,"LxokaoE9qK8":-6.3,"MGdxK4JpYO4":-7.4,"MHFuaaGpGKQ":-7.9,"MHYribQS-Ew":1.7,"MK79MKfNG5U":-1.5,"Nzo3atXtm54":-6.5,"OSVSlddJMn8":-1.7,"PbGWTCXhBtA":-3,"Q3X5ZpLNILI":-11.9,"RKcAAA1O2sc":-1.7,"Rb0UmrCXxVA":-2.9,"SCBlfDF1F_4":-9.8,"T8dt3bwVKaE":-1,"TMGrBzkbvPk":-5.7,"TkF8MnDzPCY":-8.2,"UJgdmDQAhRQ":-8.7,"Uikwm6PLEvc":-4.1,"UqoQ1CZLox0":-9.2,"UyftAxRQ6zA":-9.8,"VGXM76s43PI":-9.7,"VmFmAvwO1pE":-5.8,"W5jCAelYsR0":-4.7,"Ws4QlQklqR8":-10.4,"XybMQdOJh4U":-15.3,"YGRO05WcNDk":-9.5,"_75hls6lluI":-1.7,"_9RT2nHD6CQ":-4.1,"b5vBJHhAlfk":-4.6,"bwl0G7wJNNA":-1.4,"cyDUuEXK1KY":-8.2,"dRjenG2p72A":-5.8,"f9C3_y0wnQY":-5.9,"fF9zI33Oass":-9.3,"fW630zFA93Y":-7.3,"fZrm9h3JRGs":-10,"fjAsT-5D0fw":-9.4,"fuPrcnpIRx8":-4.7,"jOofzffyDSA":-2,"jSAihapttP4":-2.4,"k5Hr-uiDyP8":-5.3,"kh0N1chVlZE":-13,"kmsHL_nF5GQ":-17,"l4j9gqzYOoU":-5.9,"lhW_tRmpLFs":-1.7,"mGQLXRTl3Z0":-5.9,"mXzN4CtcBDU":-9.5,"mv4cx3C3SZ4":-7.8,"mwOreo6zABU":-5.8,"nJSlmoXpzfM":-13.2,"oIAGYUCCDfE":-7,"oLiXNpZ-9iA":-11.1,"oc1cWDAHOPo":-6,"ojof821K41c":-3.2,"osNCjIjhRWk":-8,"p8bZ7vm4_6M":-8.6,"pCx5g4FnAXU":-18,"rOjHhS5MtvA":-2.9,"sBydUC6GhNI":-7.1,"sitydYZnu0I":-10,"tGA1v6gZj1s":-4.8,"uUV5K20xuN4":-3,"uWnKMzAedK4":-2.2,"uXfkuytttB0":-5.7,"uiw7J-0gCoQ":-1.8,"uqkX70Ba5vQ":0.1,"vvM2ftMo-BY":-5.7,"wnaP7oiu9B8":-9.9,"xP_5n772ySk":-3.8,"yt2Dmg4ebh8":-3.4,"zMq7sKePlQ0":-3.7,"zucBfXpCA6s":-3.3,"zzE-kVadtNw":-13.4};
 const autoVol=id=>Math.round(100*Math.min(1,10**((EVEN-Math.min(0,LOUD[id]??-6))/20)));
 const myVol=id=>{const n=(LS.get("vol")||{})[id];return Number.isFinite(n)?Math.min(100,Math.max(10,n)):0};
 const volOf=id=>myVol(id)||autoVol(id);
