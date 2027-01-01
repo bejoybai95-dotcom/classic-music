@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T14:50:00.000Z",
+ "updatedAt": "2027-01-01T23:26:00.000Z",
  "composers": [
   {
    "id": "monteverdi",
@@ -593,6 +593,15 @@
        "performer": "연주자 확인 안 됨",
        "title": "",
        "note": "화면에 해설 자막, 긴 곡은 일부만 나옴",
+       "embed": true
+      },
+      {
+       "id": "MCxa23Z0zN8",
+       "start": 3113,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
        "embed": true
       }
      ]
@@ -2437,6 +2446,15 @@
        "title": "",
        "note": "화면에 해설 자막, 긴 곡은 일부만 나옴",
        "embed": true
+      },
+      {
+       "id": "MCxa23Z0zN8",
+       "start": 186,
+       "part": "겨울 2악장 라르고",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
       }
      ]
     },
@@ -3957,6 +3975,15 @@
        "title": "",
        "note": "화면에 해설 자막, 긴 곡은 일부만 나옴",
        "embed": true
+      },
+      {
+       "id": "MCxa23Z0zN8",
+       "start": 5505,
+       "part": "3악장 알레그로",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
       }
      ]
     },
@@ -5200,6 +5227,15 @@
        "title": "",
        "note": "화면에 해설 자막, 긴 곡은 일부만 나옴",
        "embed": true
+      },
+      {
+       "id": "MCxa23Z0zN8",
+       "start": 3545,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
       }
      ]
     }
@@ -5593,6 +5629,15 @@
        "title": "모차르트 최고의 작품",
        "note": "",
        "embed": null
+      },
+      {
+       "id": "MCxa23Z0zN8",
+       "start": 4601,
+       "part": "2악장 안단테",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
       }
      ]
     },
@@ -6176,6 +6221,15 @@
        "title": "",
        "note": "",
        "embed": true
+      },
+      {
+       "id": "MCxa23Z0zN8",
+       "start": 1800,
+       "part": "2악장 아다지오",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
       }
      ]
     },
@@ -6224,6 +6278,15 @@
        "title": "모차르트 최고의 작품",
        "note": "",
        "embed": null
+      },
+      {
+       "id": "MCxa23Z0zN8",
+       "start": 5010,
+       "part": "3악장 알레그로",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
       }
      ]
     },
@@ -6448,6 +6511,15 @@
        "title": "베토벤 ‘월광 소나타’ 그리고 드뷔시 ‘달빛’",
        "note": "드뷔시 ‘달빛’과 견주며 설명해요. 곡 전체가 나오지는 않아요.",
        "embed": true
+      },
+      {
+       "id": "MCxa23Z0zN8",
+       "start": 3759,
+       "part": "1악장 아다지오 소스테누토",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
       }
      ]
     },
@@ -6543,6 +6615,15 @@
        "title": "",
        "note": "",
        "embed": true
+      },
+      {
+       "id": "MCxa23Z0zN8",
+       "start": 1236,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
       }
      ]
     },
@@ -6626,6 +6707,15 @@
        "performer": "연주자 확인 안 됨 (해설: 클래식타벅스)",
        "title": "‘엘리제를 위하여’ 속 베토벤의 천재성",
        "note": "곡의 일부를 들려주며 설명해요. 곡 전체가 나오지는 않아요.",
+       "embed": true
+      },
+      {
+       "id": "MCxa23Z0zN8",
+       "start": 5219,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
        "embed": true
       }
      ]
@@ -7043,6 +7133,15 @@
        "title": "",
        "note": "화면에 해설 자막, 긴 곡은 일부만 나옴",
        "embed": true
+      },
+      {
+       "id": "MCxa23Z0zN8",
+       "start": 786,
+       "part": "4악장 주제와 변주 (피아노 오중주)",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
       }
      ]
     },
@@ -7095,6 +7194,15 @@
        "title": "",
        "note": "",
        "embed": null
+      },
+      {
+       "id": "MCxa23Z0zN8",
+       "start": 346,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
       }
      ]
     },
@@ -7428,6 +7536,15 @@
        "title": "",
        "note": "",
        "embed": null
+      },
+      {
+       "id": "MCxa23Z0zN8",
+       "start": 5391,
+       "part": "3번 바단조, 알레그레토 모데라토",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
       }
      ]
     },
@@ -7892,6 +8009,15 @@
        "performer": "연주자 확인 안 됨",
        "title": "",
        "note": "화면에 해설 자막, 긴 곡은 일부만 나옴",
+       "embed": true
+      },
+      {
+       "id": "MCxa23Z0zN8",
+       "start": 2643,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
        "embed": true
       }
      ]
@@ -8412,6 +8538,24 @@
        "performer": "연주자 확인 안 됨",
        "title": "",
        "note": "화면에 해설 자막, 긴 곡은 일부만 나옴",
+       "embed": true
+      },
+      {
+       "id": "MCxa23Z0zN8",
+       "start": 3388,
+       "part": "7. 트로이메라이 (꿈)",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "같은 영상에 두 번 나오는 트로이메라이 가운데 첫 번째",
+       "embed": true
+      },
+      {
+       "id": "MCxa23Z0zN8",
+       "start": 4418,
+       "part": "7. 트로이메라이 (꿈)",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "같은 영상에 두 번 나오는 트로이메라이 가운데 두 번째",
        "embed": true
       }
      ]
@@ -9524,6 +9668,31 @@
    ]
   },
   {
+   "id": "saintsaens",
+   "name": "생상스",
+   "fullName": "카미유 생상스",
+   "years": "1835–1921",
+   "country": "프랑스",
+   "works": [
+    {
+     "id": "saintsaens-carnival",
+     "title": "동물의 사육제",
+     "subtitle": "동물을 그린 14곡 모음, 13번이 ‘백조’",
+     "videos": [
+      {
+       "id": "MCxa23Z0zN8",
+       "start": 2492,
+       "part": "13. 백조",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "bizet",
    "name": "비제",
    "fullName": "조르주 비제",
@@ -9753,6 +9922,15 @@
       {
        "id": "qsXCO6V7uHs",
        "start": 6316,
+       "part": "2막 정경",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
+      },
+      {
+       "id": "MCxa23Z0zN8",
+       "start": 622,
        "part": "2막 정경",
        "performer": "연주자 확인 안 됨",
        "title": "",
@@ -10753,6 +10931,15 @@
        "title": "",
        "note": "",
        "embed": true
+      },
+      {
+       "id": "MCxa23Z0zN8",
+       "start": 2906,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
       }
      ]
     },
@@ -10846,6 +11033,15 @@
        "title": "",
        "note": "화면에 해설 자막, 긴 곡은 일부만 나옴",
        "embed": true
+      },
+      {
+       "id": "MCxa23Z0zN8",
+       "start": 2179,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
+       "embed": true
       }
      ]
     }
@@ -10924,6 +11120,15 @@
        "performer": "연주자 확인 안 됨",
        "title": "",
        "note": "화면에 해설 자막, 긴 곡은 일부만 나옴",
+       "embed": true
+      },
+      {
+       "id": "MCxa23Z0zN8",
+       "start": 4167,
+       "part": "아침의 기분",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
        "embed": true
       }
      ]
@@ -11042,6 +11247,15 @@
        "performer": "연주자 확인 안 됨",
        "title": "",
        "note": "화면에 해설 자막, 긴 곡은 일부만 나옴",
+       "embed": true
+      },
+      {
+       "id": "MCxa23Z0zN8",
+       "start": 0,
+       "part": "",
+       "performer": "연주자 확인 안 됨",
+       "title": "",
+       "note": "",
        "embed": true
       }
      ]
