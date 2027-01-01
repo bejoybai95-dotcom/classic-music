@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T04:54:13.000Z",
+ "updatedAt": "2027-01-01T04:57:14.000Z",
  "composers": [
   {
    "id": "monteverdi",
@@ -6430,6 +6430,15 @@
        "title": "",
        "note": "화면에 해설 자막, 긴 곡은 일부만 나옴",
        "embed": true
+      },
+      {
+       "id": "z7TehSi6Vh4",
+       "start": 0,
+       "part": "월광 소나타(설명영상)",
+       "performer": "연주자 확인 안 됨 (해설: 클래식타벅스)",
+       "title": "베토벤 ‘월광 소나타’ 그리고 드뷔시 ‘달빛’",
+       "note": "드뷔시 ‘달빛’과 견주며 설명해요. 곡 전체가 나오지는 않아요.",
+       "embed": true
       }
      ]
     },
@@ -10646,6 +10655,15 @@
        "performer": "메나헴 프레슬러 (피아노)",
        "title": "Menahem Pressler - Clair de Lune - Debussy | Podium Witteman",
        "note": "방송 프로그램 채널",
+       "embed": true
+      },
+      {
+       "id": "z7TehSi6Vh4",
+       "start": 0,
+       "part": "달빛(설명영상)",
+       "performer": "Laurens Goedhart (해설: 클래식타벅스)",
+       "title": "베토벤 ‘월광 소나타’ 그리고 드뷔시 ‘달빛’",
+       "note": "베토벤 ‘월광 소나타’와 견주며 설명해요. 곡 전체가 나오지는 않아요.",
        "embed": true
       }
      ]
